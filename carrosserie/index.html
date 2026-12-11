@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo site carrosserie</title>
+<meta name="claude:search" content="Démonstration d'un site vitrine pour une carrosserie-peinture indépendante, au style laque et reflets : gris perle, noir laqué, rouge laque, nuancier de teintes et bandes obliques. Commerce fictif : Carrosserie Vauclin à Germigny. Tôlerie, peinture en cabine, débosselage sans peinture, pare-brise, optiques, redressage, prise en charge assurance, devis gratuit sur photo, forfaits avec prix, avis clients, demande de devis avec plaque d'immatriculation. Bouton pour passer de la formule Essentiel (une page) à la formule Pro (5 pages).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;1,700;1,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+img{height:auto}
+/* Idée : la laque d'une carrosserie qui sort de cabine.
+   Gris perle et argent pour le fond, noir laqué pour les grands panneaux,
+   un rouge laque pour tout ce qui se clique, des pastilles de nuancier
+   et des bandes obliques comme sur un ruban de masquage. */
+:root{
+  --perle:#eceef1;
+  --argent:#dfe3e7;
+  --blanc:#fbfcfd;
+  --noir:#0d0f12;
+  --graphite:#1a1d22;
+  --encre:#15181c;
+  --doux:#5a626c;
+  --trait:#c6ccd3;
+  --rouge:#c8102e;
+  --rouge-fonce:#9d0a22;
+  --chrome:linear-gradient(180deg,#fdfdfe 0%,#d3d8de 46%,#eef0f3 54%,#b8bfc7 100%);
+  --titre:"Exo 2","Arial Narrow",Arial,sans-serif;
+  --texte:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --coupe:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--perle);color:var(--encre);font:400 17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:28px}
+h1,h2,h3{font-family:var(--titre);margin:0;text-wrap:balance}
+h1{font:italic 800 clamp(44px,6.6vw,92px)/.96 var(--titre);letter-spacing:-.015em;text-transform:uppercase}
+h2{font:italic 800 clamp(31px,4vw,54px)/1.02 var(--titre);letter-spacing:-.01em;text-transform:uppercase;margin-bottom:18px}
+h3{font:700 22px/1.2 var(--titre)}
+p{margin:0 0 16px;max-width:38em}
+
+/* Bascule Essentiel / Pro */
+.demo-barre{position:sticky;top:0;z-index:9;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;background:#050607;color:#cfd4da;font:400 12.5px/1.2 var(--texte);letter-spacing:.02em;padding:0 12px}
+.demo-barre .quoi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bascule{display:flex;flex:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
+.bascule button{font:500 12.5px/1 var(--texte);letter-spacing:.05em;color:#fff;background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.bascule button[aria-pressed=true]{background:#fff;color:#050607}
+body[data-formule=essentiel] .pro{display:none!important}
+body[data-formule=pro] .ess{display:none!important}
+body[data-formule=pro] [data-page]:not(.actif){display:none!important}
+
+/* Éléments communs */
+.sur{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--rouge);margin-bottom:18px}
+.sur::before{content:"";width:34px;height:10px;background:repeating-linear-gradient(-60deg,var(--rouge) 0 5px,transparent 5px 9px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:italic 700 17px/1 var(--titre);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:#fff;background:linear-gradient(180deg,#e2193a 0%,var(--rouge) 48%,var(--rouge-fonce) 100%);border:0;padding:17px 30px 18px;clip-path:var(--coupe);cursor:pointer;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(1px)}
+.btn.creux{background:var(--chrome);color:var(--encre)}
+.btn.sombre{background:linear-gradient(180deg,#2b2f36,#0d0f12);color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.tel{font:italic 800 clamp(34px,5vw,58px)/1 var(--titre);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bande{height:14px;background:repeating-linear-gradient(-60deg,var(--rouge) 0 14px,var(--noir) 14px 28px)}
+.cadre{position:relative;background:var(--chrome);padding:6px;border-radius:6px;box-shadow:0 18px 40px -18px rgba(13,15,18,.55)}
+.cadre img{width:100%;border-radius:3px;object-fit:cover}
+.teintes{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0;padding:0;list-style:none}
+.teintes li{display:inline-flex;align-items:center;gap:9px;font:500 13.5px/1 var(--texte);padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.teintes i{width:24px;height:24px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0 7%,rgba(255,255,255,0) 34%),var(--c);box-shadow:inset 0 -4px 6px rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.85)}
+.teintes.clair li{background:var(--blanc);border-color:var(--trait)}
+.teintes.clair i{box-shadow:inset 0 -4px 6px rgba(0,0,0,.35),0 0 0 2px #fff,0 0 0 3px var(--trait)}
+
+/* En-tête */
+header{position:sticky;top:46px;z-index:8;background:var(--blanc);border-bottom:1px solid var(--trait)}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo svg{width:46px;height:46px;flex:none}
+.logo b{display:block;font:italic 800 21px/1 var(--titre);text-transform:uppercase;letter-spacing:.01em}
+.logo small{display:block;font:600 10.5px/1 var(--texte);letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);margin-top:6px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font:600 15.5px/1 var(--texte);text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent;transition:border-color .15s,color .15s}
+nav a:hover{border-bottom-color:var(--trait)}
+nav a[aria-current=page]{border-bottom-color:var(--rouge);color:var(--rouge)}
+header .btn{padding:13px 24px 14px;font-size:15.5px}
+
+/* Haut de page */
+.haut{background:radial-gradient(ellipse 70% 90% at 82% 8%,#3a4049 0%,rgba(58,64,73,0) 60%),linear-gradient(160deg,#1c2026 0%,var(--noir) 62%);color:#e9ecef;position:relative;overflow:hidden}
+.haut::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 42%,rgba(255,255,255,0) 54%);pointer-events:none}
+.tete-h{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,72px);align-items:center;padding-block:clamp(44px,6vw,84px)}
+.haut .sur{color:#ff5a72}
+.haut .sur::before{background:repeating-linear-gradient(-60deg,#ff5a72 0 5px,transparent 5px 9px)}
+.haut h1{color:#fff}
+.haut h1 span{background:linear-gradient(180deg,#ff6a80 0%,#e2193a 55%,#b00d27 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.haut p{font-size:18.5px;color:#cfd4da;margin:24px 0 0;max-width:30em}
+.haut figure{margin:0;position:relative}
+.haut .cadre{clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);padding:0;border-radius:0;background:none;box-shadow:none}
+.haut .cadre img{aspect-ratio:4/3;border-radius:0}
+.haut figure::after{content:"";position:absolute;left:1%;bottom:-14px;width:46%;height:10px;background:repeating-linear-gradient(-60deg,var(--rouge) 0 10px,transparent 10px 20px)}
+.haut .teintes{margin-top:30px}
+.preuves{position:relative;border-top:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25)}
+.preuves .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.preuves .wrap>div{padding:22px 16px 24px 24px;border-left:1px solid rgba(255,255,255,.16)}
+.preuves .wrap>div:first-child{padding-left:0;border-left:0}
+.preuves b{display:block;font:italic 800 24px/1.1 var(--titre);text-transform:uppercase;color:#fff}
+.preuves span{font-size:14.5px;color:#aab1ba}
+
+section{padding-block:clamp(56px,7vw,100px)}
+.tete{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 56px;align-items:end;margin-bottom:44px}
+.tete h2{margin:0}
+.tete p{margin:0;color:var(--doux)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center}
+figure.photo{margin:0}
+figcaption{font:600 12.5px/1.4 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--doux);margin-top:14px;display:flex;align-items:center;gap:10px}
+figcaption::before{content:"";width:22px;height:8px;flex:none;background:repeating-linear-gradient(-60deg,var(--rouge) 0 4px,transparent 4px 8px)}
+
+/* Trois portes (accueil Pro) */
+.portes{padding-bottom:0}
+.portes .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.porte{position:relative;display:block;text-decoration:none;color:#fff;background:var(--noir);border-radius:6px;overflow:hidden}
+.porte img{width:100%;aspect-ratio:4/3;object-fit:cover;opacity:.82;transition:opacity .3s,transform .5s}
+.porte:hover img{opacity:1;transform:scale(1.04)}
+.porte div{position:absolute;inset:auto 0 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:60px 20px 18px;background:linear-gradient(to top,rgba(13,15,18,.95) 0%,rgba(13,15,18,.6) 55%,rgba(13,15,18,0) 100%)}
+.porte b{display:block;font:italic 800 27px/1 var(--titre);text-transform:uppercase}
+.porte small{display:block;font:500 14px/1.3 var(--texte);color:#cfd4da;margin-top:6px}
+.porte svg{width:26px;height:26px;flex:none;color:#ff5a72;transition:transform .2s}
+.porte:hover svg{transform:translateX(4px)}
+
+/* Engagements */
+.promesses{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--trait)}
+.promesses li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--trait)}
+.promesses li::before{content:"";width:26px;height:26px;margin-top:2px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0 7%,rgba(255,255,255,0) 34%),var(--rouge);box-shadow:inset 0 -4px 6px rgba(0,0,0,.4)}
+.promesses b{display:block;font:700 19px/1.25 var(--titre)}
+.promesses span{color:var(--doux);font-size:15.5px}
+.engage .btn{margin-top:28px}
+.engage .cadre img{aspect-ratio:4/5}
+
+/* Prestations */
+.prestas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.presta{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--blanc);border:1px solid var(--trait);border-radius:6px;padding:28px 26px 24px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.presta::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(-60deg,var(--rouge) 0 8px,var(--noir) 8px 16px)}
+.presta:hover{transform:translateY(-4px);box-shadow:0 18px 34px -20px rgba(13,15,18,.5)}
+.presta svg{width:42px;height:42px;color:var(--rouge)}
+.presta .ref{font:600 12px/1 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--doux)}
+.presta h3{margin-top:6px}
+.presta p{margin:0;font-size:15.5px;color:var(--doux);flex:1}
+.presta .des{font:600 14px/1 var(--texte);padding-top:14px;border-top:1px solid var(--trait)}
+.presta .des b{font:italic 800 22px/1 var(--titre);color:var(--rouge);margin-left:4px}
+
+/* Assurance */
+.assurance{background:var(--argent);border-block:1px solid var(--trait)}
+.assurance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.assurance li{background:var(--blanc);border-radius:6px;padding:24px;border:1px solid var(--trait)}
+.assurance li b{display:block;font:700 20px/1.2 var(--titre);margin-bottom:6px}
+.assurance li span{font-size:15.5px;color:var(--doux)}
+
+/* L'atelier */
+.atelier{background:var(--blanc);border-block:1px solid var(--trait)}
+.atelier .cadre img{aspect-ratio:3/2}
+.galerie{padding-top:0;background:var(--blanc)}
+.galerie .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.galerie figure{margin:0}
+.galerie .cadre{transition:transform .2s}
+.galerie figure:hover .cadre{transform:translateY(-4px)}
+.galerie img{aspect-ratio:3/4}
+
+/* Étapes */
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:e}
+.etapes li{counter-increment:e;position:relative;background:var(--blanc);border:1px solid var(--trait);border-radius:6px;padding:26px 22px 22px}
+.etapes li::before{content:"0" counter(e);display:block;font:italic 800 46px/1 var(--titre);color:transparent;-webkit-text-stroke:1.5px var(--rouge);margin-bottom:12px}
+.etapes h3{margin-bottom:8px}
+.etapes p{margin:0;font-size:15.5px;color:var(--doux)}
+
+/* Forfaits */
+.forfaits{background:linear-gradient(160deg,#1c2026 0%,var(--noir) 70%);color:#e9ecef}
+.forfaits h2{color:#fff}
+.forfaits .sur{color:#ff5a72}
+.forfaits .sur::before{background:repeating-linear-gradient(-60deg,#ff5a72 0 5px,transparent 5px 9px)}
+.grille{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,72px);align-items:start}
+table{width:100%;border-collapse:collapse;background:var(--blanc);color:var(--encre);border-radius:6px;overflow:hidden}
+th{font:600 12px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;text-align:left;color:#fff;background:var(--rouge);padding:14px 18px}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+td{padding:16px 18px;border-bottom:1px solid var(--trait);font-weight:500;vertical-align:top}
+td small{display:block;font-weight:400;font-size:14px;color:var(--doux);margin-top:3px}
+td b{font:italic 800 23px/1 var(--titre);font-variant-numeric:tabular-nums}
+tfoot td{background:var(--argent);border-bottom:0}
+.note{font-size:14.5px;color:#aab1ba;margin:16px 0 0}
+.forfaits h3{color:#fff;margin:26px 0 10px;font-size:25px}
+.forfaits h3 b{color:#ff5a72}
+.forfaits .cote p{color:#cfd4da}
+.forfaits .cadre img{aspect-ratio:3/2}
+.forfaits .teintes{margin:18px 0 26px}
+
+/* Avis */
+.avis{display:grid;grid-template-columns:minmax(0,.33fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.score b{display:block;font:italic 800 clamp(84px,10vw,132px)/.9 var(--titre);color:var(--rouge);letter-spacing:-.03em}
+.et{color:var(--rouge);font-size:22px;letter-spacing:.14em;margin:8px 0 6px}
+.score span:last-child{color:var(--doux);font-size:15px}
+.carrousel{min-width:0}
+.car-tete{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;font-size:14.5px;color:var(--doux)}
+.car-tete b{color:var(--encre)}
+.fleches{display:flex;gap:8px}
+.fleches button{width:48px;height:44px;display:grid;place-items:center;background:var(--chrome);color:var(--encre);border:0;clip-path:var(--coupe);cursor:pointer;transition:filter .15s}
+.fleches button:hover{filter:brightness(.93)}
+.fleches button:disabled{opacity:.4;cursor:default}
+.fleches svg{width:20px;height:20px}
+.piste{display:flex;gap:18px;overflow-x:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.carte{flex:0 0 min(350px,86%);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--blanc);border:1px solid var(--trait);border-left:6px solid var(--rouge);border-radius:6px;padding:22px 22px 20px;transition:box-shadow .2s,transform .2s}
+.carte:hover{box-shadow:0 16px 30px -20px rgba(13,15,18,.55);transform:translateY(-3px)}
+.carte .num{display:flex;justify-content:space-between;gap:10px;font:600 11.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
+.carte .num b{color:var(--rouge)}
+.et5{color:var(--rouge);letter-spacing:.12em}
+.carte blockquote{margin:0;font-size:16.5px;line-height:1.5;flex:1}
+.carte .qui{font-size:14.5px;color:var(--doux)}
+.carte .qui b{color:var(--encre)}
+.tous{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font:600 15.5px/1 var(--texte);text-decoration:none;border-bottom:2px solid var(--rouge);padding-bottom:5px}
+.tous svg{width:15px;height:15px}
+.tous:hover{color:var(--rouge)}
+
+/* Relance et appel */
+.relance{padding-top:0}
+.panneau{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 48px;align-items:center;background:linear-gradient(120deg,#23272e 0%,var(--noir) 60%);color:#e9ecef;border-radius:6px;padding:clamp(30px,5vw,60px);overflow:hidden}
+.panneau::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:repeating-linear-gradient(-60deg,var(--rouge) 0 14px,transparent 14px 28px)}
+.panneau .sur{color:#ff5a72}
+.panneau .sur::before{background:repeating-linear-gradient(-60deg,#ff5a72 0 5px,transparent 5px 9px)}
+.panneau h2{color:#fff;margin-bottom:12px}
+.panneau p{margin:0;color:#cfd4da}
+.panneau .cote-d{display:grid;gap:14px;justify-items:start}
+.panneau .tel{color:#fff}
+.appel .panneau{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+.appel .tel{font-size:clamp(38px,9vw,96px);color:#fff;margin-block:4px 12px}
+.appel .tel:hover,.panneau .tel:hover{color:#ff5a72}
+
+/* Devis */
+.devis .tel{display:inline-block;color:var(--rouge);margin-bottom:10px}
+form{background:var(--blanc);border:1px solid var(--trait);border-radius:6px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(13,15,18,.5)}
+.form-tete{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:16px 22px;background:var(--noir);color:#fff;font:600 12px/1.4 var(--texte);letter-spacing:.12em;text-transform:uppercase;border-bottom:8px solid transparent;border-image:repeating-linear-gradient(-60deg,var(--rouge) 0 10px,var(--noir) 10px 20px) 8}
+.form-tete b{font-weight:600;color:#ff5a72}
+.champs{display:grid;gap:20px;padding:24px 22px 22px}
+label{display:grid;gap:8px;font:600 14px/1 var(--texte)}
+input,select,textarea{font:400 17px/1.3 var(--texte);color:var(--encre);background:#fff;border:1px solid var(--trait);border-radius:4px;padding:14px;width:100%}
+textarea{resize:vertical;min-height:92px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rouge);box-shadow:0 0 0 3px rgba(200,16,46,.18)}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.plaque{display:grid;grid-template-columns:40px minmax(0,1fr) 34px;border:2px solid #14171a;border-radius:8px;overflow:hidden;background:#fbfbf7}
+.plaque i{background:#1f3f8a;color:#fff;font:700 13px/1 var(--texte);font-style:normal;display:grid;place-items:end center;padding-bottom:8px}
+.plaque input{border:0;border-radius:0;background:transparent;color:#14171a;text-align:center;font:700 clamp(21px,6.6vw,30px)/1 var(--texte);letter-spacing:.08em;text-transform:uppercase;padding:12px 4px;box-shadow:none}
+.plaque input::placeholder{color:#a9aeb4}
+.plaque:focus-within{box-shadow:0 0 0 3px rgba(200,16,46,.3)}
+form .btn{width:100%}
+.retour{margin:0;font-size:14.5px;line-height:1.5;min-height:1.5em;color:var(--rouge-fonce)}
+
+/* Horaires et accès */
+#acces{background:var(--argent);border-top:1px solid var(--trait)}
+.acces{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,88px)}
+dl{margin:0;background:var(--blanc);border:1px solid var(--trait);border-radius:6px;padding:6px 22px}
+dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--trait)}
+dl div:last-child{border-bottom:0}
+dt{font:700 19px/1.3 var(--titre)}
+dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+dl .ferme dt,dl .ferme dd{color:var(--doux)}
+address{font:italic 800 clamp(27px,3.1vw,38px)/1.1 var(--titre);text-transform:uppercase;font-style:italic;margin-bottom:18px}
+.acces ul{margin:0 0 28px;padding:0;list-style:none}
+.acces li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--trait)}
+.acces li::before{content:"";position:absolute;left:0;top:19px;width:18px;height:8px;background:repeating-linear-gradient(-60deg,var(--rouge) 0 4px,transparent 4px 8px)}
+
+/* Pied de page */
+body>footer{background:var(--noir);color:#aab1ba;padding:0 0 110px;font-size:15px;line-height:1.6}
+body>footer .pied{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px;padding-top:56px}
+body>footer p{margin:0 0 10px;max-width:none}
+body>footer .logo{margin:0 0 16px}
+body>footer .logo b{color:#fff}
+body>footer .logo small{color:#ff5a72}
+.pied-titre{font:italic 800 18px/1.2 var(--titre);text-transform:uppercase;color:#fff;margin:4px 0 14px!important}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pied a{text-decoration:none}
+.pied ul a{color:#dfe3e7;transition:color .15s}
+.pied ul a:hover{color:#ff5a72}
+.pied-tel{display:inline-block;font:italic 800 28px/1.1 var(--titre);color:#fff;white-space:nowrap;margin-top:2px;transition:color .15s}
+.pied-tel:hover{color:#ff5a72}
+.pied-lien{display:inline-block;font:italic 700 15px/1 var(--titre);text-transform:uppercase;letter-spacing:.03em;color:var(--encre);background:var(--chrome);padding:11px 22px 12px;clip-path:var(--coupe);margin-top:6px;transition:filter .15s}
+.pied-lien:hover{filter:brightness(.92)}
+body>footer .pied-bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;margin-top:44px;padding-top:22px;font-size:13.5px;border-top:1px solid rgba(255,255,255,.16)}
+body>footer .pied-bas p{margin:0}
+
+.barre{display:none}
+@media (min-width:901px){body>footer{padding-bottom:36px}}
+@media (max-width:1000px){
+  .prestas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:900px){
+  html{scroll-padding-top:160px}
+  .wrap{padding-inline:20px}
+  header .wrap{flex-wrap:wrap;gap:4px 16px;padding-block:8px 6px}
+  header .btn{display:none}
+  nav{order:3;flex:0 0 100%;flex-wrap:wrap;gap:2px;row-gap:2px;margin-inline:-8px}
+  nav a{font-size:14.5px;padding:8px 10px}
+  .tete-h,.tete,.duo,.grille,.avis,.acces,.panneau{grid-template-columns:minmax(0,1fr)}
+  .tete{gap:14px;margin-bottom:32px}
+  .haut .cadre{clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+  .preuves .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .preuves .wrap>div{padding:16px 8px 18px 16px}
+  .preuves .wrap>div:nth-child(odd){padding-left:0;border-left:0}
+  .preuves .wrap>div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.16)}
+  .preuves b{font-size:19px}
+  .portes .wrap,.assurance ul{grid-template-columns:minmax(0,1fr)}
+  .porte img{aspect-ratio:16/9}
+  .galerie .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .etapes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .engage .cadre img{aspect-ratio:4/3}
+  body>footer .pied{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 24px}
+  .pied-nom{grid-column:1/-1}
+  .barre{display:grid;grid-template-columns:1fr 1fr;position:fixed;z-index:7;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--noir);border-top:3px solid var(--rouge)}
+  .barre a{font:italic 700 17px/1 var(--titre);text-transform:uppercase;text-decoration:none;text-align:center;padding:19px 8px;color:#fff;white-space:nowrap}
+  .barre a.fort{background:var(--rouge)}
+}
+@media (max-width:560px){
+  .prestas,.etapes{grid-template-columns:minmax(0,1fr)}
+  .deux{grid-template-columns:minmax(0,1fr)}
+  th,td{padding:13px 10px}
+  td b{font-size:20px}
+  .btn{padding:16px 24px 17px}
+  .actions .btn{flex:1 1 100%}
+  dl{padding:4px 16px}
+  body>footer .pied{grid-template-columns:minmax(0,1fr)}
+  .teintes li{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html,.piste{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* Démo : comparer les formules, pastilles « + Pro » */
+.comparer-ouvrir{flex:none;font:500 12.5px/1 var(--texte);letter-spacing:.05em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 14px;cursor:pointer}
+.comparer-ouvrir:hover{background:rgba(255,255,255,.16)}
+.comparer{--c-fond:var(--blanc);--c-texte:var(--encre);--c-accent:var(--rouge);--c-trait:var(--trait);--c-rayon:4px;width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:var(--c-rayon);background:var(--c-fond);color:var(--c-texte);overflow-x:hidden;overflow-y:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.comparer::backdrop{background:rgba(10,10,10,.62)}
+.comparer-in{padding:clamp(20px,3.4vw,34px)}
+.comparer-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.comparer-sur{font:600 11.5px/1.3 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--c-accent);margin:0 0 8px;max-width:none}
+.comparer h2{font-size:clamp(24px,3.2vw,34px);line-height:1.08;margin:0;color:inherit}
+.comparer-fermer{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:999px;border:1px solid var(--c-trait);background:transparent;color:inherit;cursor:pointer}
+.comparer-fermer:hover{background:var(--c-texte);color:var(--c-fond)}
+.comparer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.comparer-col{position:relative;border:1px solid var(--c-trait);border-radius:var(--c-rayon);padding:24px 20px 20px;display:flex;flex-direction:column;min-width:0;background:transparent}
+.comparer-col[aria-current=true]{border-color:var(--c-accent);box-shadow:inset 0 0 0 1px var(--c-accent)}
+.comparer-col[aria-current=true]::after{content:"Formule affichée";position:absolute;top:-10px;left:16px;background:var(--c-accent);color:#fff;font:600 10.5px/1 var(--texte);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.comparer-nom{font:700 28px/1 var(--titre);margin:0 0 8px;max-width:none;color:inherit;font-style:italic;text-transform:uppercase;font-weight:800}
+.comparer-slogan{margin:0 0 14px;font:400 15px/1.4 var(--texte);opacity:.8;max-width:none;color:inherit}
+.comparer-prix{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--c-trait);font:400 15px/1.3 var(--texte);max-width:none;color:inherit}
+.comparer-prix b{font:700 30px/1 var(--titre);margin-right:6px;font-variant-numeric:tabular-nums}
+.comparer-col ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font:400 15px/1.4 var(--texte)}
+.comparer-col li{position:relative;padding:0 0 0 24px;margin:0;border:0;display:block;background:none}
+.comparer-col li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2px solid var(--c-accent);border-bottom:2px solid var(--c-accent);transform:rotate(-45deg)}
+.comparer-col li.tout{padding-left:0;font-weight:700}
+.comparer-col li.tout::before{display:none}
+.comparer-choix{margin-top:auto;align-self:flex-start;font-size:15px;padding:14px 20px}
+.comparer-note{margin:18px 0 0;font:400 13px/1.5 var(--texte);opacity:.72;max-width:none;color:inherit}
+body[data-formule=essentiel] .presta{flex-direction:row;align-items:center;gap:16px;padding:26px 22px 20px}
+body[data-formule=essentiel] .presta svg{flex:none;width:34px;height:34px}
+body[data-formule=essentiel] .presta:hover{transform:none;box-shadow:none}
+.prestas-note{margin:24px 0 0;font-size:16.5px;color:var(--doux);max-width:none}
+.prestas-note a{color:var(--rouge-fonce);font-weight:600}
+main section.pro{position:relative}
+.pastille-pro{position:absolute;top:12px;right:12px;z-index:5;font:600 10.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;background:#141412;color:#fff;padding:6px 10px;border-radius:999px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+@media (max-width:640px){.comparer-cols{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:520px){.demo-barre{gap:8px;padding:0 8px}.bascule button{padding:8px 10px}.comparer-ouvrir{padding:9px 10px}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<!-- mesure d'audience sans cookies -->
+<script>
+(function(){
+  if(!/(^|\.)mikv\.io$/.test(location.hostname)&&location.search.indexOf('ph_test')<0)return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing reset set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_BGk9wATHCg7ebWYEhffAf5fpjSEuUv3uKc8KnrVCZrAB',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_feature_flags:true});
+  posthog.register({demo:'carrosserie'});
+  function envoi(nom,p){try{posthog.capture(nom,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var c=e.target.closest?e.target:null;if(!c)return;
+    var a=c.closest('a[href]'),h=a?a.getAttribute('href'):'';
+    if(h.indexOf('tel:')===0)return envoi('clic_appeler');
+    if(h.indexOf('/maps/dir')>-1)return envoi('clic_itineraire');
+    if(h.indexOf('/maps/search')>-1)return envoi('clic_avis_google');
+    var b=c.closest('.bascule button');if(b)return envoi('formule_affichee',{formule:b.dataset.f});
+    if(c.closest('.btn-comparer,#ouvrir-comparer'))return envoi('comparer_ouvert');
+    var ch=c.closest('[data-choisir]');if(ch)return envoi('formule_affichee',{formule:ch.dataset.choisir,depuis:'comparer'});
+    if(c.closest('.plein-btn'))return envoi('plein_ecran');
+    var o=c.closest('.onglets button');if(o)return envoi('style_affiche',{style:o.textContent.trim()});
+  },true);
+  document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
+})();
+</script>
+</head>
+<body data-formule="essentiel">
+<div class="demo-barre"><span class="quoi">Démo, carrosserie fictive · <span id="resume"></span></span><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div><button type="button" class="comparer-ouvrir" id="comparer-ouvrir" aria-haspopup="dialog">Comparer</button></div>
+<dialog class="comparer" id="comparer" aria-labelledby="comparer-titre"><div class="comparer-in">
+  <div class="comparer-tete">
+    <div><p class="comparer-sur">Démonstration · les deux formules</p><h2 id="comparer-titre">Ce que le Pro ajoute à l'Essentiel</h2></div>
+    <button type="button" class="comparer-fermer" aria-label="Fermer la comparaison"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="comparer-cols">
+    <article class="comparer-col" data-col="essentiel">
+      <p class="comparer-nom">Essentiel</p>
+      <p class="comparer-slogan">La vitrine : on vous trouve et on vous appelle.</p>
+      <p class="comparer-prix"><b>390 €</b>puis 29 €/mois</p>
+      <ul>
+        <li>Une seule page, adaptée au téléphone</li>
+        <li>Présentation de la carrosserie et quelques photos</li>
+        <li>Liste des prestations, sans les prix</li>
+        <li>Avis Google</li>
+        <li>Horaires, adresse, itinéraire</li>
+        <li>Contact par téléphone uniquement</li>
+        <li>1 modification par mois</li>
+      </ul>
+      <button type="button" class="btn sombre comparer-choix" data-f="essentiel">Voir l'Essentiel</button>
+    </article>
+    <article class="comparer-col" data-col="pro">
+      <p class="comparer-nom">Pro</p>
+      <p class="comparer-slogan">Le site qui travaille pour vous, même atelier fermé.</p>
+      <p class="comparer-prix"><b>790 €</b>puis 49 €/mois</p>
+      <ul>
+        <li class="tout">Tout l'Essentiel, plus :</li>
+        <li>Demande de devis en ligne 24 h/24 (plaque, type de dégât), reçue par email</li>
+        <li>Forfaits avec les prix et détail de chaque prestation</li>
+        <li>Galerie de réalisations</li>
+        <li>5 pages, une par rubrique, pour mieux ressortir sur Google</li>
+        <li>Modifications illimitées</li>
+      </ul>
+      <button type="button" class="btn comparer-choix" data-f="pro">Voir le Pro</button>
+    </article>
+  </div>
+  <p class="comparer-note">Prix de création du site, puis abonnement mensuel qui couvre le nom de domaine, l'hébergement et les modifications. Ce panneau fait partie de la démonstration, pas du site de la carrosserie. En formule Pro, la pastille « + Pro » signale ce qui s'ajoute.</p>
+</div></dialog>
+
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#haut">
+      <svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path d="M9 3h34l-6 40H3z" fill="#0d0f12"/><path d="M9 3h34l-1.2 8H7.8z" fill="#c8102e"/><path d="M14.5 16l6.4 19h4.2l6.4-19h-4.3L23 29.5 18.8 16z" fill="#fbfcfd"/></svg>
+      <span><b>Carrosserie Vauclin</b><small>Tôlerie · Peinture</small></span>
+    </a>
+    <nav aria-label="Menu"><a href="#prestations">Prestations</a><a class="ess" href="#atelier">L'atelier</a><a class="pro" href="#atelier">Réalisations</a><a class="pro" href="#forfaits">Forfaits</a><a class="ess" href="#avis">Avis</a><a class="ess" href="#acces">Horaires</a><a class="pro" href="#devis">Devis</a></nav>
+    <a class="btn pro" href="#devis">Demander un devis</a><a class="btn ess" href="tel:+33353014782">Appeler</a>
+  </div>
+</header>
+
+<main>
+<div class="haut" id="haut" data-page="accueil">
+  <div class="wrap tete-h">
+    <div>
+      <span class="sur">Carrosserie indépendante · depuis 1987</span>
+      <h1>Un choc,<br>une rayure ?<br><span>Comme neuve.</span></h1>
+      <p>Tôlerie, peinture en cabine, débosselage sans peinture : on répare votre carrosserie, on s'occupe de votre assurance et vous connaissez le prix avant les travaux.</p>
+      <div class="actions">
+        <a class="btn pro" href="#devis">Demander un devis</a>
+        <a class="btn creux pro" href="tel:+33353014782">03 53 01 47 82</a>
+        <a class="btn ess" href="tel:+33353014782">Appeler le 03 53 01 47 82</a>
+        <a class="btn creux ess" href="#prestations">Voir les prestations</a>
+      </div>
+      <ul class="teintes" aria-label="Exemples de teintes">
+        <li><i style="--c:#c8102e"></i>Rouge laque</li>
+        <li><i style="--c:#cfd4d9"></i>Gris perle</li>
+        <li><i style="--c:#1c2a4a"></i>Bleu nuit</li>
+        <li><i style="--c:#16181b"></i>Noir profond</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="cadre"><img src="cabine.jpg" alt="Un peintre en polo rouge, masque sur le visage, pistolet à la main devant une caisse de voiture grise en cabine de peinture" width="1600" height="1200"></div>
+    </figure>
+  </div>
+  <div class="preuves">
+    <div class="wrap">
+      <div><b>4,8 / 5</b><span>sur 164 avis Google</span></div>
+      <div><b>Toutes assurances</b><span>on monte le dossier avec vous</span></div>
+      <div><b>Devis gratuit</b><span class="pro">sur simple photo, sous 24 h</span><span class="ess">par téléphone ou à l'atelier</span></div>
+      <div><b>Véhicule de prêt</b><span>pendant les travaux</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="portes pro" data-page="accueil">
+  <div class="wrap">
+    <a class="porte" href="#prestations"><img src="pistolet.jpg" alt="" loading="lazy" width="1600" height="1067"><div><span><b>Prestations</b><small>Tôlerie, peinture, vitrages</small></span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6"/></svg></div></a>
+    <a class="porte" href="#forfaits"><img src="lustrage.jpg" alt="" loading="lazy" width="1600" height="1060"><div><span><b>Forfaits</b><small>Les prix affichés</small></span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6"/></svg></div></a>
+    <a class="porte" href="#atelier"><img src="vehicule.jpg" alt="" loading="lazy" width="1600" height="1067"><div><span><b>Réalisations</b><small>L'atelier en photos</small></span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6"/></svg></div></a>
+  </div>
+</section>
+
+<section class="engage pro" data-page="accueil">
+  <div class="wrap duo">
+    <div>
+      <span class="sur">Nos engagements</span>
+      <h2>La bonne teinte, le bon prix, le bon délai</h2>
+      <ul class="promesses">
+        <li><div><b>Un devis sur photo en 24 h</b><span>Envoyez deux photos du dégât : vous recevez un prix écrit, sans vous déplacer.</span></div></li>
+        <li><div><b>La teinte retrouvée au code près</b><span>On part du code couleur du constructeur et on ajuste à l'œil sur votre voiture.</span></div></li>
+        <li><div><b>Peinture garantie 3 ans</b><span>Sur facture, contre le décollement et la perte de brillant.</span></div></li>
+      </ul>
+      <a class="btn sombre" href="#atelier">Voir nos réalisations</a>
+    </div>
+    <figure class="photo">
+      <div class="cadre"><img src="peintre.jpg" alt="Un peintre en combinaison blanche et masque peint un pare-chocs gris au pistolet" loading="lazy" width="1100" height="1650"></div>
+      <figcaption>Peinture en cabine fermée</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="prestations" data-page="prestations">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="sur">Prestations</span><h2>Ce qu'on répare tous les jours</h2></div>
+      <p>De la portière enfoncée sur un parking à la remise en ligne après un accident. Si ce n'est pas dans la liste, <span class="pro">envoyez une photo</span><span class="ess">appelez</span> : on vous dit tout de suite si on sait faire.</p>
+    </div>
+    <div class="prestas">
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27h4m26 0h4v-6l-6-3-5-7H14l-6 8-4 2v6"/><circle cx="12" cy="28" r="4"/><circle cx="30" cy="28" r="4"/><path d="M16 27h10M15 18h14"/></svg>
+        <div><span class="ref">01 · Tôlerie</span><h3>Tôlerie et remplacement</h3></div>
+        <p class="pro">Aile, portière, capot, pare-chocs : on redresse ce qui peut l'être et on remplace le reste, pièces d'origine ou équivalentes.</p>
+        <span class="des pro">Sur devis <b>gratuit</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h18v8H8zM26 14h6l4-3M26 18h5M16 20v6l-3 10h8l-1-10v-6M12 12V6h10v6"/><path d="M37 9v.1M38 13v.1M37 17v.1"/></svg>
+        <div><span class="ref">02 · Peinture</span><h3>Peinture en cabine</h3></div>
+        <p class="pro">Teinte préparée au code constructeur, appliquée en cabine fermée puis cuite. Raccord invisible avec les éléments voisins.</p>
+        <span class="des pro">Dès <b>190 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16c6 0 9 0 12 0 3 8 7 8 10 0 3 0 6 0 12 0"/><path d="M21 34V24M17 28l4-4 4 4"/></svg>
+        <div><span class="ref">03 · Débosselage</span><h3>Débosselage sans peinture</h3></div>
+        <p class="pro">Coup de portière, grêle, petite bosse : la tôle est remise en forme par l'intérieur, la peinture d'origine reste intacte.</p>
+        <span class="des pro">Dès <b>90 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30l5-18h20l5 18z"/><path d="M19 19l3 3-2 3 4 2"/></svg>
+        <div><span class="ref">04 · Vitrages</span><h3>Pare-brise et vitrages</h3></div>
+        <p class="pro">Réparation d'impact ou remplacement du pare-brise, des vitres latérales et de la lunette, avec recalibrage des caméras.</p>
+        <span class="des pro">Impact <b>79 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10c-8 0-12 5-12 11s4 11 12 11c3 0 4-5 4-11s-1-11-4-11z"/><path d="M27 14h9M27 21h9M27 28h9"/></svg>
+        <div><span class="ref">05 · Optiques</span><h3>Rénovation d'optiques</h3></div>
+        <p class="pro">Phares jaunis ou ternes : ponçage, polissage et vernis de protection. Vous y voyez mieux, et ça passe au contrôle technique.</p>
+        <span class="des pro">La paire <b>89 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 31h32M9 31V19h24v12M9 19l4-8h16l4 8"/><path d="M15 25h12M21 11V6"/></svg>
+        <div><span class="ref">06 · Structure</span><h3>Redressage sur marbre</h3></div>
+        <p class="pro">Après un choc important, le châssis est mesuré puis remis aux cotes du constructeur sur notre marbre.</p>
+        <span class="des pro">Sur devis <b>gratuit</b></span>
+      </article>
+    </div>
+    <p class="prestas-note ess">Un prix pour votre voiture ? Appelez le <a href="tel:+33353014782">03 53 01 47 82</a> : le devis est gratuit.</p>
+  </div>
+</section>
+
+<section class="assurance" data-page="prestations">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="sur">Assurance</span><h2>Sinistre ? On s'occupe du dossier</h2></div>
+      <p>Vous êtes libre de choisir votre carrossier, quelle que soit votre assurance. Nous travaillons avec toutes les compagnies.</p>
+    </div>
+    <ul>
+      <li><b>Aide à la déclaration</b><span>On remplit avec vous la déclaration de sinistre et on envoie les photos à votre assureur.</span></li>
+      <li><b>Rendez-vous avec l'expert</b><span>L'expert passe à l'atelier. Vous n'avez pas à vous déplacer une seconde fois.</span></li>
+      <li><b>Pas d'avance de frais</b><span>Quand votre contrat le permet, l'assurance nous règle directement. Vous ne payez que la franchise.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="atelier" id="atelier" data-page="atelier">
+  <div class="wrap duo">
+    <figure class="photo">
+      <div class="cadre"><img src="lustrage.jpg" alt="Deux mains guident une polisseuse sur un capot sombre où elles se reflètent" loading="lazy" width="1600" height="1060"></div>
+      <figcaption>3 carrossiers-peintres · 1 cabine · 1 marbre</figcaption>
+    </figure>
+    <div>
+      <span class="sur">L'atelier</span>
+      <h2>Trente-cinq ans de tôle et de peinture</h2>
+      <p>La carrosserie a été ouverte en 1987 par Michel Vauclin. Son fils Thomas l'a reprise en 2014 avec la même idée : une voiture doit repartir sans qu'on devine où était le choc.</p>
+      <ul class="promesses">
+        <li class="pro"><div><b>Un devis sur photo en 24 h</b><span>Envoyez deux photos du dégât : vous recevez un prix écrit, sans vous déplacer.</span></div></li>
+        <li><div><b>La teinte retrouvée au code près</b><span>On part du code couleur du constructeur et on ajuste à l'œil sur votre voiture.</span></div></li>
+        <li><div><b>Peinture garantie 3 ans</b><span>Sur facture, contre le décollement et la perte de brillant.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="galerie pro" data-page="atelier" aria-label="Photos de l'atelier">
+  <div class="wrap">
+    <figure><div class="cadre"><img src="cabine.jpg" alt="Un peintre devant une caisse de voiture grise en cabine" loading="lazy" width="1600" height="1200"></div><figcaption>Mise en apprêt</figcaption></figure>
+    <figure><div class="cadre"><img src="pistolet.jpg" alt="Un pistolet à peinture au-dessus de pièces de carrosserie noires posées sur des tréteaux" loading="lazy" width="1600" height="1067"></div><figcaption>Pièces en cabine</figcaption></figure>
+    <figure><div class="cadre"><img src="finition.jpg" alt="Un homme accroupi lustre l'aile d'une voiture rouge dans un atelier" loading="lazy" width="956" height="1700"></div><figcaption>Lustrage final</figcaption></figure>
+    <figure><div class="cadre"><img src="vehicule.jpg" alt="Un break gris sur un pont dans un atelier clair, pare-chocs arrière déposé, à côté de la cabine de peinture" loading="lazy" width="1600" height="1067"></div><figcaption>Pare-chocs déposé, avant peinture</figcaption></figure>
+  </div>
+</section>
+
+<section id="deroule" class="pro" data-page="prestations">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="sur">Comment ça se passe</span><h2>De la photo aux clés rendues</h2></div>
+      <p>Quatre étapes, et aucune surprise au moment de payer.</p>
+    </div>
+    <ol class="etapes">
+      <li><h3>La photo</h3><p>Vous envoyez deux photos du dégât et votre plaque, ou vous passez à l'atelier.</p></li>
+      <li><h3>Le devis</h3><p>Prix écrit sous 24 h, avec le détail des pièces, de la peinture et des heures.</p></li>
+      <li><h3>La réparation</h3><p>Tôlerie, apprêt, peinture en cabine, remontage. Voiture de prêt pendant ce temps.</p></li>
+      <li><h3>La restitution</h3><p>Voiture lavée, rendue à la date prévue. On fait le tour ensemble avant de signer.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="forfaits pro" id="forfaits" data-page="forfaits">
+  <div class="wrap grille">
+    <div>
+      <span class="sur">Forfaits</span>
+      <h2>Des prix affichés</h2>
+      <table>
+        <thead><tr><th scope="col">Prestation</th><th scope="col">Prix TTC</th></tr></thead>
+        <tbody>
+          <tr><td>Débosselage sans peinture<small>Une bosse de la taille d'une pièce de 2 €</small></td><td><b>90 €</b></td></tr>
+          <tr><td>Retouche de rayure<small>Raccord de peinture sur un élément</small></td><td><b>190 €</b></td></tr>
+          <tr><td>Peinture d'un pare-chocs<small>Dépose, préparation, peinture, repose</small></td><td><b>320 €</b></td></tr>
+          <tr><td>Peinture d'une aile ou d'une portière<small>Teinte au code constructeur, vernis compris</small></td><td><b>390 €</b></td></tr>
+          <tr><td>Rénovation des deux optiques<small>Polissage et vernis de protection</small></td><td><b>89 €</b></td></tr>
+          <tr><td>Réparation d'un impact de pare-brise<small>Souvent pris en charge par l'assurance</small></td><td><b>79 €</b></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td>Taux horaire carrosserie</td><td><b>68 €</b></td></tr>
+        </tfoot>
+      </table>
+      <p class="note">Prix d'exemple pour une citadine, teinte unie. Le devis précis est gratuit.</p>
+    </div>
+    <div class="cote">
+      <figure class="photo">
+        <div class="cadre"><img src="pistolet.jpg" alt="Un pistolet à peinture tenu d'une main gantée au-dessus de pièces de carrosserie noires, en cabine" loading="lazy" width="1600" height="1067"></div>
+      </figure>
+      <h3>Teinte métallisée ou nacrée : <b>+ 15 %</b></h3>
+      <p>Ces peintures demandent une couche de plus. Le supplément est écrit sur le devis, jamais ajouté après.</p>
+      <ul class="teintes" aria-label="Types de teintes">
+        <li><i style="--c:#e9e9e4"></i>Unie</li>
+        <li><i style="--c:#8b939c"></i>Métallisée</li>
+        <li><i style="--c:#7a1024"></i>Nacrée</li>
+      </ul>
+      <a class="btn" href="#devis">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<section id="avis" data-page="accueil">
+  <div class="wrap avis">
+    <div class="score">
+      <span class="sur">Avis clients</span>
+      <b>4,8</b>
+      <div class="et" aria-hidden="true">★★★★★</div>
+      <span>164 avis sur Google</span>
+    </div>
+    <div class="carrousel">
+      <div class="car-tete">
+        <span><b>5 avis</b> sur 164</span>
+        <div class="fleches">
+          <button type="button" id="avis-prec" aria-label="Avis précédent" aria-controls="piste"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+          <button type="button" id="avis-suiv" aria-label="Avis suivant" aria-controls="piste"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="piste" id="piste" role="group" aria-label="Avis clients Google">
+        <a class="carte" href="https://www.google.com/maps/search/?api=1&query=Carrosserie+Vauclin+Germigny" aria-label="Avis de Sylvie R., 5 étoiles sur 5. Ouvrir la fiche Google de la carrosserie"><span class="num"><b>Avis 01 / 05</b><span>Avis Google</span></span><span class="et5" aria-hidden="true">★★★★★</span><blockquote>« Portière enfoncée sur un parking. Devis reçu le soir même sur photo, voiture rendue en quatre jours. On ne voit plus rien. »</blockquote><span class="qui"><b>Sylvie R.</b> · Clio</span></a>
+        <a class="carte" href="https://www.google.com/maps/search/?api=1&query=Carrosserie+Vauclin+Germigny" aria-label="Avis de Karim B., 5 étoiles sur 5. Ouvrir la fiche Google de la carrosserie"><span class="num"><b>Avis 02 / 05</b><span>Avis Google</span></span><span class="et5" aria-hidden="true">★★★★★</span><blockquote>« Ils ont tout géré avec mon assurance et l'expert. Je n'ai payé que la franchise. »</blockquote><span class="qui"><b>Karim B.</b> · 308</span></a>
+        <a class="carte" href="https://www.google.com/maps/search/?api=1&query=Carrosserie+Vauclin+Germigny" aria-label="Avis de Jean-Paul M., 5 étoiles sur 5. Ouvrir la fiche Google de la carrosserie"><span class="num"><b>Avis 03 / 05</b><span>Avis Google</span></span><span class="et5" aria-hidden="true">★★★★★</span><blockquote>« Après la grêle, quinze bosses sur le toit, toutes enlevées sans repeindre. Travail soigné. »</blockquote><span class="qui"><b>Jean-Paul M.</b> · Duster</span></a>
+        <a class="carte" href="https://www.google.com/maps/search/?api=1&query=Carrosserie+Vauclin+Germigny" aria-label="Avis de Nadia L., 5 étoiles sur 5. Ouvrir la fiche Google de la carrosserie"><span class="num"><b>Avis 04 / 05</b><span>Avis Google</span></span><span class="et5" aria-hidden="true">★★★★★</span><blockquote>« La teinte de l'aile refaite est exactement celle du reste de la voiture. Prix conforme au devis. »</blockquote><span class="qui"><b>Nadia L.</b> · C3</span></a>
+        <a class="carte" href="https://www.google.com/maps/search/?api=1&query=Carrosserie+Vauclin+Germigny" aria-label="Avis de Bernard T., 5 étoiles sur 5. Ouvrir la fiche Google de la carrosserie"><span class="num"><b>Avis 05 / 05</b><span>Avis Google</span></span><span class="et5" aria-hidden="true">★★★★★</span><blockquote>« Phares rénovés avant le contrôle technique, fait dans l'heure. Voiture de prêt proposée sans que je demande. »</blockquote><span class="qui"><b>Bernard T.</b> · Kangoo</span></a>
+      </div>
+      <a class="tous" href="https://www.google.com/maps/search/?api=1&query=Carrosserie+Vauclin+Germigny">Voir tous les avis sur Google<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="relance pro" data-page="accueil">
+  <div class="wrap">
+    <div class="panneau">
+      <div>
+        <span class="sur">Devis gratuit</span>
+        <h2>Envoyez une photo, recevez un prix</h2>
+        <p>Réponse sous 24 h. Du lundi au vendredi, 8 h à 18 h 30. Le samedi, 8 h à 12 h.</p>
+      </div>
+      <div class="cote-d">
+        <a class="tel" href="tel:+33353014782">03 53 01 47 82</a>
+        <a class="btn" href="#devis">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="appel ess" id="appel">
+  <div class="wrap">
+    <div class="panneau">
+      <span class="sur">Devis gratuit</span>
+      <h2>Un coup de fil et on regarde ça</h2>
+      <a class="tel" href="tel:+33353014782">03 53 01 47 82</a>
+      <p>Du lundi au vendredi, 8 h à 18 h 30. Le samedi, 8 h à 12 h.</p>
+    </div>
+  </div>
+</section>
+
+<section class="devis pro" id="devis" data-page="devis">
+  <div class="wrap duo">
+    <div>
+      <span class="sur">Devis gratuit</span>
+      <h2>Décrivez le dégât, on vous donne un prix</h2>
+      <p>Avec votre plaque, on retrouve le modèle exact et le code de la teinte. On vous rappelle pour récupérer les photos, puis vous recevez le devis sous 24 h.</p>
+      <p style="margin-bottom:0">Plus simple par téléphone ?</p>
+      <a class="tel" href="tel:+33353014782">03 53 01 47 82</a>
+      <p>Du lundi au vendredi, 8 h à 18 h 30.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="form-tete"><span>Demande de devis</span><b>Réponse sous 24 h</b></div>
+      <div class="champs">
+        <label>Votre plaque
+          <span class="plaque"><i>F</i><input id="plaque" name="plaque" inputmode="text" autocomplete="off" placeholder="AB-123-CD" maxlength="9" aria-label="Plaque d'immatriculation"><i>51</i></span>
+        </label>
+        <label>Type de dégât
+          <select name="degat">
+            <option>Bosse, coup de portière</option><option>Rayure</option><option>Choc, accrochage</option><option>Grêle</option><option>Pare-brise, vitre</option><option>Phares ternis</option><option>Autre, je ne sais pas</option>
+          </select>
+        </label>
+        <label>Votre message
+          <textarea name="message" placeholder="Où se trouve le dégât ? Depuis quand ?"></textarea>
+        </label>
+        <div class="deux">
+          <label>Votre nom<input name="nom" autocomplete="name" required></label>
+          <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <button class="btn" type="submit">Recevoir mon devis</button>
+        <p class="retour" id="retour" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="acces" data-page="devis">
+  <div class="wrap acces">
+    <div>
+      <span class="sur">Horaires</span>
+      <h2>Ouvert six jours</h2>
+      <dl>
+        <div><dt>Lundi au vendredi</dt><dd>8 h – 12 h · 13 h 30 – 18 h 30</dd></div>
+        <div><dt>Samedi</dt><dd>8 h – 12 h</dd></div>
+        <div class="ferme"><dt>Dimanche</dt><dd>Fermé</dd></div>
+      </dl>
+    </div>
+    <div>
+      <span class="sur">Nous trouver</span>
+      <address>12 rue de Reims<br>51390 Germigny</address>
+      <ul>
+        <li>À 15 minutes de Reims, sortie Tinqueux</li>
+        <li>Parking clients devant l'atelier</li>
+        <li>Dépôt du véhicule possible dès 7 h 30</li>
+      </ul>
+      <a class="btn sombre" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51390+Germigny">Itinéraire</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="bande" aria-hidden="true"></div>
+  <div class="wrap pied">
+    <div class="pied-nom">
+      <a class="logo" href="#haut"><svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><path d="M9 3h34l-6 40H3z" fill="#23272e"/><path d="M9 3h34l-1.2 8H7.8z" fill="#c8102e"/><path d="M14.5 16l6.4 19h4.2l6.4-19h-4.3L23 29.5 18.8 16z" fill="#fbfcfd"/></svg><span><b>Carrosserie Vauclin</b><small>Tôlerie · Peinture</small></span></a>
+      <p>Carrosserie indépendante depuis 1987. Tôlerie, peinture en cabine, débosselage : devis gratuit<span class="pro"> sur photo</span>, toutes assurances.</p>
+    </div>
+    <div>
+      <p class="pied-titre">Nous trouver</p>
+      <p>12 rue de Reims<br>51390 Germigny</p>
+      <p>À 15 minutes de Reims, parking clients devant l'atelier.</p>
+      <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51390+Germigny">Itinéraire</a>
+    </div>
+    <div>
+      <p class="pied-titre">Horaires</p>
+      <p>Lundi au vendredi<br>8 h – 12 h · 13 h 30 – 18 h 30</p>
+      <p>Samedi, 8 h – 12 h<br>Dimanche, fermé</p>
+      <a class="pied-tel" href="tel:+33353014782">03 53 01 47 82</a>
+    </div>
+    <div>
+      <p class="pied-titre">Le site</p>
+      <ul>
+        <li><a href="#prestations">Prestations</a></li>
+        <li><a href="#atelier">L'atelier</a></li>
+        <li class="pro"><a href="#forfaits">Forfaits</a></li>
+        <li><a href="#avis">Avis clients</a></li>
+        <li class="pro"><a href="#devis">Demande de devis</a></li>
+        <li><a href="#acces">Horaires et accès</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap pied-bas">
+    <p>Site de démonstration : commerce fictif, cette carrosserie n'existe pas.</p>
+    <p>Photos : Pexels.</p>
+  </div>
+</footer>
+
+<div class="barre"><a class="pro fort" href="#devis">Devis gratuit</a><a class="ess fort" href="tel:+33353014782">Appeler</a><a class="pro" href="tel:+33353014782">03 53 01 47 82</a><a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51390+Germigny">Itinéraire</a></div>
+
+<script>
+
+/* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
+const corps = document.body, resume = document.getElementById("resume");
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+function page(nom, cible){
+  document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("actif", s.dataset.page === nom));
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    const t = document.querySelector(a.getAttribute("href")), p = t && t.closest("[data-page]");
+    if (p && p.dataset.page === nom) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const premier = document.querySelector('[data-page="' + nom + '"]');
+  if (cible && cible !== premier) cible.scrollIntoView({ behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
+}
+function formule(f){
+  corps.dataset.formule = f;
+  document.querySelectorAll(".bascule button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  resume.textContent = TEXTES[f];
+  document.querySelectorAll(".comparer-col").forEach(c => c.setAttribute("aria-current", c.dataset.col === f));
+  if (f === "pro") page("accueil");
+  else { document.querySelectorAll("nav a").forEach(a => a.removeAttribute("aria-current")); scrollTo({ top: 0, behavior: "instant" }); }
+}
+document.querySelectorAll(".bascule button").forEach(b => b.addEventListener("click", () => formule(b.dataset.f)));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || corps.dataset.formule !== "pro") return;
+  const t = document.querySelector(a.getAttribute("href")), s = t && t.closest("[data-page]");
+  if (!s) return;
+  e.preventDefault(); page(s.dataset.page, t);
+});
+/* Démo : panneau de comparaison et pastilles « + Pro » */
+const dlg = document.getElementById("comparer");
+document.getElementById("comparer-ouvrir").addEventListener("click", () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); });
+dlg.querySelector(".comparer-fermer").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.querySelectorAll(".comparer-choix").forEach(b => b.addEventListener("click", () => { dlg.close(); formule(b.dataset.f); }));
+document.querySelectorAll("main section.pro").forEach(s => {
+  const p = document.createElement("span"); p.className = "pastille-pro"; p.textContent = "+ Pro"; p.setAttribute("aria-hidden", "true"); s.prepend(p);
+});
+formule("essentiel");
+
+// Carrousel des avis : défilement au doigt, flèches désactivées aux extrémités, pas de défilement automatique
+const piste = document.getElementById("piste"), prec = document.getElementById("avis-prec"), suiv = document.getElementById("avis-suiv");
+function fleches(){
+  prec.disabled = piste.scrollLeft < 4;
+  suiv.disabled = piste.scrollLeft + piste.clientWidth > piste.scrollWidth - 4;
+}
+function avance(sens){
+  const carte = piste.querySelector(".carte");
+  piste.scrollBy({ left: sens * (carte.offsetWidth + 18) });
+}
+prec.addEventListener("click", () => avance(-1));
+suiv.addEventListener("click", () => avance(1));
+piste.addEventListener("scroll", fleches, { passive: true });
+if ("ResizeObserver" in window) new ResizeObserver(fleches).observe(piste); else addEventListener("resize", fleches);
+fleches();
+
+const plaque = document.getElementById("plaque"), retour = document.getElementById("retour");
+// Met la plaque au format AB-123-CD pendant la saisie
+plaque.addEventListener("input", () => {
+  const brut = plaque.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 7);
+  plaque.value = [brut.slice(0, 2), brut.slice(2, 5), brut.slice(5, 7)].filter(Boolean).join("-");
+});
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.nom.value.trim() || !f.tel.value.trim()) { retour.textContent = "Indiquez votre nom et votre téléphone pour recevoir le devis."; return; }
+  retour.textContent = "Merci " + f.nom.value.trim() + ". Démo : rien n'est envoyé, mais sur un vrai site la carrosserie reçoit votre demande de devis.";
+});
+</script>
+<!-- apparition -->
+<style>
+.ap{opacity:0;transform:translateY(22px)}
+.ap.vu{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.ap{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var attente=[];
+  function montre(el){el.classList.add('vu');setTimeout(function(){el.classList.remove('ap','vu')},900)}
+  function verifie(){
+    attente=attente.filter(function(el){
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return true;
+      if(r.top<innerHeight*0.92){montre(el);return false}
+      return true;
+    });
+  }
+  function prepare(){
+    document.querySelectorAll('main .wrap>*').forEach(function(el){
+      if(el.dataset.ap)return;
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed'||cs.position==='sticky')return;
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return;
+      el.dataset.ap='1';
+      if(r.top<innerHeight*0.92)return;
+      el.classList.add('ap');attente.push(el);
+    });
+    verifie();
+  }
+  if(document.readyState==='complete')prepare();else addEventListener('load',prepare);
+  addEventListener('scroll',verifie,{passive:true});
+  addEventListener('resize',verifie);
+  setInterval(function(){if(attente.length)verifie()},400);
+  document.addEventListener('click',function(){setTimeout(prepare,60)});
+})();
+</script>
+<!-- liens externes dans la page de présentation -->
+<script>
+(function(){
+  if(window.name!=='site-presentation'||window.parent===window)return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="http"]');
+    if(!a)return;
+    e.preventDefault();
+    window.parent.postMessage({lienExterne:a.href},'*');
+  });
+})();
+</script>
+</body>
+</html>

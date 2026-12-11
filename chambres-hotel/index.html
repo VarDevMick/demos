@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo site chambres d'hôtes · Le Clos Vauclin</title>
+<meta name="claude:search" content="Démonstration d'un site vitrine pour des chambres d'hôtes en Champagne, près de Reims. Hébergement fictif : Le Clos Vauclin, trois chambres à Germigny. Style hôtel contemporain, blanc et vert forêt, grandes photos, fiches des chambres, table d'hôtes, idées de visites et demande de réservation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Idée : un petit hôtel contemporain. Blanc pur, presque noir, un seul vert forêt.
+   Une seule famille (Manrope), gros titres serrés en bas de casse, traits de 1 px,
+   angles droits, beaucoup d'air. Les photos font le travail : plein cadre, hautes,
+   avec le nom et le prix posés dessus. */
+:root{
+  color-scheme: light;
+  --blanc:#ffffff;
+  --noir:#111413;
+  --gris:#5d6460;
+  --pale:#f4f5f3;
+  --trait:#dfe2de;
+  --vert:#1f4d3a;
+  --vert-fonce:#163a2b;
+  --vert-clair:#cfe0d6;
+  --police:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --marge:28px;
+  --large:1280px;
+  --bord:max(var(--marge), calc((100% - var(--large)) / 2 + var(--marge)));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:124px}
+body{margin:0;background:var(--blanc);color:var(--noir);font:400 17px/1.6 var(--police);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+figure{margin:0}
+:focus-visible{outline:2px solid var(--vert);outline-offset:3px}
+.wrap{max-width:var(--large);margin:0 auto;padding-inline:var(--marge)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,68px);max-width:13em}
+h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em}
+p{margin:0 0 14px;max-width:34em}
+.sur{display:block;font:600 13px/1 var(--police);letter-spacing:.02em;color:var(--vert);margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:600 15px/1 var(--police);text-decoration:none;padding:18px 26px;background:var(--vert);color:#fff;border:1px solid var(--vert);border-radius:0;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--vert-fonce);border-color:var(--vert-fonce)}
+.btn.creux{background:transparent;color:var(--noir);border-color:var(--noir)}
+.btn.creux:hover{background:var(--noir);color:#fff}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* Barre de démo et bascule */
+.demo-barre{position:sticky;top:0;z-index:8;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;background:#0b0d0c;color:#c9cec9;font:400 12.5px/1.2 var(--police);padding:0 12px}
+.demo-barre .quoi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bascule{display:flex;flex:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
+.bascule button{font:500 12.5px/1 var(--police);color:#fff;background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.bascule button[aria-pressed=true]{background:#fff;color:#0b0d0c}
+body[data-formule=essentiel] .pro{display:none!important}
+body[data-formule=pro] .ess{display:none!important}
+body[data-formule=pro] [data-page]:not(.actif){display:none!important}
+
+/* En-tête */
+header{position:sticky;top:46px;z-index:6;background:var(--blanc);border-bottom:1px solid var(--trait)}
+header .wrap{display:flex;align-items:center;gap:34px;min-height:66px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;font:600 19px/1 var(--police);letter-spacing:-.03em;white-space:nowrap}
+.logo i{width:14px;height:14px;background:var(--vert);flex:none}
+nav{display:flex;gap:30px}
+nav a{font:500 15px/1 var(--police);text-decoration:none;padding:25px 0 24px;border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav a:hover,nav a[aria-current]{border-color:var(--noir)}
+header .btn{padding:13px 20px}
+header .num{font:600 16px/1 var(--police);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Accueil : photo plein écran */
+.haut{position:relative;min-height:max(520px,calc(100svh - 113px));display:flex;align-items:flex-end;color:#fff;background:var(--noir);overflow:hidden}
+.haut>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.07);transform-origin:50% 100%}
+.haut::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,13,11,.86) 0%,rgba(9,13,11,.5) 34%,rgba(9,13,11,.08) 66%,rgba(9,13,11,0) 100%)}
+.haut .wrap{position:relative;z-index:1;width:100%;padding-block:0 clamp(34px,5vw,64px)}
+.puce{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--noir);font:600 13px/1 var(--police);padding:9px 12px;margin-bottom:24px;font-variant-numeric:tabular-nums}
+.puce svg{width:13px;height:13px;color:var(--vert)}
+h1{font-size:clamp(40px,6.6vw,96px);max-width:11.5em;letter-spacing:-.045em;line-height:.98}
+.haut p{font-size:clamp(16px,1.4vw,19px);max-width:30em;margin:22px 0 0;color:#eef1ee}
+
+/* Bande de réservation (Pro) et grand numéro (Essentiel) */
+.bande{border-bottom:1px solid var(--trait)}
+.bande form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;max-width:var(--large);margin:0 auto;padding-inline:var(--marge)}
+.bande label{display:grid;gap:8px;padding:22px 24px 20px 0;margin-right:24px;border-right:1px solid var(--trait);font:600 12.5px/1 var(--police);color:var(--gris)}
+.bande input,.bande select{font:600 19px/1.2 var(--police);letter-spacing:-.02em;color:var(--noir);background:transparent;border:0;border-radius:0;padding:4px 0;width:100%;min-width:0}
+.bande .btn{align-self:stretch;padding-inline:34px}
+.numero{border-bottom:1px solid var(--trait)}
+.numero .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-block:clamp(30px,4vw,52px)}
+.numero small{display:block;font:600 13px/1 var(--police);color:var(--vert);margin-bottom:14px}
+.numero a{font:600 clamp(42px,8vw,104px)/.95 var(--police);letter-spacing:-.05em;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.numero p{margin:0 0 8px;color:var(--gris);max-width:20em}
+
+section{padding-block:clamp(72px,9vw,136px)}
+.tete{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:clamp(30px,4vw,52px)}
+
+/* Trois portes (accueil Pro) */
+.portes{padding-bottom:0}
+.portes .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.porte{position:relative;display:block;color:#fff;text-decoration:none;overflow:hidden;background:var(--noir)}
+.porte img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .7s}
+.porte::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,13,11,.72),rgba(9,13,11,0) 55%)}
+.porte:hover img{transform:scale(1.04)}
+.porte.plein{background:var(--vert);transition:background .2s}
+.porte.plein::after{display:none}
+.porte.plein:hover{background:var(--vert-fonce)}
+.porte span{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;font:600 clamp(24px,2.4vw,32px)/1.05 var(--police);letter-spacing:-.03em}
+.porte small{display:block;margin-top:8px;font:500 14px/1.2 var(--police);letter-spacing:0;color:#e3e9e4}
+.porte svg{width:22px;height:22px;flex:none;margin-bottom:4px}
+
+/* Les hôtes */
+.hotes .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(36px,7vw,110px);align-items:end}
+.hotes .grand{font:500 clamp(24px,2.9vw,40px)/1.22 var(--police);letter-spacing:-.03em;max-width:19em;margin:0 0 28px}
+.hotes p{color:var(--gris)}
+.hotes img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.faits{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--noir)}
+.faits li{padding:18px 16px 0 0;font-size:14.5px;color:var(--gris);line-height:1.35}
+.faits b{display:block;font:600 clamp(24px,2.4vw,34px)/1 var(--police);letter-spacing:-.04em;color:var(--noir);margin-bottom:8px;font-variant-numeric:tabular-nums}
+
+/* Les chambres : rangée horizontale */
+.chambres{padding-bottom:clamp(60px,7vw,100px);background:var(--pale)}
+.fleches{display:flex;flex:none;padding-left:1px}
+.fleches button{width:52px;height:52px;display:grid;place-items:center;background:transparent;border:1px solid var(--noir);border-radius:0;color:var(--noir);cursor:pointer;margin-left:-1px}
+.fleches button:hover:not(:disabled){background:var(--noir);color:#fff}
+.fleches button:disabled{opacity:.28;cursor:default}
+.fleches svg{width:18px;height:18px}
+.rangee{display:flex;gap:2px;overflow-x:hidden;scroll-snap-type:x mandatory;padding-inline:var(--bord);scroll-padding-inline:var(--bord);scrollbar-width:thin;scrollbar-color:var(--noir) transparent;padding-bottom:18px;overscroll-behavior-x:contain}
+.carte{position:relative;flex:none;width:clamp(272px,34vw,500px);aspect-ratio:2/3;scroll-snap-align:start;overflow:hidden;background:var(--noir);color:#fff}
+.carte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carte::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,13,11,.8),rgba(9,13,11,0) 52%)}
+.carte .num{position:absolute;z-index:1;top:22px;left:24px;font:600 13px/1 var(--police);font-variant-numeric:tabular-nums}
+.carte .bas{position:absolute;z-index:1;left:24px;right:24px;bottom:24px}
+.carte h3{font-size:clamp(30px,3.2vw,46px);margin-bottom:14px}
+.carte .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid rgba(255,255,255,.45);padding-top:13px;font-size:15px}
+.carte .ligne b{font:600 22px/1 var(--police);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.carte .ligne b small{font:500 13px/1 var(--police);letter-spacing:0}
+.carte .voir{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:600 14px/1 var(--police);text-decoration:none;border-bottom:1px solid #fff;padding-bottom:5px}
+.carte .voir svg{width:14px;height:14px}
+.carte.plein{background:var(--vert);display:flex;flex-direction:column;justify-content:space-between;padding:24px}
+.carte.plein::after{display:none}
+.carte.plein h3{font-size:clamp(28px,3vw,42px);margin:0}
+.carte.plein ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.4)}
+.carte.plein li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.4);font-size:15px}
+
+/* Fiches des chambres (Pro) */
+.fiches{padding-top:clamp(60px,7vw,100px)}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,96px);align-items:center;padding-block:clamp(36px,5vw,70px);border-top:1px solid var(--trait)}
+.fiche:first-of-type{border-top:0;padding-top:0}
+.fiche:nth-of-type(even) figure{order:2}
+.fiche img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fiche h3{font-size:clamp(34px,4.4vw,60px);margin-bottom:18px}
+.fiche p{color:var(--gris)}
+.fiche dl{margin:26px 0 30px}
+dl{margin:0;border-top:1px solid var(--noir)}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--trait)}
+dt{color:var(--gris)}
+dd{margin:0;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.fiche .prix dd{font:600 24px/1 var(--police);letter-spacing:-.03em}
+
+/* La maison */
+.maison .duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);align-items:start}
+.maison .duo img{width:100%;aspect-ratio:7/5;object-fit:cover}
+.maison .duo p{color:var(--gris)}
+.maison dl{margin-top:26px}
+.rang{display:flex;gap:2px;margin-top:2px}
+.rang figure{flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;overflow:hidden}
+.rang img{width:100%;height:100%;object-fit:cover}
+.trio{margin-top:clamp(40px,5vw,72px)}
+.galerie{padding-top:0}
+.galerie .rang:first-of-type{margin-top:0}
+
+/* Table d'hôtes */
+.table{background:var(--vert);color:#fff}
+.table .sur{color:var(--vert-clair)}
+.table .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start}
+.table p{color:#e4ede7}
+.table .prix{font:600 clamp(60px,8vw,112px)/.9 var(--police);letter-spacing:-.05em;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.table .prix small{font:500 16px/1 var(--police);letter-spacing:0;margin-left:8px}
+.table ol{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.4)}
+.table li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.4)}
+.table li span{font-size:14px;color:var(--vert-clair)}
+
+/* Autour de nous (Pro) */
+.autour .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,6vw,100px);align-items:start}
+.autour .fixe{position:sticky;top:150px}
+.autour .fixe p{color:var(--gris);margin-top:22px}
+.lieux h3{font-size:15px;letter-spacing:0;font-weight:600;color:var(--vert);padding-bottom:14px;border-bottom:1px solid var(--noir);margin-top:48px}
+.lieux h3:first-child{margin-top:0}
+.lieux ul{list-style:none;margin:0;padding:0}
+.lieux li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--trait)}
+.lieux b{font:600 clamp(19px,1.8vw,23px)/1.2 var(--police);letter-spacing:-.025em}
+.lieux span{grid-column:1;font-size:15px;color:var(--gris)}
+.lieux em{grid-column:2;grid-row:1;font:500 15px/1.5 var(--police);font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Avis : rangée à faire défiler */
+.avis .tete{align-items:flex-end}
+.avis h2{font-size:clamp(26px,3vw,40px);max-width:none;line-height:1.1}
+.avis h2 b{display:block;font:600 clamp(88px,11vw,160px)/.86 var(--police);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.mots{gap:0;align-items:stretch}
+.mot{flex:none;width:clamp(276px,31vw,420px);scroll-snap-align:start;display:flex;flex-direction:column;gap:22px;padding:26px 26px 24px;border:1px solid var(--trait);margin-left:-1px;background:var(--blanc);color:inherit;text-decoration:none;transition:border-color .2s}
+.mot:first-child{margin-left:0}
+.mot:hover,.mot:focus-visible{border-color:var(--noir);position:relative;z-index:1}
+.etoiles{display:flex;gap:3px;color:var(--vert)}
+.etoiles svg{width:15px;height:15px}
+.mot p{margin:0;font:500 18px/1.45 var(--police);letter-spacing:-.015em}
+.qui{margin-top:auto;display:grid;gap:4px;padding-top:16px;border-top:1px solid var(--trait);font-size:14px;color:var(--gris)}
+.qui b{font-weight:600;font-size:16px;color:var(--noir)}
+.tous{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:600 15px/1 var(--police);text-decoration:none;border-bottom:1px solid var(--noir);padding-bottom:6px}
+.tous svg{width:14px;height:14px}
+
+/* Appel (Essentiel) */
+.appel{background:var(--vert);color:#fff}
+.appel .sur{color:var(--vert-clair)}
+.appel a.tel{display:inline-block;font:600 clamp(46px,9vw,128px)/.95 var(--police);letter-spacing:-.05em;text-decoration:none;margin:26px 0 22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.appel p{color:#e4ede7}
+
+/* Réserver (Pro) */
+.reserver{padding-bottom:0}
+.reserver .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,100px);align-items:start}
+.reserver .cote p{color:var(--gris);margin-top:22px}
+.reserver .cote .tel{display:block;font:600 clamp(30px,3.4vw,44px)/1 var(--police);letter-spacing:-.04em;text-decoration:none;margin-top:6px;font-variant-numeric:tabular-nums}
+.demande{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--noir)}
+.demande label{display:grid;gap:8px;padding:18px 0 16px;border-bottom:1px solid var(--trait);font:600 12.5px/1 var(--police);color:var(--gris)}
+.demande label:nth-of-type(odd){padding-right:22px;border-right:1px solid var(--trait)}
+.demande label:nth-of-type(even){padding-left:22px}
+.demande input,.demande select{font:600 19px/1.25 var(--police);letter-spacing:-.02em;color:var(--noir);background:transparent;border:0;border-radius:0;padding:4px 0;width:100%;min-width:0}
+.demande input::placeholder{color:#a9afab;font-weight:500}
+.bande input:focus-visible,.bande select:focus-visible,.demande input:focus-visible,.demande select:focus-visible{outline:0;box-shadow:0 2px 0 var(--vert)}
+.calcul{grid-column:1/-1;margin:0;max-width:none;padding:20px 0;border-bottom:1px solid var(--trait);font:500 17px/1.45 var(--police);min-height:66px}
+.calcul b{font-weight:600;color:var(--vert)}
+.demande .btn{grid-column:1/-1;margin-top:24px;padding-block:21px}
+.retour{grid-column:1/-1;margin:14px 0 0;max-width:none;font-size:15px;font-weight:600;color:var(--vert);min-height:1.6em}
+
+/* Accès */
+.acces .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start}
+address{font:600 clamp(28px,3.4vw,46px)/1.08 var(--police);font-style:normal;letter-spacing:-.04em;margin-bottom:22px}
+.acces p{color:var(--gris)}
+.acces .btn{margin-top:14px}
+
+body>footer{background:var(--noir);color:#aab2ad;padding:clamp(48px,6vw,84px) 0 0;font-size:15.5px;line-height:1.7}
+body>footer p{margin:0;max-width:none}
+.pied-tete{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 40px;padding-bottom:clamp(26px,3.4vw,44px);border-bottom:1px solid rgba(255,255,255,.18)}
+.pied-logo{display:flex;align-items:center;gap:12px;font:600 21px/1 var(--police);letter-spacing:-.03em;color:#fff;text-decoration:none}
+.pied-logo i{width:14px;height:14px;background:var(--vert-clair);flex:none}
+.pied-tel{font:600 clamp(34px,5.4vw,76px)/1 var(--police);letter-spacing:-.045em;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;transition:color .2s}
+.pied-tel:hover{color:var(--vert-clair)}
+.pied{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(24px,3.5vw,56px);padding-top:clamp(28px,3.4vw,44px)}
+.pied h2{font:600 12.5px/1 var(--police);letter-spacing:0;color:#7f8a84;max-width:none;margin:0 0 16px}
+.pied address{font-style:normal;font-weight:600;font-size:19px;line-height:1.35;letter-spacing:-.02em;color:#fff;margin-bottom:14px}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li a,.pied-lien{color:#fff;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.pied li a:hover{border-bottom-color:#fff}
+.pied-lien{display:inline-block;font-weight:600;border-bottom-color:rgba(255,255,255,.5);padding-bottom:3px}
+.pied-lien:hover{border-bottom-color:var(--vert-clair);color:var(--vert-clair)}
+.pied-bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(36px,4.5vw,60px);padding-block:20px 24px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:#7f8a84}
+
+/* Finitions au survol */
+.btn:active{transform:translateY(1px)}
+.logo i{transition:transform .25s}
+.logo:hover i{transform:rotate(45deg)}
+.carte .voir{transition:gap .2s}
+.carte .voir:hover{gap:13px}
+.carte:not(.plein) img{transition:transform .7s}
+.carte:not(.plein):hover img{transform:scale(1.03)}
+
+.barre{display:none}
+@media (max-width:980px){
+  :root{--marge:20px}
+  html{scroll-padding-top:164px}
+  header .wrap{flex-wrap:wrap;gap:0 16px;min-height:0;padding-top:14px}
+  header .btn{display:none}
+  header .num{font-size:15px}
+  nav{order:3;width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px;gap:24px;flex-wrap:wrap;row-gap:2px;}
+  nav::-webkit-scrollbar{display:none}
+  nav a{padding:16px 0 14px;font-size:14.5px}
+  .haut{min-height:max(460px,calc(100svh - 230px))}
+  .bande form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-inline:0}
+  .bande label{margin:0;padding:16px 20px 14px;border-right:0;border-bottom:1px solid var(--trait)}
+  .bande label:first-child{grid-column:1/-1}
+  .bande label:nth-child(2){border-right:1px solid var(--trait)}
+  .bande .btn{grid-column:1/-1;padding-block:20px}
+  .tete{align-items:flex-start;flex-direction:column;gap:22px}
+  .portes .wrap,.hotes .wrap,.fiche,.maison .duo,.table .wrap,.autour .wrap,.reserver .wrap,.acces .wrap{grid-template-columns:minmax(0,1fr)}
+  .porte img{aspect-ratio:16/10}
+  .hotes img{aspect-ratio:4/5;max-width:440px}
+  .faits{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:22px}
+  .fiche:nth-of-type(even) figure{order:0}
+  .fiche img{aspect-ratio:4/3}
+  .autour .fixe{position:static}
+  .porte.plein{min-height:190px}
+  body>footer{padding-bottom:64px}
+  .pied{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .barre{display:grid;grid-template-columns:1fr 1fr;position:fixed;z-index:7;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--noir);border-top:1px solid var(--noir)}
+  .barre a{font:600 15px/1 var(--police);text-decoration:none;text-align:center;padding:20px 8px;color:#fff;white-space:nowrap}
+  .barre a.fort{background:var(--vert)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .lieux li{grid-template-columns:minmax(0,1fr)}
+  .lieux em{grid-column:1;grid-row:auto;color:var(--vert)}
+  .demande{grid-template-columns:minmax(0,1fr)}
+  .demande label:nth-of-type(odd){padding-right:0;border-right:0}
+  .demande label:nth-of-type(even){padding-left:0}
+  .table li{grid-template-columns:76px minmax(0,1fr)}
+  .fleches button{width:46px;height:46px}
+  dl div{gap:14px}
+  .pied{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .porte img,.porte.plein,.btn,.mot,.logo i,.carte img,.carte .voir,.pied a,.pied-tel{transition:none}
+  .logo:hover i,.carte:not(.plein):hover img,.btn:active{transform:none}
+  .rangee{scroll-behavior:auto}
+}
+
+/* Démo : comparaison des formules, pastilles Pro, liste courte Essentiel */
+.comparer{flex:none;font:inherit;font-weight:600;font-size:12.5px;line-height:1;letter-spacing:.05em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 13px;cursor:pointer;transition:background .2s,color .2s}
+.comparer:hover{background:#fff;color:#111}
+.pastille-pro{display:none;position:absolute;top:12px;right:12px;z-index:3;font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#16181a;color:#f4f4f1;padding:6px 9px;border-radius:999px;pointer-events:none;white-space:nowrap}
+body[data-formule=pro] .pastille-pro{display:inline-block}
+.cmp{border:0;padding:0;width:min(880px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;background:var(--cmp-fond);color:var(--cmp-encre);border-radius:var(--cmp-rayon);font:400 15.5px/1.5 var(--cmp-texte);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.cmp::backdrop{background:rgba(10,12,10,.62)}
+.cmp-tete{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:26px 26px 0}
+.cmp h2{font:var(--cmp-titre);font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0;letter-spacing:normal;text-transform:none;color:inherit}
+.cmp-fermer{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--cmp-trait);border-radius:999px;background:transparent;color:inherit;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.cmp-fermer:hover{background:var(--cmp-encre);color:var(--cmp-fond)}
+.cmp-intro{margin:10px 26px 22px;max-width:44em;color:var(--cmp-doux)}
+.cmp-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 26px}
+.cmp-col{border:1px solid var(--cmp-trait);border-radius:var(--cmp-rayon);padding:22px;display:flex;flex-direction:column;min-width:0;background:var(--cmp-carte)}
+.cmp-col.ici{border-color:var(--cmp-accent);box-shadow:inset 0 0 0 1px var(--cmp-accent)}
+.cmp-etq{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;font:700 12px/1 var(--cmp-texte);letter-spacing:.16em;text-transform:uppercase;color:var(--cmp-accent);min-height:22px}
+.cmp-ici{display:none;font-size:10.5px;letter-spacing:.1em;background:var(--cmp-accent);color:#fff;padding:5px 9px;border-radius:999px}
+.cmp-col.ici .cmp-ici{display:inline-block}
+.cmp h3{font:var(--cmp-titre);font-size:27px;line-height:1.1;margin:12px 0 8px;letter-spacing:normal;text-transform:none;color:inherit}
+.cmp-prix{margin:0;color:var(--cmp-doux);font-variant-numeric:lining-nums tabular-nums}
+.cmp-prix b{font:var(--cmp-titre);font-size:30px;line-height:1;color:var(--cmp-encre);margin-right:6px}
+.cmp-phrase{margin:12px 0 0;font-weight:600}
+.cmp ul{list-style:none;padding:0;margin:14px 0 22px;border-top:1px solid var(--cmp-trait)}
+.cmp li{padding:9px 0 9px 26px;border-bottom:1px solid var(--cmp-trait);position:relative;font-size:15px}
+.cmp li::before{content:"";position:absolute;left:3px;top:15px;width:11px;height:6px;border-left:2px solid var(--cmp-accent);border-bottom:2px solid var(--cmp-accent);transform:rotate(-45deg)}
+.cmp li.non{color:var(--cmp-doux)}
+.cmp li.non::before{width:11px;height:0;border-left:0;transform:none;top:20px;border-bottom-color:var(--cmp-doux)}
+.cmp-voir{margin-top:auto;font:600 14.5px/1 var(--cmp-texte);padding:15px 18px;border-radius:var(--cmp-rayon-btn);border:1px solid var(--cmp-encre);background:transparent;color:var(--cmp-encre);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cmp-voir:hover{background:var(--cmp-encre);color:var(--cmp-fond)}
+.cmp-col[data-f=pro] .cmp-voir{background:var(--cmp-accent);border-color:var(--cmp-accent);color:#fff}
+.cmp-col[data-f=pro] .cmp-voir:hover{filter:brightness(.9)}
+.cmp-note{margin:18px 26px 24px;font-size:13px;color:var(--cmp-doux)}
+.courte{list-style:none;margin:0;padding:0;border-top:1px solid var(--cmp-encre)}
+.courte li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:6px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--cmp-trait)}
+.courte b{font:var(--cmp-titre);font-size:clamp(28px,3.2vw,40px);line-height:1.05}
+.courte span{color:var(--cmp-doux)}
+.courte-note{margin:22px 0 0;max-width:none}
+.courte-note a{font-weight:700;white-space:nowrap}
+@media (max-width:640px){
+  .cmp-tete{padding:20px 18px 0}
+  .cmp-intro{margin:10px 18px 18px}
+  .cmp-cols{grid-template-columns:minmax(0,1fr);padding:0 18px}
+  .cmp-note{margin:16px 18px 20px}
+  .courte li{grid-template-columns:minmax(0,1fr);padding:18px 0}
+  .comparer{padding:9px 10px}
+  .demo-barre .quoi{white-space:normal;overflow:visible;font-size:10.5px;line-height:1.15}
+  .demo-barre #resume,.demo-barre .sep{display:none}
+}
+@media (prefers-reduced-motion:reduce){.comparer,.cmp-fermer,.cmp-voir{transition:none}}
+:root{--cmp-fond:var(--blanc);--cmp-carte:var(--pale);--cmp-encre:var(--noir);--cmp-doux:var(--gris);--cmp-trait:var(--trait);--cmp-accent:var(--vert);--cmp-rayon:0px;--cmp-rayon-btn:0px;--cmp-texte:var(--police);--cmp-titre:600 30px/1.1 var(--police)}
+.cmp h2,.cmp h3,.cmp-prix b,.courte b{letter-spacing:-.03em}
+.bande .pastille-pro{top:-11px}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<!-- mesure d'audience sans cookies -->
+<script>
+(function(){
+  if(!/(^|\.)mikv\.io$/.test(location.hostname)&&location.search.indexOf('ph_test')<0)return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing reset set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_BGk9wATHCg7ebWYEhffAf5fpjSEuUv3uKc8KnrVCZrAB',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_feature_flags:true});
+  posthog.register({demo:'chambres-hotel'});
+  function envoi(nom,p){try{posthog.capture(nom,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var c=e.target.closest?e.target:null;if(!c)return;
+    var a=c.closest('a[href]'),h=a?a.getAttribute('href'):'';
+    if(h.indexOf('tel:')===0)return envoi('clic_appeler');
+    if(h.indexOf('/maps/dir')>-1)return envoi('clic_itineraire');
+    if(h.indexOf('/maps/search')>-1)return envoi('clic_avis_google');
+    var b=c.closest('.bascule button');if(b)return envoi('formule_affichee',{formule:b.dataset.f});
+    if(c.closest('.btn-comparer,#ouvrir-comparer'))return envoi('comparer_ouvert');
+    var ch=c.closest('[data-choisir]');if(ch)return envoi('formule_affichee',{formule:ch.dataset.choisir,depuis:'comparer'});
+    if(c.closest('.plein-btn'))return envoi('plein_ecran');
+    var o=c.closest('.onglets button');if(o)return envoi('style_affiche',{style:o.textContent.trim()});
+  },true);
+  document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
+})();
+</script>
+</head>
+<body data-formule="essentiel">
+<div class="demo-barre"><span class="quoi">Démo, hébergement fictif<span class="sep"> · </span><span id="resume"></span></span><button type="button" class="comparer" id="ouvrir-comparer" aria-haspopup="dialog">Comparer</button><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#haut"><i aria-hidden="true"></i>Le Clos Vauclin</a>
+    <nav aria-label="Menu"><a href="#chambres">Les chambres</a><a href="#maison">La maison</a><a class="pro" href="#autour">Autour de nous</a><a class="ess" href="#avis">Avis</a><a class="ess" href="#acces">Accès</a><a class="pro" href="#reserver">Réserver</a></nav>
+    <a class="btn pro" href="#reserver">Réserver</a>
+    <a class="num" href="tel:+33353012694">03 53 01 26 94</a>
+  </div>
+</header>
+
+<main>
+<div class="haut" id="haut" data-page="accueil">
+  <img src="salon.jpg" alt="Le salon du Clos Vauclin : cheminée en pierre, hotte en bois, lustre sous les poutres et parquet clair" width="1600" height="1143">
+  <div class="wrap">
+    <span class="puce"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg>4,9 / 5 · 87 avis Google</span>
+    <h1>Trois chambres dans les vignes, à 15 minutes de Reims.</h1>
+    <p>Chambres d'hôtes à Germigny, au pied de la Montagne de Reims. Petit déjeuner compris, ouvert toute l'année.</p>
+  </div>
+</div>
+
+<div data-plus class="bande pro" data-page="accueil">
+  <form id="bande" novalidate aria-label="Vos dates">
+    <label>Arrivée<input type="date" name="arrivee" id="b-arrivee"></label>
+    <label>Nuits<select name="nuits" id="b-nuits"><option value="1">1 nuit</option><option value="2" selected>2 nuits</option><option value="3">3 nuits</option><option value="4">4 nuits</option><option value="5">5 nuits</option><option value="6">6 nuits</option><option value="7">7 nuits</option></select></label>
+    <label>Personnes<select name="personnes" id="b-personnes"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option></select></label>
+    <button class="btn" type="submit">Demander ces dates<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+  </form>
+</div>
+
+<div class="numero ess">
+  <div class="wrap">
+    <div><small>Pour réserver, appelez Claire ou Julien</small><a href="tel:+33353012694">03 53 01 26 94</a></div>
+    <p>Tous les jours de 9 h à 20 h. Si on est au jardin, laissez un message, on rappelle dans l'heure.</p>
+  </div>
+</div>
+
+<section class="portes pro" data-page="accueil" aria-label="Rubriques">
+  <div class="wrap">
+    <a class="porte" href="#chambres"><img src="chambre-2.jpg" alt="" loading="lazy"><span><span>Les chambres<small>Trois chambres, de 95 à 125 €</small></span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11h16M12 4l7 7-7 7"/></svg></span></a>
+    <a class="porte" href="#maison"><img src="salon.jpg" alt="" loading="lazy"><span><span>La maison<small>Le salon, le jardin, la table d'hôtes</small></span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11h16M12 4l7 7-7 7"/></svg></span></a>
+    <a class="porte plein" href="#autour"><span><span>Autour de nous<small>Vignes, Reims, balades</small></span><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11h16M12 4l7 7-7 7"/></svg></span></a>
+  </div>
+</section>
+
+<section class="hotes" id="hotes" data-page="accueil">
+  <div class="wrap">
+    <div>
+      <span class="sur">Vos hôtes</span>
+      <p class="grand">Claire et Julien Vauclin ont repris la maison de famille en 2016. Une ancienne maison de vigneron en pierre, trois chambres, un verger derrière et les vignes au bout de la rue.</p>
+      <p>On habite sur place. Claire prépare le petit déjeuner et la table d'hôtes, Julien s'occupe du jardin et des vélos. Vous avez votre clé, vous allez et venez comme vous voulez.</p>
+      <ul class="faits">
+        <li><b>3</b>chambres, de 2 à 4 personnes</li>
+        <li><b>15 min</b>du centre de Reims</li>
+        <li class="pro"><b>Dès 95 €</b>la nuit, petit déjeuner compris</li><li class="ess"><b>8 h à 10 h</b>petit déjeuner compris</li>
+        <li><b>365 jours</b>ouvert toute l'année</li>
+      </ul>
+    </div>
+    <img src="facade.jpg" alt="Le coin canapé du salon, avec ses coussins tissés et sa table basse en bois" loading="lazy">
+  </div>
+</section>
+
+<section class="chambres" id="chambres" data-page="chambres">
+  <div class="wrap tete">
+    <div><span class="sur">Les chambres</span><h2>Trois chambres, chacune sa salle d'eau.</h2></div>
+    <div class="fleches" data-pour="rangee"><button type="button" data-sens="-1" aria-label="Chambre précédente"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 9H2M8 3L2 9l6 6"/></svg></button><button type="button" data-sens="1" aria-label="Chambre suivante"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9h14M10 3l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="rangee" id="rangee" tabindex="0" aria-label="Les trois chambres, faites défiler">
+    <article class="carte">
+      <img src="chambre-1.jpg" alt="La Craie : lit blanc, papier peint à triangles gris, petite table de chevet en bois" loading="lazy">
+      <span class="num">01</span>
+      <div class="bas">
+        <h3>La Craie</h3>
+        <div class="ligne"><span>2 personnes · 18 m²</span><b class="pro">95 € <small>la nuit</small></b></div>
+        <a class="voir pro" href="#fiche-craie">Voir la fiche<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </div>
+    </article>
+    <article class="carte">
+      <img src="chambre-2.jpg" alt="Une chambre : lit blanc, lambris clair et applique en métal" loading="lazy">
+      <span class="num">02</span>
+      <div class="bas">
+        <h3>Les Vignes</h3>
+        <div class="ligne"><span>2 personnes · 24 m²</span><b class="pro">110 € <small>la nuit</small></b></div>
+        <a class="voir pro" href="#fiche-vignes">Voir la fiche<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </div>
+    </article>
+    <article class="carte">
+      <img src="chambre-3.jpg" alt="Une chambre : canapé-lit gris, lambris en bois et rideaux de lin" loading="lazy">
+      <span class="num">03</span>
+      <div class="bas">
+        <h3>Le Verger</h3>
+        <div class="ligne"><span>Famille, 4 personnes · 32 m²</span><b class="pro">125 € <small>la nuit</small></b></div>
+        <a class="voir pro" href="#fiche-verger">Voir la fiche<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </div>
+    </article>
+    <article class="carte plein">
+      <h3>Compris dans les trois chambres</h3>
+      <ul>
+        <li>Petit déjeuner, servi de 8 h à 10 h</li>
+        <li>Draps, serviettes, lits faits à l'arrivée</li>
+        <li>Wifi, bouilloire, thé et café</li>
+        <li>Parking dans la cour</li>
+        <li>Vélos prêtés</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section data-plus class="fiches pro" id="fiches" data-page="chambres">
+  <div class="wrap">
+    <article class="fiche" id="fiche-craie">
+      <figure><img src="chambre-1.jpg" alt="La chambre La Craie, son lit blanc et son papier peint à triangles" loading="lazy"></figure>
+      <div>
+        <span class="sur">Chambre 01</span>
+        <h3>La Craie</h3>
+        <p>La plus simple et la plus claire. Parquet clair, linge blanc, un mur de papier peint graphique, une fenêtre sur la cour. Elle est à l'étage, au calme côté jardin.</p>
+        <dl>
+          <div><dt>Pour</dt><dd>2 personnes</dd></div>
+          <div><dt>Lit</dt><dd>Un lit de 160</dd></div>
+          <div><dt>Surface</dt><dd>18 m²</dd></div>
+          <div><dt>Salle d'eau</dt><dd>Douche, WC séparés</dd></div>
+          <div><dt>Étage</dt><dd>1er, côté cour</dd></div>
+          <div class="prix"><dt>La nuit, petit déjeuner compris</dt><dd>95 €</dd></div>
+        </dl>
+        <a class="btn" href="#reserver" data-chambre="craie">Demander La Craie</a>
+      </div>
+    </article>
+    <article class="fiche" id="fiche-vignes">
+      <figure><img src="chambre-2.jpg" alt="Une chambre : lit blanc, lambris clair et applique en métal" loading="lazy"></figure>
+      <div>
+        <span class="sur">Chambre 02</span>
+        <h3>Les Vignes</h3>
+        <p>La grande chambre de l'étage, avec une large fenêtre et un coin lecture. Le lit se sépare en deux lits simples si vous le demandez à la réservation.</p>
+        <dl>
+          <div><dt>Pour</dt><dd>2 personnes</dd></div>
+          <div><dt>Lit</dt><dd>Un lit de 180 ou deux de 90</dd></div>
+          <div><dt>Surface</dt><dd>24 m²</dd></div>
+          <div><dt>Salle d'eau</dt><dd>Douche à l'italienne, WC</dd></div>
+          <div><dt>Étage</dt><dd>1er, côté rue</dd></div>
+          <div class="prix"><dt>La nuit, petit déjeuner compris</dt><dd>110 €</dd></div>
+        </dl>
+        <a class="btn" href="#reserver" data-chambre="vignes">Demander Les Vignes</a>
+      </div>
+    </article>
+    <article class="fiche" id="fiche-verger">
+      <figure><img src="chambre-3.jpg" alt="Une chambre : canapé-lit gris, lambris en bois et rideaux de lin" loading="lazy"></figure>
+      <div>
+        <span class="sur">Chambre 03</span>
+        <h3>Le Verger</h3>
+        <p>La chambre familiale, de plain-pied. Un grand lit pour les parents, deux lits simples dans l'alcôve pour les enfants, et une porte qui donne sur le jardin.</p>
+        <dl>
+          <div><dt>Pour</dt><dd>2 à 4 personnes</dd></div>
+          <div><dt>Lits</dt><dd>Un lit de 160, deux lits de 90</dd></div>
+          <div><dt>Surface</dt><dd>32 m²</dd></div>
+          <div><dt>Salle de bain</dt><dd>Baignoire, WC séparés</dd></div>
+          <div><dt>Étage</dt><dd>Rez-de-jardin</dd></div>
+          <div class="prix"><dt>La nuit pour 4, petit déjeuner compris</dt><dd>125 €</dd></div>
+        </dl>
+        <a class="btn" href="#reserver" data-chambre="verger">Demander Le Verger</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="maison" id="maison" data-page="maison">
+  <div class="wrap">
+    <div class="tete"><div><span class="sur">La maison</span><h2>Un salon pour tous, un jardin pour le petit déjeuner.</h2></div></div>
+    <div class="duo">
+      <img src="maison.jpg" alt="Vue d'ensemble du salon commun : poutres, lustres, portes-fenêtres et cheminée en pierre" loading="lazy" style="object-position:78% 50%">
+      <div>
+        <p>Le salon du rez-de-chaussée est à vous : la cheminée en hiver, des livres, des cartes de la région. Le petit déjeuner se prend à la grande table près de la fenêtre, ou dehors sous le pommier aux beaux jours.</p>
+        <p>Sur la table le matin : pain du boulanger de Gueux, brioche maison, confitures du verger, yaourts de la ferme, fruits, œufs à la demande.</p>
+        <dl>
+          <div><dt>Arrivée</dt><dd>17 h à 20 h</dd></div>
+          <div><dt>Départ</dt><dd>11 h</dd></div>
+          <div><dt>Petit déjeuner</dt><dd>Compris, 8 h à 10 h</dd></div>
+          <div><dt>Parking</dt><dd>Dans la cour, fermée la nuit</dd></div>
+          <div><dt>Vélos</dt><dd>Prêtés, 4 adultes et 2 enfants</dd></div>
+          <div><dt>Ouverture</dt><dd>Toute l'année</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="rang trio ess">
+      <figure style="--r:.702"><img src="jardin.jpg" alt="Le salon : cheminée en pierre, poutres et porte-fenêtre" loading="lazy"></figure>
+      <figure style="--r:.667"><img src="petit-dejeuner.jpg" alt="La table du petit déjeuner, près de la fenêtre" loading="lazy"></figure>
+      <figure style="--r:1.498"><img src="salle-a-manger.jpg" alt="La salle à manger ouverte sur le salon, sous les poutres" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section data-plus class="galerie pro" data-page="maison" aria-label="Photos de la maison">
+  <div class="wrap">
+    <div class="rang">
+      <figure style="--r:.658"><img src="facade.jpg" alt="Le coin canapé et ses coussins tissés" loading="lazy"></figure>
+      <figure style="--r:1.498"><img src="maison.jpg" alt="Vue d'ensemble du salon, poutres et cheminée en pierre" loading="lazy"></figure>
+    </div>
+    <div class="rang">
+      <figure style="--r:.667"><img src="petit-dejeuner.jpg" alt="La table du petit déjeuner, près de la fenêtre" loading="lazy"></figure>
+      <figure style="--r:.702"><img src="jardin.jpg" alt="Le salon : cheminée en pierre, poutres et porte-fenêtre" loading="lazy"></figure>
+      <figure style="--r:.667"><img src="chambre-3.jpg" alt="Une chambre : canapé-lit gris, lambris en bois et rideaux de lin" loading="lazy"></figure>
+    </div>
+    <div class="rang">
+      <figure style="--r:1.498"><img src="salle-a-manger.jpg" alt="La salle à manger ouverte sur le salon" loading="lazy"></figure>
+      <figure style="--r:.717"><img src="chambre-2.jpg" alt="Une chambre : lit blanc, lambris clair et applique en métal" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="table" id="table" data-page="maison">
+  <div class="wrap">
+    <div>
+      <span class="sur">Table d'hôtes</span>
+      <h2>On dîne ensemble le vendredi et le samedi soir.</h2>
+    </div>
+    <div>
+      <p class="prix pro">32 €<small>par personne</small></p>
+      <p>Une seule grande table, à 19 h 30. Claire cuisine avec les légumes du jardin et ce que les producteurs du coin ont ce jour-là. Une coupe de champagne d'un vigneron du village est comprise.</p>
+      <p>À réserver la veille avant midi. Dites-nous si vous ne mangez pas de tout.</p>
+      <ol class="pro" aria-label="Exemple de menu">
+        <li><span>Pour commencer</span>Gougères et coupe de champagne</li>
+        <li><span>Entrée</span>Tarte fine aux poireaux</li>
+        <li><span>Plat</span>Volaille au ratafia, légumes du jardin</li>
+        <li><span>Fromage</span>Chaource et langres</li>
+        <li><span>Dessert</span>Tarte aux pommes du verger</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section data-plus class="autour pro" id="autour" data-page="autour">
+  <div class="wrap">
+    <div class="fixe">
+      <span class="sur">Autour de nous</span>
+      <h2>Ce qu'on conseille à nos voyageurs.</h2>
+      <p>Les distances sont données depuis la maison, en voiture sauf mention contraire. Elles sont approximatives. On vous prête une carte et on vous indique les bonnes heures.</p>
+    </div>
+    <div class="lieux">
+      <h3>Les vignes</h3>
+      <ul>
+        <li><b>Le tour des coteaux de Germigny</b><span>Une boucle sur les chemins de vigne au départ de la maison. Facile, quelques côtes.</span><em>à pied · 1 h 30</em></li>
+        <li><b>La boucle à vélo par Janvry et Gueux</b><span>Environ 12 km sur de petites routes. Les vélos sont dans la cour.</span><em>à vélo · 1 h</em></li>
+        <li><b>Une visite chez un vigneron</b><span>Plusieurs récoltants reçoivent dans le village et les villages voisins, sur rendez-vous. On appelle pour vous.</span><em>à pied ou 5 min</em></li>
+      </ul>
+      <h3>Reims</h3>
+      <ul>
+        <li><b>La cathédrale Notre-Dame</b><span>Entrée libre. Le palais du Tau est juste à côté.</span><em>env. 15 km · 20 min</em></li>
+        <li><b>La basilique Saint-Remi</b><span>Plus calme que la cathédrale, avec son musée dans l'ancienne abbaye.</span><em>env. 16 km · 20 min</em></li>
+        <li><b>Les caves des maisons de champagne</b><span>Visites guidées dans les crayères, à réserver à l'avance, surtout le week-end.</span><em>env. 16 km · 25 min</em></li>
+        <li><b>La gare Champagne-Ardenne TGV</b><span>À Bezannes. On peut venir vous y chercher si vous arrivez sans voiture.</span><em>env. 10 km · 15 min</em></li>
+      </ul>
+      <h3>Balades</h3>
+      <ul>
+        <li><b>Hautvillers</b><span>Le village de Dom Pérignon, ses enseignes en fer forgé et la vue sur la vallée de la Marne.</span><em>env. 25 km · 30 min</em></li>
+        <li><b>Le phare de Verzenay</b><span>Un phare au milieu des vignes, avec un musée et un point de vue.</span><em>env. 30 km · 35 min</em></li>
+        <li><b>Les Faux de Verzy</b><span>Un sentier plat en forêt parmi les hêtres tortillards. Bien avec des enfants.</span><em>env. 35 km · 40 min</em></li>
+        <li><b>Épernay, l'avenue de Champagne</b><span>Les grandes maisons, côte à côte, et leurs caves.</span><em>env. 30 km · 35 min</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis" data-page="accueil">
+  <div class="wrap tete">
+    <div class="score">
+      <span class="sur">Avis des voyageurs</span>
+      <h2><b>4,9</b> sur 5, d'après 87 avis Google.</h2>
+    </div>
+    <div class="fleches" data-pour="mots"><button type="button" data-sens="-1" aria-label="Avis précédent"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 9H2M8 3L2 9l6 6"/></svg></button><button type="button" data-sens="1" aria-label="Avis suivant"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9h14M10 3l6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="rangee mots" id="mots" tabindex="0" aria-label="Avis Google, faites défiler">
+    <a class="mot" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Clos+Vauclin+Germigny">
+      <span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg></span>
+      <p>« Chambre Les Vignes très calme, literie parfaite. Au petit déjeuner, la brioche de Claire et les confitures du verger. On a repris deux fois de tout. »</p>
+      <span class="qui"><b>Hélène D.</b><span>Avis Google · il y a 2 mois</span></span>
+    </a>
+    <a class="mot" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Clos+Vauclin+Germigny">
+      <span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg></span>
+      <p>« Venus à quatre avec les enfants dans Le Verger. Julien nous a prêté les vélos et montré une boucle dans les vignes. Les petits en parlent encore. »</p>
+      <span class="qui"><b>Thomas L.</b><span>Avis Google · il y a 4 mois</span></span>
+    </a>
+    <a class="mot" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Clos+Vauclin+Germigny">
+      <span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg></span>
+      <p>« Table d'hôtes le samedi soir avec les autres voyageurs et le champagne du voisin. Le lendemain, la cathédrale de Reims était à un quart d'heure. »</p>
+      <span class="qui"><b>Marc P.</b><span>Avis Google · il y a 2 mois</span></span>
+    </a>
+    <a class="mot" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Clos+Vauclin+Germigny">
+      <span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg></span>
+      <p>« Maison très propre, salon agréable avec la cheminée. On se gare dans la cour, c'est pratique. Accueil simple, on s'est sentis attendus. »</p>
+      <span class="qui"><b>Sophie B.</b><span>Avis Google · il y a 5 mois</span></span>
+    </a>
+    <a class="mot" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Clos+Vauclin+Germigny">
+      <span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z"/></svg></span>
+      <p>« Deux nuits pour visiter les caves. Claire a appelé un vigneron du village pour nous. Chambre La Craie petite mais bien pensée, très bon rapport qualité-prix. »</p>
+      <span class="qui"><b>Anne-Marie G.</b><span>Avis Google · il y a 7 mois</span></span>
+    </a>
+  </div>
+  <div class="wrap"><a class="tous" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Clos+Vauclin+Germigny">Voir tous les avis sur Google<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a></div>
+</section>
+
+<section class="appel ess" id="appel">
+  <div class="wrap">
+    <span class="sur">Réserver</span>
+    <h2>Un appel, et votre chambre est notée.</h2>
+    <a class="tel" href="tel:+33353012694">03 53 01 26 94</a>
+    <p>Tous les jours de 9 h à 20 h. Dites-nous vos dates et le nombre de personnes, on vous répond tout de suite.</p>
+  </div>
+</section>
+
+<section data-plus class="reserver pro" id="reserver" data-page="reserver">
+  <div class="wrap">
+    <div class="cote">
+      <span class="sur">Réserver</span>
+      <h2>Envoyez vos dates, on vous rappelle dans la journée.</h2>
+      <p>Ce n'est pas un paiement. On vérifie que la chambre est libre, on vous rappelle pour confirmer, et vous réglez sur place.</p>
+      <p style="margin-bottom:0">Plus simple par téléphone ?</p>
+      <a class="tel" href="tel:+33353012694">03 53 01 26 94</a>
+    </div>
+    <form class="demande" id="form" novalidate>
+      <label>Arrivée<input type="date" name="arrivee" id="f-arrivee"></label>
+      <label>Nuits<select name="nuits" id="f-nuits"><option value="1">1 nuit</option><option value="2" selected>2 nuits</option><option value="3">3 nuits</option><option value="4">4 nuits</option><option value="5">5 nuits</option><option value="6">6 nuits</option><option value="7">7 nuits</option></select></label>
+      <label>Chambre<select name="chambre" id="f-chambre"><option value="">Sans préférence</option><option value="craie">La Craie · 95 €</option><option value="vignes">Les Vignes · 110 €</option><option value="verger">Le Verger · 125 €</option></select></label>
+      <label>Personnes<select name="personnes" id="f-personnes"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option></select></label>
+      <label>Votre nom<input name="nom" autocomplete="name" placeholder="Prénom et nom"></label>
+      <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 39 98 41 27"></label>
+      <p class="calcul" id="calcul" aria-live="polite"></p>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <p class="retour" id="retour" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="acces" id="acces" data-page="reserver">
+  <div class="wrap">
+    <div>
+      <span class="sur">Adresse</span>
+      <address>19 rue des Plantes<br>51390 Germigny</address>
+      <p>Dans la Marne, à 15 minutes de Reims par la route de Soissons. Le portail est à côté du lavoir, la cour est derrière la maison.</p>
+      <p>Téléphone : <a href="tel:+33353012694"><b>03 53 01 26 94</b></a></p>
+      <a class="btn creux" href="https://www.google.com/maps/dir/?api=1&destination=Rue+des+Plantes+51390+Germigny">Voir l'itinéraire</a>
+    </div>
+    <div>
+      <span class="sur">Arriver chez nous</span>
+      <dl>
+        <div><dt>Arrivée</dt><dd>17 h à 20 h</dd></div>
+        <div><dt>Départ</dt><dd>11 h au plus tard</dd></div>
+        <div><dt>Arrivée tardive</dt><dd>Possible, prévenez-nous</dd></div>
+        <div><dt>Parking</dt><dd>Gratuit, dans la cour</dd></div>
+        <div><dt>Gare TGV</dt><dd>Champagne-Ardenne, 15 min</dd></div>
+        <div><dt>Ouverture</dt><dd>Toute l'année</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="cmp" id="comparer" aria-labelledby="cmp-titre">
+  <div class="cmp-tete">
+    <h2 id="cmp-titre">Deux formules, une différence simple</h2>
+    <button type="button" class="cmp-fermer" aria-label="Fermer la comparaison"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+  </div>
+  <p class="cmp-intro">L'Essentiel vous rend visible : on vous trouve, on vous appelle. Le Pro vous amène des demandes de réservation, même quand vous ne pouvez pas décrocher.</p>
+  <div class="cmp-cols">
+    <section class="cmp-col" data-f="essentiel" aria-label="Formule Essentiel">
+      <p class="cmp-etq">Essentiel<span class="cmp-ici">Affichée</span></p>
+      <h3>La vitrine</h3>
+      <p class="cmp-prix"><b>390 €</b>puis 29 €/mois</p>
+      <p class="cmp-phrase">On vous trouve et on vous appelle.</p>
+      <ul>
+        <li>Une seule page, adaptée au téléphone</li>
+        <li>La maison présentée en quelques photos</li>
+        <li>Les chambres en liste courte, sans prix ni fiche</li>
+        <li>Vos avis Google</li>
+        <li>Adresse, accès et itinéraire</li>
+        <li>Réservation par téléphone uniquement</li>
+        <li>1 modification par mois</li>
+      </ul>
+      <button type="button" class="cmp-voir" data-f="essentiel">Afficher l'Essentiel</button>
+    </section>
+    <section class="cmp-col" data-f="pro" aria-label="Formule Pro">
+      <p class="cmp-etq">Pro<span class="cmp-ici">Affichée</span></p>
+      <h3>Le site qui travaille pour vous</h3>
+      <p class="cmp-prix"><b>790 €</b>puis 49 €/mois</p>
+      <p class="cmp-phrase">Tout l'Essentiel, plus :</p>
+      <ul>
+        <li>Demandes de réservation en ligne 24 h/24, avec dates et nombre de personnes, reçues par email</li>
+        <li>La fiche de chaque chambre, avec son prix et ses équipements</li>
+        <li>La rubrique « Autour de nous »</li>
+        <li>Une galerie de photos</li>
+        <li>Une page par rubrique (5 pages), mieux pour ressortir sur Google</li>
+        <li>Modifications illimitées</li>
+      </ul>
+      <button type="button" class="cmp-voir" data-f="pro">Afficher le Pro</button>
+    </section>
+  </div>
+  <p class="cmp-note">Ce panneau fait partie de la démonstration, pas du site livré. En formule Pro, les blocs marqués « + Pro » sont ceux que l'Essentiel n'a pas.</p>
+</dialog>
+
+
+<footer>
+  <div class="wrap">
+    <div class="pied-tete">
+      <a class="pied-logo" href="#haut"><i aria-hidden="true"></i>Le Clos Vauclin</a>
+      <a class="pied-tel" href="tel:+33353012694">03 53 01 26 94</a>
+    </div>
+    <div class="pied">
+      <div>
+        <h2>Adresse</h2>
+        <address>19 rue des Plantes<br>51390 Germigny</address>
+        <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+des+Plantes+51390+Germigny">Voir l'itinéraire <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2>Arriver</h2>
+        <p>Arrivée de 17 h à 20 h<br>Départ à 11 h au plus tard<br>Parking gratuit dans la cour</p>
+      </div>
+      <div>
+        <h2>La maison</h2>
+        <p>Trois chambres d'hôtes<br>Petit déjeuner compris<br>Ouvert toute l'année</p>
+      </div>
+      <div>
+        <h2>Le site</h2>
+        <ul>
+          <li><a href="#chambres">Les chambres</a></li>
+          <li><a href="#maison">La maison</a></li>
+          <li class="pro"><a href="#autour">Autour de nous</a></li>
+          <li class="ess"><a href="#avis">Avis</a></li>
+          <li class="ess"><a href="#acces">Accès</a></li>
+          <li class="pro"><a href="#reserver">Réserver</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <p>Site de démonstration, hébergement fictif : cette maison d'hôtes n'existe pas.</p>
+      <p>Photos : Pexels</p>
+    </div>
+  </div>
+</footer>
+
+<div class="barre"><a class="pro fort" href="#reserver">Réserver</a><a class="ess fort" href="tel:+33353012694">Appeler</a><a class="pro" href="tel:+33353012694">03 53 01 26 94</a><a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+des+Plantes+51390+Germigny">Itinéraire</a></div>
+
+<script>
+/* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
+const corps = document.body, resume = document.getElementById("resume");
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+function page(nom, cible){
+  document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("actif", s.dataset.page === nom));
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    const t = document.querySelector(a.getAttribute("href")), p = t && t.closest("[data-page]");
+    if (p && p.dataset.page === nom) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const premier = document.querySelector('[data-page="' + nom + '"]');
+  if (cible && cible !== premier) cible.scrollIntoView({ behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
+}
+function formule(f){
+  corps.dataset.formule = f;
+  document.querySelectorAll(".bascule button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  resume.textContent = TEXTES[f];
+  if (f === "pro") page("accueil");
+  else { document.querySelectorAll("nav a").forEach(a => a.removeAttribute("aria-current")); scrollTo({ top: 0, behavior: "instant" }); }
+}
+document.querySelectorAll(".bascule button").forEach(b => b.addEventListener("click", () => formule(b.dataset.f)));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || corps.dataset.formule !== "pro") return;
+  const t = document.querySelector(a.getAttribute("href")), s = t && t.closest("[data-page]");
+  if (!s) return;
+  e.preventDefault(); page(s.dataset.page, t);
+});
+formule("essentiel");
+
+/* Rangées à faire défiler (chambres, avis) : flèches, désactivées aux extrémités */
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".fleches").forEach(groupe => {
+  const piste = document.getElementById(groupe.dataset.pour), avant = groupe.querySelector('[data-sens="-1"]'), apres = groupe.querySelector('[data-sens="1"]');
+  const etat = () => {
+    avant.disabled = piste.scrollLeft <= 2;
+    apres.disabled = piste.scrollLeft >= piste.scrollWidth - piste.clientWidth - 2;
+  };
+  groupe.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const pas = piste.firstElementChild.offsetWidth + 2;
+    piste.scrollBy({ left: Number(b.dataset.sens) * pas, behavior: calme ? "auto" : "smooth" });
+  }));
+  piste.addEventListener("scroll", etat, { passive: true });
+  addEventListener("resize", etat);
+  // Un changement de formule ou de page peut afficher la rangée : on recalcule après le clic
+  document.addEventListener("click", () => setTimeout(etat, 0));
+  etat();
+});
+
+/* Demande de réservation : la bande de l'accueil pré-remplit le formulaire */
+const PRIX = { craie: 95, vignes: 110, verger: 125 };
+const NOMS = { craie: "La Craie", vignes: "Les Vignes", verger: "Le Verger" };
+const form = document.getElementById("form"), calcul = document.getElementById("calcul"), retour = document.getElementById("retour");
+const champ = id => document.getElementById(id);
+const jour = d => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+
+// Pas de date passée : le calendrier commence aujourd'hui
+const auj = new Date(), iso = auj.getFullYear() + "-" + String(auj.getMonth() + 1).padStart(2, "0") + "-" + String(auj.getDate()).padStart(2, "0");
+champ("b-arrivee").min = iso; champ("f-arrivee").min = iso;
+
+function estimer(){
+  const nuits = Number(champ("f-nuits").value), pers = Number(champ("f-personnes").value), ch = champ("f-chambre").value;
+  const lignes = [];
+  if (champ("f-arrivee").value) {
+    const debut = new Date(champ("f-arrivee").value + "T12:00:00"), fin = new Date(debut);
+    fin.setDate(fin.getDate() + nuits);
+    if (!isNaN(debut)) lignes.push("Du " + jour(debut) + " au " + jour(fin) + ".");
+  }
+  const mot = nuits > 1 ? nuits + " nuits" : "1 nuit";
+  if (pers > 2 && ch !== "verger") {
+    lignes.push("Pour " + pers + " personnes, seule la chambre Le Verger convient : <b>" + (PRIX.verger * nuits) + " €</b> pour " + mot + ", petit déjeuner compris.");
+  } else if (ch) {
+    lignes.push(mot + " dans " + NOMS[ch] + " : <b>" + (PRIX[ch] * nuits) + " €</b>, petit déjeuner compris.");
+  } else {
+    lignes.push(mot + " : de <b>" + (PRIX.craie * nuits) + " €</b> à <b>" + (PRIX.verger * nuits) + " €</b> selon la chambre, petit déjeuner compris.");
+  }
+  calcul.innerHTML = lignes.join("<br>");
+}
+["f-arrivee", "f-nuits", "f-chambre", "f-personnes"].forEach(id => {
+  champ(id).addEventListener("input", estimer); champ(id).addEventListener("change", estimer);
+});
+estimer();
+
+document.getElementById("bande").addEventListener("submit", e => {
+  e.preventDefault();
+  champ("f-arrivee").value = champ("b-arrivee").value;
+  champ("f-nuits").value = champ("b-nuits").value;
+  champ("f-personnes").value = champ("b-personnes").value;
+  if (Number(champ("b-personnes").value) > 2) champ("f-chambre").value = "verger";
+  estimer();
+  retour.textContent = champ("b-arrivee").value ? "Vos dates sont reprises. Il reste votre nom et votre téléphone." : "Choisissez votre date d'arrivée, puis laissez votre nom et votre téléphone.";
+  page("reserver", champ("reserver"));
+});
+
+// Bouton « Demander cette chambre » sur les fiches
+document.querySelectorAll("[data-chambre]").forEach(a => a.addEventListener("click", () => {
+  champ("f-chambre").value = a.dataset.chambre; estimer(); retour.textContent = "";
+}));
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const nom = form.nom.value.trim();
+  if (!form.arrivee.value) { retour.textContent = "Indiquez votre date d'arrivée."; return; }
+  if (!nom || !form.tel.value.trim()) { retour.textContent = "Indiquez votre nom et votre téléphone pour qu'on vous rappelle."; return; }
+  retour.textContent = "Merci " + nom + ". Ceci est une démo : rien n'est envoyé. Sur le vrai site, Claire et Julien reçoivent la demande et vous rappellent.";
+});
+</script>
+<!-- démo : comparaison des formules et pastilles Pro -->
+<script>
+(function(){
+  var dlg=document.getElementById('comparer'),ouvrir=document.getElementById('ouvrir-comparer');
+  if(!dlg||!ouvrir)return;
+  function maj(){dlg.querySelectorAll('.cmp-col').forEach(function(c){c.classList.toggle('ici',c.dataset.f===document.body.dataset.formule)})}
+  function fermer(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+  ouvrir.addEventListener('click',function(){maj();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+  dlg.querySelector('.cmp-fermer').addEventListener('click',fermer);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)fermer()});
+  dlg.querySelectorAll('.cmp-voir').forEach(function(b){b.addEventListener('click',function(){fermer();formule(b.dataset.f)})});
+  document.querySelectorAll('[data-plus]').forEach(function(el){
+    if(getComputedStyle(el).position==='static')el.style.position='relative';
+    var s=document.createElement('span');s.className='pastille-pro';s.textContent='+ Pro';el.appendChild(s);
+  });
+})();
+</script>
+<!-- apparition -->
+<style>
+.ap{opacity:0;transform:translateY(22px)}
+.ap.vu{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.ap{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var attente=[];
+  function montre(el){el.classList.add('vu');setTimeout(function(){el.classList.remove('ap','vu')},900)}
+  function verifie(){
+    attente=attente.filter(function(el){
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return true;
+      if(r.top<innerHeight*0.92){montre(el);return false}
+      return true;
+    });
+  }
+  function prepare(){
+    document.querySelectorAll('main .wrap>*').forEach(function(el){
+      if(el.dataset.ap)return;
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed'||cs.position==='sticky')return;
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return;
+      el.dataset.ap='1';
+      if(r.top<innerHeight*0.92)return;
+      el.classList.add('ap');attente.push(el);
+    });
+    verifie();
+  }
+  if(document.readyState==='complete')prepare();else addEventListener('load',prepare);
+  addEventListener('scroll',verifie,{passive:true});
+  addEventListener('resize',verifie);
+  setInterval(function(){if(attente.length)verifie()},400);
+  document.addEventListener('click',function(){setTimeout(prepare,60)});
+})();
+</script>
+<!-- liens externes dans la page de présentation -->
+<script>
+(function(){
+  if(window.name!=='site-presentation'||window.parent===window)return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="http"]');
+    if(!a)return;
+    e.preventDefault();
+    window.parent.postMessage({lienExterne:a.href},'*');
+  });
+})();
+</script>
+</body>
+</html>

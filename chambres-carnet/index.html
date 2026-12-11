@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo site chambres d'hôtes · Le Clos Vauclin</title>
+<meta name="claude:search" content="Démonstration d'un site vitrine pour des chambres d'hôtes en Champagne. Hébergement fictif : Le Clos Vauclin à Germigny, près de Reims, trois chambres au pied de la Montagne de Reims. Style carnet de voyage et magazine : grandes photos, fiches des chambres, une journée type, table d'hôtes, idées de sorties, avis et demande de réservation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+img{height:auto}
+/* Idée : un numéro de magazine de voyage consacré à une seule maison.
+   Papier blanc cassé, encre bleu-noir, terre cuite en seul accent.
+   Titres en Bricolage Grotesque étroit et très gras, texte et légendes
+   en Newsreader. Filets fins, numéros de page, photos qui se chevauchent. */
+:root{
+  color-scheme: light;
+  --papier:#e9eff3;
+  --papier-2:#dbe4ea;
+  --blanc:#f8fafb;
+  --encre:#141b2b;
+  --encre-2:#39415a;
+  --gris:#676c7c;
+  --trait:#c2ccd3;
+  --terre:#c2502a;
+  --terre-fonce:#a3401e;
+  --terre-clair:#e9835c;
+  --titre:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --texte:"Newsreader",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 18.5px/1.55 var(--texte);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+figure{margin:0}
+:focus-visible{outline:3px solid var(--terre);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:clamp(20px,4vw,48px)}
+h1,h2,h3{font-family:var(--titre);font-weight:800;font-stretch:75%;margin:0;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h1 em,h2 em{font-family:var(--texte);font-style:italic;font-weight:400;font-stretch:normal;letter-spacing:-.03em;color:var(--terre)}
+p{margin:0 0 14px;max-width:34em}
+.etq{font:600 12px/1.3 var(--titre);letter-spacing:.2em;text-transform:uppercase}
+.terre{color:var(--terre-fonce)}
+figcaption{font:italic 400 15px/1.35 var(--texte);color:var(--gris);padding-top:10px}
+figcaption b{font:600 11px/1 var(--titre);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--encre);margin-right:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--titre);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:18px 24px;background:var(--terre);color:#fff;border:2px solid var(--terre);border-radius:0;cursor:pointer}
+.btn:hover{background:var(--terre-fonce);border-color:var(--terre-fonce)}
+.btn.creux{background:transparent;color:var(--encre);border-color:var(--encre)}
+.btn.creux:hover{background:var(--encre);color:var(--papier)}
+.lien{font:600 13px/1 var(--titre);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--terre);padding-bottom:5px}
+.lien:hover{color:var(--terre-fonce)}
+
+/* Barre de démo et bascule */
+.demo-barre{position:sticky;top:0;z-index:8;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;background:#0c101a;color:#cfd2da;font:400 12.5px/1.2 var(--titre);letter-spacing:.02em;padding:0 12px}
+.demo-barre .quoi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bascule{display:flex;flex:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
+.bascule button{font:500 12.5px/1 var(--titre);letter-spacing:.05em;color:#fff;background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.bascule button[aria-pressed=true]{background:#fff;color:#0c101a}
+body[data-formule=essentiel] .pro{display:none!important}
+body[data-formule=pro] .ess{display:none!important}
+body[data-formule=pro] [data-page]:not(.actif){display:none!important}
+
+/* En-tête */
+header{position:sticky;top:46px;z-index:6;background:rgba(244,241,234,.97);border-bottom:1px solid var(--encre)}
+header .wrap{display:flex;align-items:center;gap:30px;padding-block:13px}
+.logo{display:flex;align-items:baseline;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.logo b{font:800 27px/1 var(--titre);font-stretch:75%;letter-spacing:-.01em;white-space:nowrap}
+.logo b i{font-style:normal;color:var(--terre)}
+.logo small{font:600 10.5px/1 var(--titre);letter-spacing:.18em;text-transform:uppercase;color:var(--gris);white-space:nowrap}
+nav{display:flex;gap:26px}
+nav a{font:600 12.5px/1 var(--titre);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:9px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--terre)}
+header .btn{padding:13px 18px;font-size:12.5px}
+
+/* Une */
+.ours{display:flex;justify-content:space-between;gap:16px;padding-block:13px;border-bottom:1px solid var(--trait);color:var(--encre-2)}
+.une .grille{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:end;padding-block:clamp(30px,4.5vw,64px) clamp(44px,6vw,84px)}
+h1{font-size:clamp(56px,10.4vw,156px);line-height:1.02;letter-spacing:-.02em}
+.chapo{font-size:clamp(19px,1.75vw,23px);line-height:1.45;max-width:26em;margin:clamp(22px,3vw,40px) 0 30px}
+.chapo::first-letter{font:800 3.1em/.8 var(--titre);font-stretch:75%;float:left;color:var(--terre);padding:6px 10px 0 0}
+.actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.une-photo{position:relative}
+.une-photo>img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.une-photo .vignette{position:absolute;left:-24%;bottom:9%;width:46%;border:7px solid var(--papier);background:var(--papier)}
+.une-photo .vignette img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 100%}
+.une-photo .tampon{position:absolute;right:-14px;top:26px;background:var(--terre);color:#fff;font:700 12px/1.25 var(--titre);letter-spacing:.16em;text-transform:uppercase;padding:12px 14px;text-align:center}
+.une-photo .tampon b{display:block;font:800 34px/1 var(--titre);font-stretch:75%;letter-spacing:0}
+.reperes{border-top:1px solid var(--encre);border-bottom:1px solid var(--encre)}
+.reperes .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.reperes .wrap>div{padding:20px 20px 22px 0;margin-right:20px;border-right:1px solid var(--trait)}
+.reperes .wrap>div:last-child{border-right:0;margin-right:0;padding-right:0}
+.reperes b{display:block;font:800 clamp(28px,3vw,40px)/1 var(--titre);font-stretch:75%;font-variant-numeric:tabular-nums}
+.reperes span{font:italic 400 15.5px/1.3 var(--texte);color:var(--encre-2)}
+
+/* Sommaire (portes) */
+.portes{padding-block:clamp(44px,6vw,80px) 0}
+.portes .tetiere{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--encre);padding-bottom:12px}
+.portes .tetiere b{font:800 clamp(30px,3.4vw,46px)/1 var(--titre);font-stretch:75%}
+.portes .liste{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:0}
+.porte{display:block;text-decoration:none;padding:22px clamp(14px,2vw,28px) 0;border-right:1px solid var(--trait)}
+.porte:first-child{padding-left:0}
+.porte:last-child{border-right:0;padding-right:0}
+.porte .cadre{overflow:hidden}
+.porte img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.porte:first-child img{aspect-ratio:3/2}
+.porte:hover img{transform:scale(1.04)}
+.porte .ligne{display:flex;align-items:baseline;gap:14px;margin-top:16px}
+.porte .num{font:800 clamp(44px,5vw,72px)/.8 var(--titre);font-stretch:75%;color:var(--terre)}
+.porte .nom{font:800 clamp(26px,2.6vw,36px)/1 var(--titre);font-stretch:75%}
+.porte small{display:block;font:italic 400 16px/1.35 var(--texte);color:var(--encre-2);margin-top:8px}
+.porte:hover .nom{color:var(--terre-fonce)}
+
+/* Sections */
+section{padding-block:clamp(64px,9vw,128px)}
+h2{font-size:clamp(42px,6.4vw,96px)}
+.tete{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;border-top:1px solid var(--encre);padding-top:16px;margin-bottom:clamp(30px,4vw,56px)}
+.tete .etq{grid-column:1/-1;display:flex;justify-content:space-between;margin-bottom:clamp(18px,3vw,40px)}
+.tete p{margin:0 0 6px;color:var(--encre-2)}
+
+/* Les hôtes */
+.hotes{padding-top:clamp(56px,7vw,100px)}
+.hotes .grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.5vw,32px);align-items:start}
+.hotes figure{grid-column:1/9;grid-row:1}
+.hotes figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.hotes .bloc{grid-column:7/13;grid-row:1;align-self:end;position:relative;z-index:1;background:var(--papier);padding:clamp(22px,3vw,44px) 0 0 clamp(22px,3vw,44px);margin-bottom:-1px}
+.hotes h2{font-size:clamp(38px,5vw,74px);margin:14px 0 22px}
+.signature{font:italic 500 21px/1.2 var(--texte);margin-top:18px}
+
+/* Chambres */
+.chambres{background:var(--blanc);border-top:1px solid var(--encre);border-bottom:1px solid var(--encre)}
+.chambre{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.5vw,32px);align-items:start;padding-block:clamp(34px,5vw,72px);border-top:1px solid var(--trait)}
+.chambre:first-of-type{border-top:0;padding-top:0}
+.chambre:last-of-type{padding-bottom:0}
+.chambre figure{grid-row:1}
+.chambre figure img{width:100%;object-fit:cover}
+.chambre .txt{grid-row:1}
+.c1 figure{grid-column:1/6}.c1 figure img{aspect-ratio:3/4;object-position:50% 100%}
+.c1 .txt{grid-column:7/13}
+.c2 figure{grid-column:8/13}.c2 figure img{aspect-ratio:3/4;object-position:50% 100%}
+.c2 .txt{grid-column:1/7}
+.c3 figure{grid-column:2/7}.c3 figure img{aspect-ratio:4/5;object-position:50% 100%}
+.c3 .txt{grid-column:8/13}
+.numero{display:flex;align-items:flex-start;gap:10px;color:var(--terre)}
+.numero span{font:600 13px/1 var(--titre);letter-spacing:.18em;padding-top:10px}
+.numero b{font:800 clamp(84px,11vw,168px)/.78 var(--titre);font-stretch:75%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.chambre h3{font-size:clamp(40px,4.8vw,70px);margin:18px 0 16px}
+.prix{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid var(--encre);border-bottom:1px solid var(--encre);padding:14px 0;margin:22px 0}
+.prix b{font:800 clamp(38px,4vw,54px)/1 var(--titre);font-stretch:75%;font-variant-numeric:tabular-nums}
+.prix span{font:italic 400 16.5px/1.3 var(--texte);color:var(--encre-2)}
+.fiche{margin:0 0 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+.fiche div{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--trait);align-items:baseline}
+.fiche dt{font:600 11px/1.3 var(--titre);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.fiche dd{margin:0;font-size:16.5px;line-height:1.35}
+.compris{border-top:1px solid var(--encre);margin-top:clamp(40px,6vw,80px);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(16px,3vw,40px)}
+.compris ul{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.compris li{padding:7px 0 7px 22px;position:relative;break-inside:avoid;font-size:17px}
+.compris li::before{content:"";position:absolute;left:0;top:19px;width:11px;height:2px;background:var(--terre)}
+
+/* Une journée au Clos */
+.journee{background:var(--encre);color:var(--papier)}
+.journee .grille{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,100px);align-items:start}
+.journee .gauche{position:sticky;top:150px}
+.journee .etq{color:var(--terre-clair)}
+.journee h2{margin:16px 0 22px}
+.journee h2 em{color:var(--terre-clair)}
+.journee p{color:#d5d7de}
+.collee{position:relative;width:min(300px,72%);margin:38px 0 0 6%;transform:rotate(-2.5deg);background:var(--blanc);padding:10px 10px 0;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.collee img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 100%}
+.collee figcaption{color:var(--encre-2);padding:10px 2px 12px;font-size:15px}
+.collee::before{content:"";position:absolute;left:50%;top:-13px;width:96px;height:26px;margin-left:-48px;background:rgba(233,131,92,.85);transform:rotate(2deg)}
+.etapes{list-style:none;margin:0;padding:0}
+.etapes li{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr)}
+.etapes time{font:800 clamp(34px,3.8vw,54px)/1 var(--titre);font-stretch:75%;color:var(--terre-clair);font-variant-numeric:tabular-nums;white-space:nowrap}
+.etapes .quoi{position:relative;border-left:1px dashed rgba(244,241,234,.45);padding:0 0 clamp(30px,4vw,48px) clamp(22px,3vw,36px)}
+.etapes li:last-child .quoi{padding-bottom:0;border-left-color:transparent}
+.etapes .quoi::before{content:"";position:absolute;left:-7px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--encre);border:2px solid var(--terre-clair)}
+.etapes li:last-child .quoi::before{background:var(--terre-clair)}
+.etapes h3{font-size:clamp(26px,2.6vw,34px);line-height:1;letter-spacing:-.01em;margin-bottom:8px}
+.etapes p{margin:0;font-size:17.5px}
+.etapes .note{display:block;font:italic 400 16px/1.35 var(--texte);color:var(--terre-clair);margin-top:8px}
+
+/* La maison */
+.maison .grille{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.5vw,32px);align-items:start}
+.maison .txt{grid-column:1/6}
+.maison .duo{grid-column:7/13;position:relative;padding-bottom:16%}
+.maison .duo .grande img{width:78%;margin-left:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+.maison .duo .grande figcaption{width:78%;margin-left:auto}
+.maison .duo .petite{position:absolute;left:0;bottom:0;width:48%;border:7px solid var(--papier);border-left:0;border-bottom:0;background:var(--papier)}
+.maison .duo .petite img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 100%}
+.maison h2{margin-bottom:26px}
+.maison h3{font-size:clamp(26px,2.6vw,34px);line-height:1;margin:30px 0 10px;letter-spacing:-.01em}
+
+.galerie{padding-top:0}
+.galerie .mosaique{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
+.galerie img{width:100%;object-fit:cover}
+.g1{grid-column:1/8}.g1 img{aspect-ratio:3/2}
+.g2{grid-column:8/13;margin-top:clamp(30px,6vw,90px)}.g2 img{aspect-ratio:4/5;object-position:50% 100%}
+.g3{grid-column:2/6;margin-top:clamp(-70px,-5vw,-20px)}.g3 img{aspect-ratio:4/5;object-position:50% 100%}
+.g4{grid-column:6/10}.g4 img{aspect-ratio:4/3}
+.g5{grid-column:10/13}.g5 img{aspect-ratio:3/4;object-position:50% 100%}
+
+.table{background:var(--papier-2);border-top:1px solid var(--encre)}
+.table .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start}
+.table h2{font-size:clamp(40px,5.4vw,80px);margin:14px 0 22px}
+.menu{background:var(--blanc);border-top:6px solid var(--terre);padding:clamp(24px,3.4vw,44px);box-shadow:0 22px 44px -30px rgba(20,27,43,.5)}
+.menu .etq{display:flex;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--encre)}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu li{padding:16px 0;border-bottom:1px solid var(--trait)}
+.menu li small{display:block;font:600 11px/1 var(--titre);letter-spacing:.18em;text-transform:uppercase;color:var(--terre-fonce);margin-bottom:6px}
+.menu li span{font:italic 400 21px/1.25 var(--texte)}
+.menu .total{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-top:18px}
+.menu .total b{font:800 46px/1 var(--titre);font-stretch:75%}
+.menu .total span{font:italic 400 16px/1.3 var(--texte);color:var(--encre-2);text-align:right}
+
+/* Autour de nous */
+.lieux{list-style:none;margin:0;padding:0;border-top:1px solid var(--encre)}
+.lieux li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,170px);gap:clamp(14px,3vw,48px);align-items:baseline;padding:clamp(20px,2.6vw,32px) 0;border-bottom:1px solid var(--trait)}
+.lieux .km{font:800 clamp(44px,5.6vw,84px)/.85 var(--titre);font-stretch:75%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lieux .km small{font:600 13px/1 var(--titre);font-stretch:100%;letter-spacing:.14em;text-transform:uppercase;color:var(--terre-fonce);margin-left:6px}
+.lieux h3{font-size:clamp(26px,2.8vw,38px);line-height:1;letter-spacing:-.01em;margin-bottom:8px}
+.lieux p{margin:0;color:var(--encre-2)}
+.lieux .duree{text-align:right;color:var(--gris)}
+.conseil{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,3vw,48px);border-top:1px solid var(--encre);padding-top:18px}
+.conseil p{font:italic 400 clamp(22px,2.4vw,30px)/1.3 var(--texte);max-width:26em;margin:0}
+
+/* Avis */
+.avis{border-top:1px solid var(--encre)}
+.avis .grille{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:clamp(30px,6vw,100px);align-items:start}
+.score b{display:block;font:800 clamp(120px,15vw,220px)/.78 var(--titre);font-stretch:75%;letter-spacing:-.05em;color:var(--terre);font-variant-numeric:tabular-nums;margin:18px 0 16px}
+.score span{font:italic 400 17px/1.35 var(--texte);color:var(--encre-2);display:block}
+.score .lien{display:inline-block;margin-top:26px;line-height:1.5}
+.defile{min-width:0}
+.commandes{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--encre);padding-top:14px;margin-bottom:22px}
+.commandes div{display:flex;gap:8px}
+.commandes button{width:50px;height:50px;display:grid;place-items:center;background:transparent;color:var(--encre);border:2px solid var(--encre);border-radius:0;cursor:pointer;padding:0}
+.commandes button svg{width:22px;height:22px}
+.commandes button:hover:not(:disabled){background:var(--terre);border-color:var(--terre);color:#fff}
+.commandes button:disabled{opacity:.28;cursor:default}
+.piste{list-style:none;margin:0;padding:0 0 6px;display:flex;gap:clamp(14px,2vw,26px);overflow-x:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.piste::-webkit-scrollbar{display:none}
+.piste li{flex:0 0 min(400px,84%);scroll-snap-align:start;display:flex}
+.carte{display:flex;flex-direction:column;gap:20px;width:100%;text-decoration:none;background:var(--blanc);border:1px solid var(--trait);border-top:5px solid var(--encre);padding:clamp(20px,2.4vw,30px);transition:border-color .2s}
+.carte:hover{border-top-color:var(--terre)}
+.carte:focus-visible{outline-offset:-3px}
+.haut-carte{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--gris)}
+.etoiles{color:var(--terre);font-size:19px;letter-spacing:.12em;line-height:1}
+.mots{font:italic 400 clamp(20px,1.9vw,24px)/1.32 var(--texte);letter-spacing:-.005em;flex:1}
+.qui{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--trait);padding-top:14px;color:var(--gris)}
+.qui b{font:800 26px/1 var(--titre);font-stretch:75%;color:var(--encre)}
+
+/* Appel (Essentiel) */
+.appel{background:var(--terre);color:#fff;padding-block:clamp(56px,8vw,110px)}
+.appel .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.appel h2{font-size:clamp(40px,5.6vw,84px)}
+.appel p{color:#ffe6da;margin:0}
+.tel{display:inline-block;font:800 clamp(50px,7.6vw,116px)/.9 var(--titre);font-stretch:75%;letter-spacing:-.02em;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap;margin-bottom:10px}
+
+/* Réserver */
+.reserver .grille{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,100px);align-items:start}
+.reserver h2{margin:16px 0 24px}
+.reserver .tel{color:var(--terre);font-size:clamp(44px,5.4vw,76px);margin:6px 0 4px}
+form{position:relative;background:var(--blanc);border:2px dashed var(--encre);padding:clamp(22px,3.2vw,40px);display:grid;gap:18px}
+form .ciseaux{position:absolute;top:-13px;left:26px;width:26px;height:26px;background:var(--papier);padding:0 3px;color:var(--encre)}
+form .titre{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--encre);padding-bottom:12px}
+form .titre b{font:800 30px/1 var(--titre);font-stretch:75%}
+label{display:grid;gap:7px;font:600 11.5px/1.2 var(--titre);letter-spacing:.16em;text-transform:uppercase;color:var(--encre-2);min-width:0}
+input,select{font:400 18px/1.2 var(--texte);color:var(--encre);background:#fff;border:1px solid var(--encre-2);border-radius:0;padding:13px 12px;width:100%;min-width:0;height:50px}
+input:focus,select:focus{outline:none;border-color:var(--terre);box-shadow:0 0 0 3px rgba(194,80,42,.25)}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.estime{background:var(--papier);border-left:4px solid var(--terre);padding:14px 16px;font-size:17px;line-height:1.4}
+.estime b{font:800 28px/1 var(--titre);font-stretch:75%;font-variant-numeric:tabular-nums}
+.estime small{display:block;font:italic 400 15px/1.35 var(--texte);color:var(--encre-2);margin-top:4px}
+form .btn{justify-content:center;width:100%}
+.retour{margin:0;font-size:16px;min-height:1.5em;color:var(--terre-fonce);font-weight:600;max-width:none}
+
+/* Accès */
+.acces{border-top:1px solid var(--encre)}
+.acces .grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:start}
+address{font:800 clamp(34px,4.4vw,64px)/.95 var(--titre);font-stretch:75%;font-style:normal;letter-spacing:-.02em;margin:16px 0 20px}
+.acces ul{margin:0 0 28px;padding:0;list-style:none}
+.acces li{padding:7px 0 7px 22px;position:relative;color:var(--encre-2)}
+.acces li::before{content:"";position:absolute;left:0;top:20px;width:11px;height:2px;background:var(--terre)}
+dl.horaires{margin:16px 0 0;border-top:1px solid var(--encre)}
+dl.horaires div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--trait);align-items:baseline}
+dl.horaires dt{font:600 12px/1.3 var(--titre);letter-spacing:.16em;text-transform:uppercase;color:var(--encre-2)}
+dl.horaires dd{margin:0;font:800 26px/1 var(--titre);font-stretch:75%;font-variant-numeric:tabular-nums;text-align:right}
+
+body>footer{background:var(--encre);color:#b6bac6;padding:clamp(52px,6vw,88px) 0 0;font:400 16.5px/1.5 var(--texte)}
+body>footer p{margin:0 0 10px;max-width:none}
+.pied-tete{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px 40px;padding-bottom:clamp(24px,3vw,36px);border-bottom:1px solid rgba(255,255,255,.22)}
+.pied-tete b{font:800 clamp(44px,6.4vw,92px)/.95 var(--titre);font-stretch:75%;letter-spacing:-.02em;color:#fff}
+.pied-tete b i{font-style:normal;color:var(--terre-clair)}
+.pied-tete p{font:italic 400 clamp(17px,1.5vw,20px)/1.4 var(--texte);max-width:22em;margin:0 0 6px;color:#d5d8e0}
+.pied{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(24px,3.5vw,56px);padding-top:clamp(28px,3.4vw,44px)}
+.pied h2{font:600 12px/1.3 var(--titre);font-stretch:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--terre-clair);margin:0 0 16px}
+.pied address{font:800 normal clamp(22px,2vw,27px)/1.1 var(--titre);font-stretch:75%;color:#fff;margin-bottom:12px}
+.pied a{color:#fff;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.pied a:hover{border-bottom-color:var(--terre-clair);color:var(--terre-clair)}
+.pied-tel{display:inline-block;font:800 clamp(26px,2.4vw,34px)/1.1 var(--titre);font-stretch:75%;font-variant-numeric:tabular-nums;margin-bottom:12px}
+.pied-lien{display:inline-block;margin-top:6px;font:600 12.5px/1 var(--titre);letter-spacing:.16em;text-transform:uppercase;padding-bottom:5px;border-bottom-color:var(--terre)!important}
+.pied dl{margin:0}
+.pied dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.pied dl div:first-child{padding-top:0}
+.pied dd{margin:0;color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+.pied ul{list-style:none;margin:0;padding:0}
+.pied li{margin-bottom:8px}
+.pied li a{font:600 13px/1.4 var(--titre);letter-spacing:.14em;text-transform:uppercase}
+.pied-bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(36px,4.5vw,60px);padding-block:20px 24px;border-top:1px solid rgba(255,255,255,.14);font:400 13px/1.5 var(--titre);color:#8f95a6}
+.pied-bas p{margin:0}
+
+/* Finitions au survol */
+.btn{transition:background .2s,border-color .2s,color .2s}
+.btn:active{transform:translateY(1px)}
+.lien{transition:color .2s,border-color .2s}
+.lien:hover{border-bottom-color:var(--encre)}
+.logo b i{transition:color .2s}
+.logo:hover b i{color:var(--encre)}
+nav a{transition:border-color .2s,color .2s}
+.reperes .wrap>div b{transition:color .2s}
+.reperes .wrap>div:hover b{color:var(--terre-fonce)}
+
+.barre{display:none}
+@media (max-width:1040px){
+  nav{gap:18px}
+  .logo small{display:none}
+}
+@media (max-width:900px){
+  html{scroll-padding-top:112px}
+  body{font-size:18px}
+  nav,header .btn{display:none}
+  .logo small{display:block}
+  .une .grille{grid-template-columns:minmax(0,1fr)}
+  .une-photo{margin-left:14%}
+  .une-photo>img{aspect-ratio:4/5}
+  .une-photo .vignette{left:-16%;width:40%;border-width:5px}
+  .une-photo .tampon{right:0;top:18px}
+  .reperes .wrap{grid-template-columns:1fr 1fr}
+  .reperes .wrap>div:nth-child(2){border-right:0;margin-right:0}
+  .reperes .wrap>div:nth-child(-n+2){border-bottom:1px solid var(--trait)}
+  .portes .liste{grid-template-columns:minmax(0,1fr)}
+  .porte,.porte:first-child,.porte:last-child{padding:20px 0 22px;border-right:0;border-bottom:1px solid var(--trait)}
+  .porte img,.porte:first-child img{aspect-ratio:16/9}
+  .tete,.journee .grille,.table .grille,.avis .grille,.appel .wrap,.reserver .grille,.acces .grille,.conseil,.compris{grid-template-columns:minmax(0,1fr)}
+  .tete{gap:10px}
+  .hotes figure,.hotes .bloc{grid-column:1/-1;grid-row:auto}
+  .hotes .bloc{padding:22px 0 0;margin-top:-34px;margin-left:12%;padding-left:20px}
+  .chambre figure,.chambre .txt{grid-column:1/-1;grid-row:auto}
+  .chambre figure{margin-bottom:22px}
+  .c1 figure,.c3 figure{margin-right:16%}
+  .c2 figure{margin-left:16%}
+  .c1 figure img,.c2 figure img,.c3 figure img{aspect-ratio:4/5}
+  .journee .gauche{position:static}
+  .collee{margin-top:30px}
+  .maison .txt,.maison .duo{grid-column:1/-1}
+  .maison .duo{margin-top:34px}
+  .galerie .mosaique{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .g1{grid-column:1/-1}
+  .g2,.g3,.g4,.g5{grid-column:auto;margin-top:0}
+  .g4 img{aspect-ratio:4/5}.g5 img{aspect-ratio:4/5}
+  .lieux li{grid-template-columns:minmax(0,104px) minmax(0,1fr)}
+  .lieux .duree{grid-column:2;text-align:left}
+  .lieux .km small{display:block;margin:8px 0 0}
+  .score b{margin-top:12px}
+  .barre{display:grid;grid-template-columns:1fr 1fr;position:fixed;z-index:7;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--encre);border-top:1px solid rgba(255,255,255,.2)}
+  .barre a{font:600 13.5px/1 var(--titre);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;text-align:center;padding:20px 8px;color:#fff}
+  .barre a.fort{background:var(--terre)}
+  body>footer{padding-bottom:72px}
+  .pied{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .pied{grid-template-columns:minmax(0,1fr)}
+  #resume,.sep{display:none}
+  .ours span:last-child{display:none}
+  .logo{flex-direction:column;gap:5px;align-items:flex-start}
+  .logo b{font-size:24px}
+  .fiche{grid-template-columns:minmax(0,1fr)}
+  .compris ul{columns:1}
+  .etapes li{grid-template-columns:minmax(0,1fr)}
+  .etapes time{margin-bottom:10px}
+  .etapes .quoi{margin-left:6px;padding-left:22px}
+  .etapes .quoi::before{top:6px}
+  .deux{grid-template-columns:minmax(0,1fr)}
+  .tel{font-size:clamp(44px,14vw,60px)}
+  .reserver .tel{font-size:clamp(42px,13vw,56px)}
+  form .titre{flex-direction:column;gap:6px}
+  dl.horaires dd{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .porte img,.carte,.btn,.lien,.pied a,nav a,.logo b i,.reperes .wrap>div b{transition:none}
+  .btn:active{transform:none}
+  .piste{scroll-behavior:auto}
+  .porte:hover img{transform:none}
+}
+
+/* Démo : comparaison des formules, pastilles Pro, liste courte Essentiel */
+.comparer{flex:none;font:inherit;font-weight:600;font-size:12.5px;line-height:1;letter-spacing:.05em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 13px;cursor:pointer;transition:background .2s,color .2s}
+.comparer:hover{background:#fff;color:#111}
+.pastille-pro{display:none;position:absolute;top:12px;right:12px;z-index:3;font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#16181a;color:#f4f4f1;padding:6px 9px;border-radius:999px;pointer-events:none;white-space:nowrap}
+body[data-formule=pro] .pastille-pro{display:inline-block}
+.cmp{border:0;padding:0;width:min(880px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;background:var(--cmp-fond);color:var(--cmp-encre);border-radius:var(--cmp-rayon);font:400 15.5px/1.5 var(--cmp-texte);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.cmp::backdrop{background:rgba(10,12,10,.62)}
+.cmp-tete{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:26px 26px 0}
+.cmp h2{font:var(--cmp-titre);font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0;letter-spacing:normal;text-transform:none;color:inherit}
+.cmp-fermer{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--cmp-trait);border-radius:999px;background:transparent;color:inherit;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.cmp-fermer:hover{background:var(--cmp-encre);color:var(--cmp-fond)}
+.cmp-intro{margin:10px 26px 22px;max-width:44em;color:var(--cmp-doux)}
+.cmp-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 26px}
+.cmp-col{border:1px solid var(--cmp-trait);border-radius:var(--cmp-rayon);padding:22px;display:flex;flex-direction:column;min-width:0;background:var(--cmp-carte)}
+.cmp-col.ici{border-color:var(--cmp-accent);box-shadow:inset 0 0 0 1px var(--cmp-accent)}
+.cmp-etq{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;font:700 12px/1 var(--cmp-texte);letter-spacing:.16em;text-transform:uppercase;color:var(--cmp-accent);min-height:22px}
+.cmp-ici{display:none;font-size:10.5px;letter-spacing:.1em;background:var(--cmp-accent);color:#fff;padding:5px 9px;border-radius:999px}
+.cmp-col.ici .cmp-ici{display:inline-block}
+.cmp h3{font:var(--cmp-titre);font-size:27px;line-height:1.1;margin:12px 0 8px;letter-spacing:normal;text-transform:none;color:inherit}
+.cmp-prix{margin:0;color:var(--cmp-doux);font-variant-numeric:lining-nums tabular-nums}
+.cmp-prix b{font:var(--cmp-titre);font-size:30px;line-height:1;color:var(--cmp-encre);margin-right:6px}
+.cmp-phrase{margin:12px 0 0;font-weight:600}
+.cmp ul{list-style:none;padding:0;margin:14px 0 22px;border-top:1px solid var(--cmp-trait)}
+.cmp li{padding:9px 0 9px 26px;border-bottom:1px solid var(--cmp-trait);position:relative;font-size:15px}
+.cmp li::before{content:"";position:absolute;left:3px;top:15px;width:11px;height:6px;border-left:2px solid var(--cmp-accent);border-bottom:2px solid var(--cmp-accent);transform:rotate(-45deg)}
+.cmp li.non{color:var(--cmp-doux)}
+.cmp li.non::before{width:11px;height:0;border-left:0;transform:none;top:20px;border-bottom-color:var(--cmp-doux)}
+.cmp-voir{margin-top:auto;font:600 14.5px/1 var(--cmp-texte);padding:15px 18px;border-radius:var(--cmp-rayon-btn);border:1px solid var(--cmp-encre);background:transparent;color:var(--cmp-encre);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cmp-voir:hover{background:var(--cmp-encre);color:var(--cmp-fond)}
+.cmp-col[data-f=pro] .cmp-voir{background:var(--cmp-accent);border-color:var(--cmp-accent);color:#fff}
+.cmp-col[data-f=pro] .cmp-voir:hover{filter:brightness(.9)}
+.cmp-note{margin:18px 26px 24px;font-size:13px;color:var(--cmp-doux)}
+.courte{list-style:none;margin:0;padding:0;border-top:1px solid var(--cmp-encre)}
+.courte li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:6px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--cmp-trait)}
+.courte b{font:var(--cmp-titre);font-size:clamp(28px,3.2vw,40px);line-height:1.05}
+.courte span{color:var(--cmp-doux)}
+.courte-note{margin:22px 0 0;max-width:none}
+.courte-note a{font-weight:700;white-space:nowrap}
+@media (max-width:640px){
+  .cmp-tete{padding:20px 18px 0}
+  .cmp-intro{margin:10px 18px 18px}
+  .cmp-cols{grid-template-columns:minmax(0,1fr);padding:0 18px}
+  .cmp-note{margin:16px 18px 20px}
+  .courte li{grid-template-columns:minmax(0,1fr);padding:18px 0}
+  .comparer{padding:9px 10px}
+  .demo-barre .quoi{white-space:normal;overflow:visible;font-size:10.5px;line-height:1.15}
+  .demo-barre #resume,.demo-barre .sep{display:none}
+}
+@media (prefers-reduced-motion:reduce){.comparer,.cmp-fermer,.cmp-voir{transition:none}}
+:root{--cmp-fond:var(--papier);--cmp-carte:var(--blanc);--cmp-encre:var(--encre);--cmp-doux:var(--encre-2);--cmp-trait:var(--trait);--cmp-accent:var(--terre);--cmp-rayon:0px;--cmp-rayon-btn:0px;--cmp-texte:var(--texte);--cmp-titre:800 30px/1.05 var(--titre)}
+.cmp-etq,.cmp-voir,.cmp-ici{font-family:var(--titre)}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<!-- mesure d'audience sans cookies -->
+<script>
+(function(){
+  if(!/(^|\.)mikv\.io$/.test(location.hostname)&&location.search.indexOf('ph_test')<0)return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing reset set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_BGk9wATHCg7ebWYEhffAf5fpjSEuUv3uKc8KnrVCZrAB',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_feature_flags:true});
+  posthog.register({demo:'chambres-carnet'});
+  function envoi(nom,p){try{posthog.capture(nom,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var c=e.target.closest?e.target:null;if(!c)return;
+    var a=c.closest('a[href]'),h=a?a.getAttribute('href'):'';
+    if(h.indexOf('tel:')===0)return envoi('clic_appeler');
+    if(h.indexOf('/maps/dir')>-1)return envoi('clic_itineraire');
+    if(h.indexOf('/maps/search')>-1)return envoi('clic_avis_google');
+    var b=c.closest('.bascule button');if(b)return envoi('formule_affichee',{formule:b.dataset.f});
+    if(c.closest('.btn-comparer,#ouvrir-comparer'))return envoi('comparer_ouvert');
+    var ch=c.closest('[data-choisir]');if(ch)return envoi('formule_affichee',{formule:ch.dataset.choisir,depuis:'comparer'});
+    if(c.closest('.plein-btn'))return envoi('plein_ecran');
+    var o=c.closest('.onglets button');if(o)return envoi('style_affiche',{style:o.textContent.trim()});
+  },true);
+  document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
+})();
+</script>
+</head>
+<body data-formule="essentiel">
+<div class="demo-barre"><span class="quoi">Démo, hébergement fictif<span class="sep"> · </span><span id="resume"></span></span><button type="button" class="comparer" id="ouvrir-comparer" aria-haspopup="dialog">Comparer</button><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#haut"><b>Le Clos Vauclin<i>.</i></b><small>Chambres d'hôtes · Germigny</small></a>
+    <nav aria-label="Menu">
+      <a href="#chambres">Les chambres</a>
+      <a href="#maison">La maison</a>
+      <a class="pro" href="#autour">Autour de nous</a>
+      <a class="ess" href="#avis">Avis</a>
+      <a class="ess" href="#acces">Accès</a>
+      <a class="pro" href="#reserver">Réserver</a>
+    </nav>
+    <a class="btn pro" href="#reserver">Réserver</a><a class="btn ess" href="tel:+33353012694">03 53 01 26 94</a>
+  </div>
+</header>
+
+<main>
+<div class="une" id="haut" data-page="accueil">
+  <div class="wrap">
+    <div class="ours etq"><span>Chambres d'hôtes en Champagne</span><span>Germigny · Marne · à 15 min de Reims</span></div>
+    <div class="grille">
+      <div>
+        <h1>Trois chambres au pied des <em>vignes.</em></h1>
+        <p class="chapo">Une maison en pierre à Germigny, au bas de la Montagne de Reims. Claire et Julien vous y reçoivent toute l'année : trois chambres, un grand salon avec la cheminée, et le vignoble au bout de la rue.</p>
+        <div class="actions">
+          <a class="btn pro" href="#reserver">Demander une date</a>
+          <a class="lien pro" href="#chambres">Voir les chambres</a>
+          <a class="btn ess" href="tel:+33353012694">Appeler le 03 53 01 26 94</a>
+          <a class="lien ess" href="#chambres">Voir les chambres</a>
+        </div>
+      </div>
+      <figure class="une-photo">
+        <img src="facade.jpg" alt="Coin canapé du salon : banquette jaune, coussins à motifs et table basse en rondin de bois" width="1100" height="1671">
+        <div class="vignette"><img src="petit-dejeuner.jpg" alt="Table ronde en bois et chaises blanches près de la fenêtre" width="1100" height="1648"></div>
+        <div class="tampon pro" aria-hidden="true">dès<b>95 €</b>la nuit</div>
+        <figcaption><b>Ci-dessus</b>Le coin canapé du salon. En médaillon, la table du petit-déjeuner, près de la fenêtre.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="reperes">
+    <div class="wrap">
+      <div><b>4,9 / 5</b><span>sur 87 avis Google</span></div>
+      <div><b>3 chambres</b><span class="pro">de 95 € à 125 € la nuit</span><span class="ess">pour 2 à 4 personnes</span></div>
+      <div><b>Petit-déjeuner</b><span>compris, servi de 8 h à 10 h</span></div>
+      <div><b>Toute l'année</b><span>parking dans la cour, vélos prêtés</span></div>
+    </div>
+  </div>
+</div>
+
+<section data-plus class="portes pro" data-page="accueil" aria-label="Sommaire">
+  <div class="wrap">
+    <div class="tetiere"><b>Sommaire</b><span class="etq terre">Dans ce carnet</span></div>
+    <div class="liste">
+      <a class="porte" href="#chambres">
+        <div class="cadre"><img src="chambre-2.jpg" alt="" loading="lazy" width="1100" height="1535" style="object-position:50% 82%"></div>
+        <div class="ligne"><span class="num">01</span><span class="nom">Les chambres</span></div>
+        <small>La Craie, Les Vignes, Le Verger : la fiche de chacune et son prix.</small>
+      </a>
+      <a class="porte" href="#maison">
+        <div class="cadre"><img src="salon.jpg" alt="" loading="lazy" width="1600" height="1143"></div>
+        <div class="ligne"><span class="num">02</span><span class="nom">La maison</span></div>
+        <small>Les photos, le salon et sa cheminée, la table d'hôtes du week-end.</small>
+      </a>
+      <a class="porte" href="#autour">
+        <div class="cadre"><img src="facade.jpg" alt="" loading="lazy" width="1100" height="1671" style="object-position:50% 18%"></div>
+        <div class="ligne"><span class="num">03</span><span class="nom">Autour de nous</span></div>
+        <small>Vignes, cathédrale de Reims, balades : nos idées et les distances.</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="hotes" id="hotes" data-page="accueil">
+  <div class="wrap grille">
+    <figure>
+      <img src="maison.jpg" alt="Le grand salon : poutres au plafond, banquette jaune, cheminée en pierre et portes-fenêtres" loading="lazy" width="1600" height="1068">
+      <figcaption><b>Le salon</b>La grande pièce du rez-de-chaussée, ouverte sur la terrasse.</figcaption>
+    </figure>
+    <div class="bloc">
+      <span class="etq terre">Vos hôtes</span>
+      <h2>Ici, c'est nous qui ouvrons la porte.</h2>
+      <p>Nous avons repris cette ancienne maison de vigneron en 2016 et refait les chambres une à une. Nous habitons sur place : c'est Claire qui prépare le petit-déjeuner, Julien qui règle les vélos et qui connaît les vignerons du village.</p>
+      <p>Trois chambres seulement. On a le temps de vous dire où dîner, quelle cave visiter, et par où passer pour voir les vignes sans croiser une voiture.</p>
+      <p class="signature">Claire et Julien Vauclin</p>
+    </div>
+  </div>
+</section>
+
+<section class="chambres" id="chambres" data-page="chambres">
+  <div class="wrap">
+    <div class="tete">
+      <div class="etq"><span class="terre">Les chambres</span><span>Trois chambres · 8 couchages</span></div>
+      <h2>Chacune son <em>caractère,</em> <span class="pro">chacune son prix.</span><span class="ess">chacune sa salle d'eau.</span></h2>
+      <p>Toutes ont leur salle d'eau, des draps en coton lavé et le calme d'un village de 500 habitants. Le petit-déjeuner est compris dans le prix.</p>
+    </div>
+
+<ul class="courte ess">
+      <li><b>La Craie</b><span>2 personnes · à l'étage, côté cour</span></li>
+      <li><b>Les Vignes</b><span>2 personnes · à l'étage, vue sur le coteau</span></li>
+      <li><b>Le Verger</b><span>Famille, jusqu'à 4 personnes · de plain-pied</span></li>
+    </ul>
+    <p class="courte-note ess">Prix et disponibilités par téléphone : <a href="tel:+33353012694">03 53 01 26 94</a>.</p>
+    <div class="pro" data-plus>
+    <article class="chambre c1" id="la-craie">
+      <figure>
+        <img src="chambre-1.jpg" alt="Tête de lit blanche, draps blancs et tabouret en bois devant un papier peint à triangles gris" loading="lazy" width="1100" height="1648">
+        <figcaption><b>La Craie</b>Un tabouret en bois brut en guise de chevet.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="numero"><span>N°</span><b>01</b></div>
+        <h3>La Craie</h3>
+        <p>La plus simple et la plus lumineuse. Un lit blanc, un papier peint à triangles gris et beige, un tabouret en bois brut pour chevet. Fenêtre côté cour. Bien pour une ou deux nuits à deux.</p>
+        <div class="prix"><b>95 €</b><span>la nuit pour 2 personnes, petit-déjeuner compris</span></div>
+        <dl class="fiche pro">
+          <div><dt>Surface</dt><dd>18 m²</dd></div>
+          <div><dt>Lit</dt><dd>Double 160 × 200</dd></div>
+          <div><dt>Étage</dt><dd>Premier</dd></div>
+          <div><dt>Vue</dt><dd>La cour</dd></div>
+          <div><dt>Salle d'eau</dt><dd>Douche à l'italienne</dd></div>
+          <div><dt>En plus</dt><dd>Bouilloire, thé, tisane</dd></div>
+        </dl>
+        <a class="btn creux pro" href="#reserver" data-chambre="craie">Demander La Craie</a>
+      </div>
+    </article>
+
+    <article class="chambre c2" id="les-vignes">
+      <figure>
+        <img src="chambre-3.jpg" alt="Une chambre : canapé-lit gris, lambris en bois et rideaux de lin" loading="lazy" width="1100" height="1648">
+        <figcaption><b>Les Vignes</b>Draps blancs, lambris clair et applique en métal.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="numero"><span>N°</span><b>02</b></div>
+        <h3>Les Vignes</h3>
+        <p>Notre préférée. Un très grand lit, du linge blanc, un plaid en laine pour les soirs frais. De la fenêtre, on voit les premiers rangs de vigne au-dessus des toits.</p>
+        <div class="prix"><b>110 €</b><span>la nuit pour 2 personnes, petit-déjeuner compris</span></div>
+        <dl class="fiche pro">
+          <div><dt>Surface</dt><dd>24 m²</dd></div>
+          <div><dt>Lit</dt><dd>Double 180 × 200</dd></div>
+          <div><dt>Étage</dt><dd>Premier</dd></div>
+          <div><dt>Vue</dt><dd>Les coteaux</dd></div>
+          <div><dt>Salle d'eau</dt><dd>Douche, double vasque</dd></div>
+          <div><dt>En plus</dt><dd>Fauteuil de lecture, bouilloire</dd></div>
+        </dl>
+        <a class="btn creux pro" href="#reserver" data-chambre="vignes">Demander Les Vignes</a>
+      </div>
+    </article>
+
+    <article class="chambre c3" id="le-verger">
+      <figure>
+        <img src="chambre-2.jpg" alt="Une chambre : lit blanc, lambris clair et applique en métal" loading="lazy" width="1100" height="1535">
+        <figcaption><b>Le Verger</b>Le porte-bagages attend près de la fenêtre.</figcaption>
+      </figure>
+      <div class="txt">
+        <div class="numero"><span>N°</span><b>03</b></div>
+        <h3>Le Verger</h3>
+        <p>La chambre des familles, au rez-de-chaussée. Un grand lit et deux lits simples dans une alcôve. La porte-fenêtre donne sur le verger : les enfants sortent pieds nus.</p>
+        <div class="prix"><b>125 €</b><span>la nuit jusqu'à 4 personnes, petit-déjeuner compris</span></div>
+        <dl class="fiche pro">
+          <div><dt>Surface</dt><dd>32 m²</dd></div>
+          <div><dt>Lits</dt><dd>1 double 160, 2 simples 90</dd></div>
+          <div><dt>Étage</dt><dd>Rez-de-chaussée</dd></div>
+          <div><dt>Vue</dt><dd>Le verger</dd></div>
+          <div><dt>Salle d'eau</dt><dd>Baignoire</dd></div>
+          <div><dt>En plus</dt><dd>Lit bébé et chaise haute sur demande</dd></div>
+        </dl>
+        <a class="btn creux pro" href="#reserver" data-chambre="verger">Demander Le Verger</a>
+      </div>
+    </article>
+    </div>
+
+    <div class="compris">
+      <span class="etq terre">Compris dans le prix</span>
+      <ul>
+        <li>Le petit-déjeuner, de 8 h à 10 h</li>
+        <li>Draps, serviettes et lits faits à l'arrivée</li>
+        <li>Le parking dans la cour fermée</li>
+        <li>Le prêt des vélos, casques et antivols</li>
+        <li>Le wifi dans toute la maison</li>
+        <li>Le salon et le jardin, à toute heure</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="journee" id="journee" data-page="accueil">
+  <div class="wrap grille">
+    <div class="gauche">
+      <span class="etq">Carnet de route</span>
+      <h2>Une journée au <em>Clos.</em></h2>
+      <p>Ce que font la plupart de nos hôtes quand ils restent deux nuits. Rien d'obligatoire : on peut aussi ne pas bouger du jardin.</p>
+      <figure class="collee">
+        <img src="petit-dejeuner.jpg" alt="Table ronde en bois, chaises blanches et store à motifs près de la fenêtre de la salle à manger" loading="lazy" width="1100" height="1648">
+        <figcaption>8 h 10, la table près de la fenêtre.</figcaption>
+      </figure>
+    </div>
+    <ol class="etapes">
+      <li><time datetime="08:00">8 h</time><div class="quoi"><h3>Petit-déjeuner</h3><p>Croissants, pain frais, confitures de Claire, jus de pomme du verger, œufs à la demande. Dans la salle à manger, ou au jardin dès qu'il fait beau.</p><span class="note">Servi jusqu'à 10 h.</span></div></li>
+      <li><time datetime="10:00">10 h</time><div class="quoi"><h3>Les vignes à vélo</h3><p>Julien vous indique une boucle d'environ 12 km par les chemins de vigne, avec la montée à la chapelle Saint-Lié pour la vue sur Reims.</p><span class="note">Vélos prêtés, comptez 1 h 30 sans forcer.</span></div></li>
+      <li><time datetime="12:30">12 h 30</time><div class="quoi"><h3>Déjeuner à Reims</h3><p>Quinze minutes de route. On vous donne deux ou trois adresses près de la cathédrale, selon ce que vous aimez.</p></div></li>
+      <li><time datetime="15:00">15 h</time><div class="quoi"><h3>Une cave, une vraie</h3><p>Visite et dégustation chez un vigneron du village ou dans une maison de Reims. Dites-le-nous la veille, on appelle pour vous.</p></div></li>
+      <li><time datetime="17:00">17 h</time><div class="quoi"><h3>Retour au Clos</h3><p>Un thé au salon, un livre sous le cerisier. C'est aussi l'heure où arrivent les nouveaux hôtes.</p><span class="note">Arrivées de 17 h à 20 h.</span></div></li>
+      <li><time datetime="19:30">19 h 30</time><div class="quoi"><h3>Table d'hôtes</h3><p>Le vendredi et le samedi, on dîne tous ensemble dans la salle à manger. Entrée, plat, fromage, dessert.</p><span class="note pro">32 € par personne, à réserver la veille.</span><span class="note ess">À réserver la veille.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="maison" id="maison" data-page="maison">
+  <div class="wrap">
+    <div class="grille">
+      <div class="txt">
+        <span class="etq terre">La maison</span>
+        <h2 style="margin-top:16px">On vit <em>en bas,</em> vous dormez au calme.</h2>
+        <p>Le rez-de-chaussée se partage : un grand salon avec la cheminée, une salle à manger en bois clair, et le jardin derrière la maison. Vous y êtes chez vous du matin au soir.</p>
+        <h3>Le petit-déjeuner</h3>
+        <p>Servi de 8 h à 10 h, dehors dès qu'il fait beau. Tout vient de moins de dix kilomètres, sauf le café.</p>
+        <h3>La table d'hôtes</h3>
+        <p>Le vendredi et le samedi soir, à 19 h 30. Un seul menu, cuisiné par Claire avec les légumes du potager<span class="pro"> : 32 € par personne</span>.</p>
+        <h3>Pratique</h3>
+        <p>Parking dans la cour, vélos prêtés, maison ouverte toute l'année. Arrivée de 17 h à 20 h, départ à 11 h.</p>
+      </div>
+      <div class="duo">
+        <figure class="grande">
+          <img src="salon.jpg" alt="La cheminée en pierre du salon, sa hotte en bois et le lustre sous les poutres" loading="lazy" width="1600" height="1143">
+          <figcaption><b>Le salon</b>La cheminée est allumée d'octobre à avril.</figcaption>
+        </figure>
+        <div class="petite"><img src="jardin.jpg" alt="Le salon : cheminée en pierre, poutres et porte-fenêtre" loading="lazy" width="1100" height="1568"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-plus class="galerie pro" data-page="maison" aria-label="Photos de la maison">
+  <div class="wrap">
+    <div class="tete">
+      <div class="etq"><span class="terre">Album</span><span>5 photos</span></div>
+      <h2>La maison en images.</h2>
+      <p>Les pièces du rez-de-chaussée et une chambre, telles que vous les trouverez.</p>
+    </div>
+    <div class="mosaique">
+      <figure class="g1"><img src="maison.jpg" alt="Vue large du salon, de la banquette à la cheminée" loading="lazy" width="1600" height="1068"><figcaption><b>Fig. 1</b>Le salon, côté terrasse.</figcaption></figure>
+      <figure class="g2"><img src="facade.jpg" alt="Coussins à motifs sur la banquette jaune du salon" loading="lazy" width="1100" height="1671"><figcaption><b>Fig. 2</b>Le coin canapé et ses coussins.</figcaption></figure>
+      <figure class="g3"><img src="petit-dejeuner.jpg" alt="Table ronde et chaises blanches près de la fenêtre" loading="lazy" width="1100" height="1648"><figcaption><b>Fig. 3</b>La table du petit-déjeuner.</figcaption></figure>
+      <figure class="g4"><img src="salle-a-manger.jpg" alt="La salle à manger : tables rondes, chaises en bois et stores à motifs sous les poutres" loading="lazy" width="1600" height="1068"><figcaption><b>Fig. 4</b>La salle à manger, où se tient la table d'hôtes.</figcaption></figure>
+      <figure class="g5"><img src="chambre-3.jpg" alt="Une chambre : canapé-lit gris, lambris en bois et rideaux de lin" loading="lazy" width="1100" height="1648"><figcaption><b>Fig. 5</b>Les Vignes.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section data-plus class="table pro" id="table" data-page="maison">
+  <div class="wrap grille">
+    <div>
+      <span class="etq terre">Table d'hôtes · vendredi et samedi</span>
+      <h2>Un seul menu, une seule <em>tablée.</em></h2>
+      <p>À 19 h 30, on s'assoit tous ensemble, hôtes et maison. Claire cuisine ce que donnent le potager et le marché de Reims. Julien ouvre un champagne du village pour commencer.</p>
+      <p>Dites-nous à la réservation si vous ne mangez pas de viande ou si vous avez une allergie : le menu s'adapte.</p>
+      <a class="lien" href="#reserver">Réserver une chambre et la table</a>
+    </div>
+    <div class="menu">
+      <div class="etq"><span>Menu d'un samedi d'octobre</span><span class="terre">Exemple</span></div>
+      <ol>
+        <li><small>Pour commencer</small><span>Velouté de potimarron, noisettes grillées</span></li>
+        <li><small>Ensuite</small><span>Volaille fermière au ratafia, pommes de terre du jardin</span></li>
+        <li><small>Fromage</small><span>Chaource et Langres, salade du potager</span></li>
+        <li><small>Pour finir</small><span>Tarte aux mirabelles</span></li>
+      </ol>
+      <div class="total"><b>32 €</b><span>par personne<br>à réserver la veille au plus tard</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-plus class="autour pro" id="autour" data-page="autour">
+  <div class="wrap">
+    <div class="tete">
+      <div class="etq"><span class="terre">Autour de nous</span><span>Distances approximatives depuis la maison</span></div>
+      <h2>À voir sans faire <em>trop</em> de route.</h2>
+      <p>Les sorties que nous conseillons le plus souvent, de la plus proche à la plus lointaine. Les temps sont donnés en voiture.</p>
+    </div>
+    <ol class="lieux">
+      <li><span class="km">0,3<small>km</small></span><div><h3>Les vignes de Germigny</h3><p>Les premiers rangs commencent au bout de la rue des Plantes. Les chemins de vigne sont ouverts aux promeneurs, sauf pendant les vendanges.</p></div><span class="duree etq">5 min à pied</span></li>
+      <li><span class="km">6<small>km</small></span><div><h3>La chapelle Saint-Lié</h3><p>Au-dessus de Ville-Dommange, sur une butte au milieu du vignoble. Vue dégagée sur Reims et la plaine. Bien en fin de journée.</p></div><span class="duree etq">10 min · 30 min à vélo</span></li>
+      <li><span class="km">13<small>km</small></span><div><h3>La cathédrale de Reims</h3><p>La cathédrale des sacres, le palais du Tau à côté, et la basilique Saint-Remi un peu plus loin. Parkings couverts à cinq minutes à pied.</p></div><span class="duree etq">15 min</span></li>
+      <li><span class="km">14<small>km</small></span><div><h3>Les caves de Reims</h3><p>Les grandes maisons font visiter leurs galeries creusées dans la craie. Il faut réserver, surtout le week-end.</p></div><span class="duree etq">20 min</span></li>
+      <li><span class="km">30<small>km</small></span><div><h3>Le phare de Verzenay</h3><p>Un phare planté au milieu des vignes, avec un musée de la vigne et un beau point de vue sur la Montagne de Reims.</p></div><span class="duree etq">35 min</span></li>
+      <li><span class="km">32<small>km</small></span><div><h3>Les Faux de Verzy</h3><p>Une forêt de hêtres tortueux, uniques en Europe par leur nombre. Sentier balisé facile, environ une heure de marche.</p></div><span class="duree etq">40 min</span></li>
+      <li><span class="km">30<small>km</small></span><div><h3>Épernay</h3><p>L'avenue de Champagne et ses maisons, de l'autre côté de la Montagne de Reims. La route par la forêt est la plus jolie.</p></div><span class="duree etq">35 min</span></li>
+    </ol>
+    <div class="conseil">
+      <span class="etq terre">Le conseil de Julien</span>
+      <p>« Gardez une demi-journée sans voiture. Les vélos sont dans la grange, la carte est sur la table de l'entrée. »</p>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis" data-page="accueil">
+  <div class="wrap grille">
+    <div class="score">
+      <span class="etq terre">Ils ont dormi ici</span>
+      <b>4,9</b>
+      <span>sur 5, moyenne de 87 avis laissés sur Google.</span>
+      <a class="lien" href="https://www.google.com/maps/search/?api=1&query=Le+Clos+Vauclin+Germigny">Voir tous les avis sur Google</a>
+    </div>
+    <div class="defile">
+      <div class="commandes">
+        <span class="etq">Cinq avis récents</span>
+        <div>
+          <button type="button" id="avis-prec" aria-label="Avis précédents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M21 12H4M10 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="avis-suiv" aria-label="Avis suivants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <ul class="piste" id="piste" aria-label="Avis de clients sur Google">
+        <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Le+Clos+Vauclin+Germigny">
+          <span class="haut-carte"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><span class="etq">Avis Google</span></span>
+          <span class="mots">« Arrivés à 19 h sous la pluie, on nous attendait avec une tisane et le feu allumé. La chambre Les Vignes est d'un calme rare. »</span>
+          <span class="qui"><b>Hélène M.</b><span class="etq">octobre</span></span>
+        </a></li>
+        <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Le+Clos+Vauclin+Germigny">
+          <span class="haut-carte"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><span class="etq">Avis Google</span></span>
+          <span class="mots">« Venus à quatre dans Le Verger. Les enfants ont passé deux jours sur les vélos, on a eu du mal à repartir. »</span>
+          <span class="qui"><b>Laurent D.</b><span class="etq">juillet</span></span>
+        </a></li>
+        <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Le+Clos+Vauclin+Germigny">
+          <span class="haut-carte"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><span class="etq">Avis Google</span></span>
+          <span class="mots">« Table d'hôtes du samedi : on a parlé champagne avec Julien jusqu'à 23 h. Adresse notée pour les vendanges. »</span>
+          <span class="qui"><b>Thomas G.</b><span class="etq">mai</span></span>
+        </a></li>
+        <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Le+Clos+Vauclin+Germigny">
+          <span class="haut-carte"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><span class="etq">Avis Google</span></span>
+          <span class="mots">« Maison impeccable, literie très confortable. Le petit-déjeuner est copieux et les confitures sont faites maison. »</span>
+          <span class="qui"><b>Sophie B.</b><span class="etq">mars</span></span>
+        </a></li>
+        <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Le+Clos+Vauclin+Germigny">
+          <span class="haut-carte"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><span class="etq">Avis Google</span></span>
+          <span class="mots">« À un quart d'heure de la cathédrale et pourtant en pleine campagne. Claire nous avait réservé une visite de cave. »</span>
+          <span class="qui"><b>Marc P.</b><span class="etq">décembre</span></span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="appel ess" id="appel">
+  <div class="wrap">
+    <div>
+      <span class="etq">Pour réserver</span>
+      <h2 style="margin-top:16px">Un coup de fil, on vous dit ce qui est libre.</h2>
+    </div>
+    <div>
+      <a class="tel" href="tel:+33353012694">03 53 01 26 94</a>
+      <p>Claire ou Julien répondent tous les jours, de 9 h à 20 h. Si personne ne décroche, laissez un message : on rappelle dans la journée.</p>
+    </div>
+  </div>
+</section>
+
+<section data-plus class="reserver pro" id="reserver" data-page="reserver">
+  <div class="wrap grille">
+    <div>
+      <span class="etq terre">Réserver</span>
+      <h2>Dites-nous quand, on vous répond <em>le jour même.</em></h2>
+      <p>Ce n'est pas un paiement en ligne. Vous envoyez vos dates, nous vérifions le planning et nous vous rappelons pour confirmer. Aucun acompte avant cet appel.</p>
+      <p style="margin:26px 0 0" class="etq">Plus simple par téléphone ?</p>
+      <a class="tel" href="tel:+33353012694">03 53 01 26 94</a>
+      <p>Tous les jours, de 9 h à 20 h.</p>
+    </div>
+    <form id="form" novalidate>
+      <svg class="ciseaux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L21 18M8.6 16.4L21 6"/></svg>
+      <div class="titre"><b>Demande de séjour</b><span class="etq terre">Sans engagement</span></div>
+      <div class="deux">
+        <label>Date d'arrivée<input type="date" name="arrivee" id="arrivee" required></label>
+        <label>Nombre de nuits
+          <select name="nuits" id="nuits"><option value="1">1 nuit</option><option value="2" selected>2 nuits</option><option value="3">3 nuits</option><option value="4">4 nuits</option><option value="5">5 nuits</option><option value="6">6 nuits</option><option value="7">7 nuits</option></select>
+        </label>
+      </div>
+      <div class="deux">
+        <label>Chambre
+          <select name="chambre" id="chambre"><option value="craie">La Craie · 95 €</option><option value="vignes" selected>Les Vignes · 110 €</option><option value="verger">Le Verger · 125 €</option></select>
+        </label>
+        <label>Personnes
+          <select name="personnes" id="personnes"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option></select>
+        </label>
+      </div>
+      <div class="estime" id="estime" aria-live="polite"></div>
+      <div class="deux">
+        <label>Votre nom<input name="nom" autocomplete="name" required></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      </div>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <p class="retour" id="retour" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="acces" id="acces" data-page="reserver">
+  <div class="wrap grille">
+    <div>
+      <span class="etq terre">Nous trouver</span>
+      <address>19 rue des Plantes<br>51390 Germigny</address>
+      <ul>
+        <li>À 15 minutes de Reims, au pied de la Montagne de Reims</li>
+        <li>Gare de Champagne-Ardenne TGV à environ 15 minutes en voiture</li>
+        <li>Portail vert à droite du lavoir, parking dans la cour</li>
+        <li>Téléphone : 03 53 01 26 94</li>
+      </ul>
+      <a class="btn creux" href="https://www.google.com/maps/dir/?api=1&destination=Rue+des+Plantes+51390+Germigny">Voir l'itinéraire</a>
+    </div>
+    <div>
+      <span class="etq terre">Arrivées et départs</span>
+      <dl class="horaires">
+        <div><dt>Arrivée</dt><dd>17 h à 20 h</dd></div>
+        <div><dt>Départ</dt><dd>avant 11 h</dd></div>
+        <div><dt>Petit-déjeuner</dt><dd>8 h à 10 h</dd></div>
+        <div><dt>Table d'hôtes</dt><dd>ven. et sam. 19 h 30</dd></div>
+        <div><dt>Ouverture</dt><dd>toute l'année</dd></div>
+      </dl>
+      <p style="margin-top:16px;color:var(--encre-2)">Vous arrivez plus tard ? Prévenez-nous par téléphone, on s'arrange.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="cmp" id="comparer" aria-labelledby="cmp-titre">
+  <div class="cmp-tete">
+    <h2 id="cmp-titre">Deux formules, une différence simple</h2>
+    <button type="button" class="cmp-fermer" aria-label="Fermer la comparaison"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+  </div>
+  <p class="cmp-intro">L'Essentiel vous rend visible : on vous trouve, on vous appelle. Le Pro vous amène des demandes de réservation, même quand vous ne pouvez pas décrocher.</p>
+  <div class="cmp-cols">
+    <section class="cmp-col" data-f="essentiel" aria-label="Formule Essentiel">
+      <p class="cmp-etq">Essentiel<span class="cmp-ici">Affichée</span></p>
+      <h3>La vitrine</h3>
+      <p class="cmp-prix"><b>390 €</b>puis 29 €/mois</p>
+      <p class="cmp-phrase">On vous trouve et on vous appelle.</p>
+      <ul>
+        <li>Une seule page, adaptée au téléphone</li>
+        <li>La maison présentée en quelques photos</li>
+        <li>Les chambres en liste courte, sans prix ni fiche</li>
+        <li>Vos avis Google</li>
+        <li>Adresse, accès et itinéraire</li>
+        <li>Réservation par téléphone uniquement</li>
+        <li>1 modification par mois</li>
+      </ul>
+      <button type="button" class="cmp-voir" data-f="essentiel">Afficher l'Essentiel</button>
+    </section>
+    <section class="cmp-col" data-f="pro" aria-label="Formule Pro">
+      <p class="cmp-etq">Pro<span class="cmp-ici">Affichée</span></p>
+      <h3>Le site qui travaille pour vous</h3>
+      <p class="cmp-prix"><b>790 €</b>puis 49 €/mois</p>
+      <p class="cmp-phrase">Tout l'Essentiel, plus :</p>
+      <ul>
+        <li>Demandes de réservation en ligne 24 h/24, avec dates et nombre de personnes, reçues par email</li>
+        <li>La fiche de chaque chambre, avec son prix et ses équipements</li>
+        <li>La rubrique « Autour de nous »</li>
+        <li>Une galerie de photos</li>
+        <li>Une page par rubrique (5 pages), mieux pour ressortir sur Google</li>
+        <li>Modifications illimitées</li>
+      </ul>
+      <button type="button" class="cmp-voir" data-f="pro">Afficher le Pro</button>
+    </section>
+  </div>
+  <p class="cmp-note">Ce panneau fait partie de la démonstration, pas du site livré. En formule Pro, les blocs marqués « + Pro » sont ceux que l'Essentiel n'a pas.</p>
+</dialog>
+
+
+<footer>
+  <div class="wrap">
+    <div class="pied-tete">
+      <b>Le Clos Vauclin<i>.</i></b>
+      <p>Trois chambres d'hôtes au pied des vignes, à Germigny, à 15 minutes de Reims.</p>
+    </div>
+    <div class="pied">
+      <div>
+        <h2>Nous trouver</h2>
+        <address>19 rue des Plantes<br>51390 Germigny</address>
+        <p>Portail vert à droite du lavoir, parking dans la cour.</p>
+        <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+des+Plantes+51390+Germigny">Voir l'itinéraire <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h2>Téléphone</h2>
+        <a class="pied-tel" href="tel:+33353012694">03 53 01 26 94</a>
+        <p>Vous arrivez plus tard ? Prévenez-nous par téléphone, on s'arrange.</p>
+      </div>
+      <div>
+        <h2>Arrivées et départs</h2>
+        <dl>
+          <div><dt>Arrivée</dt><dd>17 h à 20 h</dd></div>
+          <div><dt>Départ</dt><dd>avant 11 h</dd></div>
+          <div><dt>Petit-déjeuner</dt><dd>8 h à 10 h</dd></div>
+          <div><dt>Ouverture</dt><dd>toute l'année</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>Dans ce carnet</h2>
+        <ul>
+          <li><a href="#chambres">Les chambres</a></li>
+          <li><a href="#maison">La maison</a></li>
+          <li class="pro"><a href="#autour">Autour de nous</a></li>
+          <li class="ess"><a href="#avis">Avis</a></li>
+          <li class="ess"><a href="#acces">Accès</a></li>
+          <li class="pro"><a href="#reserver">Réserver</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <p>Site de démonstration, hébergement fictif : cette maison n'existe pas.</p>
+      <p>Photos : Pexels</p>
+    </div>
+  </div>
+</footer>
+
+<div class="barre"><a class="pro fort" href="#reserver">Réserver</a><a class="ess fort" href="tel:+33353012694">Appeler</a><a class="pro" href="tel:+33353012694">Appeler</a><a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+des+Plantes+51390+Germigny">Itinéraire</a></div>
+
+<script>
+/* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
+const corps = document.body, resume = document.getElementById("resume");
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+function page(nom, cible){
+  document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("actif", s.dataset.page === nom));
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    const t = document.querySelector(a.getAttribute("href")), p = t && t.closest("[data-page]");
+    if (p && p.dataset.page === nom) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const premier = document.querySelector('[data-page="' + nom + '"]');
+  if (cible && cible !== premier) cible.scrollIntoView({ behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
+}
+function formule(f){
+  corps.dataset.formule = f;
+  document.querySelectorAll(".bascule button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  resume.textContent = TEXTES[f];
+  if (f === "pro") page("accueil");
+  else { document.querySelectorAll("nav a").forEach(a => a.removeAttribute("aria-current")); scrollTo({ top: 0, behavior: "instant" }); }
+}
+document.querySelectorAll(".bascule button").forEach(b => b.addEventListener("click", () => formule(b.dataset.f)));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || corps.dataset.formule !== "pro") return;
+  const t = document.querySelector(a.getAttribute("href")), s = t && t.closest("[data-page]");
+  if (!s) return;
+  e.preventDefault(); page(s.dataset.page, t);
+});
+formule("essentiel");
+
+/* Avis : défilement horizontal, flèches désactivées aux extrémités, pas de lecture automatique */
+const piste = document.getElementById("piste"), prec = document.getElementById("avis-prec"), suiv = document.getElementById("avis-suiv");
+function fleches(){
+  const max = piste.scrollWidth - piste.clientWidth;
+  prec.disabled = piste.scrollLeft <= 4;
+  suiv.disabled = piste.scrollLeft >= max - 4;
+}
+function avancer(sens){
+  const carte = piste.querySelector("li"), pas = carte.offsetWidth + parseFloat(getComputedStyle(piste).columnGap || 0);
+  piste.scrollBy({ left: sens * pas });
+}
+prec.addEventListener("click", () => avancer(-1));
+suiv.addEventListener("click", () => avancer(1));
+piste.addEventListener("scroll", fleches, { passive: true });
+addEventListener("resize", fleches);
+if ("ResizeObserver" in window) new ResizeObserver(fleches).observe(piste);
+fleches();
+
+/* Demande de séjour : estimation du prix et message de démo */
+const CHAMBRES = {
+  craie:  { nom: "La Craie",   prix: 95,  max: 2 },
+  vignes: { nom: "Les Vignes", prix: 110, max: 2 },
+  verger: { nom: "Le Verger",  prix: 125, max: 4 }
+};
+const form = document.getElementById("form"), estime = document.getElementById("estime"), retour = document.getElementById("retour");
+const arrivee = document.getElementById("arrivee");
+const jour = new Date(), iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+arrivee.min = iso(jour);
+
+function estimer(){
+  const c = CHAMBRES[form.chambre.value], n = +form.nuits.value, p = +form.personnes.value;
+  if (p > c.max) {
+    estime.innerHTML = "<b>" + c.nom + " accueille " + c.max + " personnes.</b><small>Pour 3 ou 4 personnes, choisissez Le Verger.</small>";
+    return false;
+  }
+  estime.innerHTML = "<b>" + (c.prix * n) + " €</b> pour " + n + (n > 1 ? " nuits" : " nuit") + " dans " + c.nom +
+    "<small>Petit-déjeuner compris. Table d'hôtes en plus : 32 € par personne, vendredi et samedi.</small>";
+  return true;
+}
+["chambre", "nuits", "personnes"].forEach(n => form[n].addEventListener("change", () => { estimer(); retour.textContent = ""; }));
+document.querySelectorAll("a[data-chambre]").forEach(a => a.addEventListener("click", () => {
+  form.chambre.value = a.dataset.chambre;
+  if (+form.personnes.value > CHAMBRES[a.dataset.chambre].max) form.personnes.value = "2";
+  estimer();
+}));
+estimer();
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!arrivee.value) { retour.textContent = "Indiquez votre date d'arrivée."; return; }
+  if (!estimer()) { retour.textContent = "Cette chambre est trop petite pour ce nombre de personnes."; return; }
+  if (!form.nom.value.trim() || !form.tel.value.trim()) { retour.textContent = "Indiquez votre nom et votre téléphone pour qu'on vous rappelle."; return; }
+  const d = new Date(arrivee.value + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  retour.textContent = "Merci " + form.nom.value.trim() + ". Démo : rien n'est envoyé. Sur le vrai site, Claire et Julien reçoivent votre demande pour le " + d + ".";
+});
+</script>
+<!-- démo : comparaison des formules et pastilles Pro -->
+<script>
+(function(){
+  var dlg=document.getElementById('comparer'),ouvrir=document.getElementById('ouvrir-comparer');
+  if(!dlg||!ouvrir)return;
+  function maj(){dlg.querySelectorAll('.cmp-col').forEach(function(c){c.classList.toggle('ici',c.dataset.f===document.body.dataset.formule)})}
+  function fermer(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+  ouvrir.addEventListener('click',function(){maj();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+  dlg.querySelector('.cmp-fermer').addEventListener('click',fermer);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)fermer()});
+  dlg.querySelectorAll('.cmp-voir').forEach(function(b){b.addEventListener('click',function(){fermer();formule(b.dataset.f)})});
+  document.querySelectorAll('[data-plus]').forEach(function(el){
+    if(getComputedStyle(el).position==='static')el.style.position='relative';
+    var s=document.createElement('span');s.className='pastille-pro';s.textContent='+ Pro';el.appendChild(s);
+  });
+})();
+</script>
+<!-- apparition -->
+<style>
+.ap{opacity:0;transform:translateY(22px)}
+.ap.vu{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.ap{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var attente=[];
+  function montre(el){el.classList.add('vu');setTimeout(function(){el.classList.remove('ap','vu')},900)}
+  function verifie(){
+    attente=attente.filter(function(el){
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return true;
+      if(r.top<innerHeight*0.92){montre(el);return false}
+      return true;
+    });
+  }
+  function prepare(){
+    document.querySelectorAll('main .wrap>*').forEach(function(el){
+      if(el.dataset.ap)return;
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed'||cs.position==='sticky')return;
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return;
+      el.dataset.ap='1';
+      if(r.top<innerHeight*0.92)return;
+      el.classList.add('ap');attente.push(el);
+    });
+    verifie();
+  }
+  if(document.readyState==='complete')prepare();else addEventListener('load',prepare);
+  addEventListener('scroll',verifie,{passive:true});
+  addEventListener('resize',verifie);
+  setInterval(function(){if(attente.length)verifie()},400);
+  document.addEventListener('click',function(){setTimeout(prepare,60)});
+})();
+</script>
+<!-- liens externes dans la page de présentation -->
+<script>
+(function(){
+  if(window.name!=='site-presentation'||window.parent===window)return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="http"]');
+    if(!a)return;
+    e.preventDefault();
+    window.parent.postMessage({lienExterne:a.href},'*');
+  });
+})();
+</script>
+</body>
+</html>

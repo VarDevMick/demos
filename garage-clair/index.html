@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo site garage, version claire</title>
+<meta name="claude:search" content="Démonstration d'un site vitrine pour un garage automobile indépendant. Garage fictif : Garage Vauclin, à Germigny près de Reims. Style clair et rassurant, bleu de travail : prestations avec prix, déroulé d'une réparation, forfaits, exemple de devis, avis clients, prise de rendez-vous avec la plaque d'immatriculation, horaires et accès.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Idée : le garage de quartier où l'on n'a pas peur de se faire avoir.
+   Beaucoup de blanc, un bleu de travail pour tout ce qui informe,
+   un seul rouge orangé réservé au geste principal (appeler, prendre rendez-vous).
+   Tout ce qui rassure est écrit en clair : prix à droite, devis détaillé, plaque. */
+:root{
+  color-scheme: light;
+  --blanc:#ffffff;
+  --fond:#f6f5f2;
+  --bleu:#1f4f8f;
+  --bleu-fonce:#173b6c;
+  --bleu-pale:#eaf1f9;
+  --bleu-trait:#c9d8ec;
+  --encre:#16212e;
+  --gris:#566170;
+  --trait:#e4e2dc;
+  --appel:#d4451c;
+  --appel-fonce:#b33712;
+  --rayon:20px;
+  --titre:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;
+  --texte:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:136px}
+body{margin:0;background:var(--blanc);color:var(--encre);font:400 17.5px/1.65 var(--texte);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+figure{margin:0}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:28px}
+h1,h2,h3{font-family:var(--titre);font-weight:800;margin:0;line-height:1.1;letter-spacing:-.022em;text-wrap:balance}
+p{margin:0 0 14px;max-width:36em}
+.sur{display:inline-block;font:600 15px/1 var(--texte);color:var(--bleu);background:var(--bleu-pale);padding:9px 14px;border-radius:999px;margin-bottom:20px}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 17px/1 var(--titre);text-decoration:none;padding:18px 26px;border-radius:999px;background:var(--appel);color:#fff;border:2px solid var(--appel);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--appel-fonce);border-color:var(--appel-fonce)}
+.btn.bleu{background:transparent;color:var(--bleu);border-color:var(--bleu-trait)}
+.btn.bleu:hover{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.btn .ico{width:20px;height:20px}
+
+/* Barre de démo et bascule */
+.demo-barre{position:sticky;top:0;z-index:8;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;background:#141b26;color:#cfd6e0;font:400 12.5px/1.2 var(--texte);letter-spacing:.02em;padding:0 12px}
+.demo-barre .quoi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bascule{display:flex;flex:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
+.bascule button{font:500 12.5px/1 var(--texte);letter-spacing:.05em;color:#fff;background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.bascule button[aria-pressed=true]{background:#fff;color:#141b26}
+body[data-formule=essentiel] .pro{display:none!important}
+body[data-formule=pro] .ess{display:none!important}
+body[data-formule=pro] [data-page]:not(.actif){display:none!important}
+
+/* En-tête */
+header{position:sticky;top:46px;z-index:6;background:rgba(255,255,255,.97);border-bottom:1px solid var(--trait)}
+header .wrap{display:flex;align-items:center;gap:24px;padding-block:13px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{display:block;font:800 20px/1 var(--titre);letter-spacing:-.02em;white-space:nowrap}
+.logo small{display:block;font:500 13px/1 var(--texte);color:var(--gris);margin-top:5px;white-space:nowrap}
+nav{display:flex;gap:26px}
+nav a{font:600 15.5px/1 var(--texte);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap;color:var(--encre)}
+nav a:hover{color:var(--bleu)}
+nav a[aria-current]{color:var(--bleu);border-color:var(--bleu)}
+.tel-haut{display:inline-flex;align-items:center;gap:8px;font:700 16.5px/1 var(--titre);color:var(--bleu);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tel-haut .ico{width:19px;height:19px}
+header .btn{padding:13px 20px;font-size:15.5px}
+
+/* Haut de page */
+.haut{background:var(--blanc)}
+.haut .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(36px,6vw,84px);align-items:center;padding-block:clamp(44px,6vw,84px) clamp(56px,7vw,96px)}
+h1{font-size:clamp(40px,5.3vw,70px);line-height:1.04;letter-spacing:-.032em}
+h1 span{color:var(--bleu)}
+.haut .chapo{font-size:clamp(18px,1.55vw,20.5px);color:var(--gris);max-width:27em;margin:24px 0 26px}
+.coches{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:12px}
+.coches li{display:flex;align-items:center;gap:13px;font:600 18.5px/1.3 var(--texte)}
+.coche{width:30px;height:30px;flex:none;border-radius:50%;background:var(--bleu-pale);color:var(--bleu);display:grid;place-items:center}
+.coche .ico{width:17px;height:17px;stroke-width:2.6}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.vue{position:relative}
+.vue::before{content:"";position:absolute;inset:26px -20px -20px 26px;background:var(--bleu-pale);border-radius:var(--rayon)}
+.vue img{position:relative;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:62% 40%;border-radius:var(--rayon)}
+.note-google{position:absolute;left:-30px;bottom:34px;background:#fff;border-radius:16px;padding:15px 20px 16px;box-shadow:0 18px 40px -18px rgba(22,33,46,.45),0 0 0 1px rgba(22,33,46,.05);display:grid;gap:7px}
+.etoiles{display:flex;gap:3px;color:var(--bleu)}
+.etoiles svg{width:17px;height:17px;fill:currentColor}
+.note-google p{margin:0;font-size:15px;color:var(--gris);white-space:nowrap}
+.note-google b{font:800 19px/1 var(--titre);color:var(--encre);font-variant-numeric:tabular-nums}
+
+.preuves{background:var(--fond)}
+.preuves .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:28px}
+.preuves div{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;align-items:start}
+.preuves .ico{width:28px;height:28px;color:var(--bleu);grid-row:span 2;margin-top:2px}
+.preuves b{font:700 17.5px/1.3 var(--titre)}
+.preuves span{font-size:15px;color:var(--gris);line-height:1.4}
+
+/* Sections */
+section{padding-block:clamp(64px,8vw,112px)}
+.gris{background:var(--fond)}
+h2{font-size:clamp(31px,3.7vw,48px);margin-bottom:20px}
+.tete{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:44px}
+.tete h2{margin-bottom:0}
+.tete p{margin:0 0 4px;color:var(--gris)}
+
+/* Portes (accueil Pro) */
+.portes{padding-block:clamp(48px,6vw,80px) 0}
+.portes .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.porte{display:block;text-decoration:none}
+.porte img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--rayon);transition:opacity .2s}
+.porte:hover img{opacity:.88}
+.porte span{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font:800 23px/1.15 var(--titre);letter-spacing:-.02em}
+.porte .ico{color:var(--bleu);transition:transform .2s}
+.porte:hover .ico{transform:translateX(5px)}
+.porte small{display:block;margin-top:4px;font-size:15.5px;color:var(--gris)}
+
+/* Prestations : une liste, le prix à droite */
+.liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,6vw,88px);border-bottom:1px solid var(--trait)}
+.liste li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:18px;align-items:start;padding:26px 0 28px;border-top:1px solid var(--trait)}
+.liste .ico{width:34px;height:34px;color:var(--bleu);margin-top:1px}
+.liste h3{font-size:21px;font-weight:700;margin-bottom:6px;letter-spacing:-.015em}
+.liste p{font-size:16px;line-height:1.55;color:var(--gris);margin:0}
+.prix{text-align:right;white-space:nowrap}
+.prix small{display:block;font-size:13.5px;color:var(--gris);line-height:1.3}
+.prix b{font:800 23px/1.2 var(--titre);color:var(--bleu-fonce);font-variant-numeric:tabular-nums}
+
+/* Atelier */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--rayon)}
+.photo figcaption{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--encre);font:600 15px/1.2 var(--texte);padding:11px 16px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(22,33,46,.5)}
+.atelier p{color:var(--gris)}
+.promesses{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
+.promesses li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:15px}
+.promesses .coche{background:var(--bleu);color:#fff;margin-top:1px}
+.promesses b{display:block;font:700 19px/1.3 var(--titre);letter-spacing:-.01em}
+.promesses span{font-size:16px;color:var(--gris)}
+
+.galerie{padding-top:0}
+.galerie .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.galerie img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--rayon)}
+
+/* Les 4 étapes : une ligne, des pastilles numérotées */
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:e;list-style:none;margin:0;padding:0}
+.etapes li{counter-increment:e;position:relative;padding:70px 30px 0 0}
+.etapes li::before{content:counter(e);position:absolute;z-index:1;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;font:800 19px/46px var(--titre);text-align:center}
+.etapes li::after{content:"";position:absolute;top:22px;left:46px;right:0;height:2px;background:var(--bleu-trait)}
+.etapes li:last-child::after{display:none}
+.etapes h3{font-size:21px;font-weight:700;margin-bottom:8px}
+.etapes p{font-size:16px;line-height:1.55;color:var(--gris);margin:0}
+
+/* Forfaits */
+.grille{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);overflow:hidden}
+th,td{text-align:left;padding:18px 22px;border-bottom:1px solid var(--trait);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+thead th{font:600 14px/1 var(--texte);color:var(--gris);background:var(--bleu-pale)}
+td{font-weight:500}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+td b{font:800 22px/1 var(--titre);color:var(--bleu-fonce);font-variant-numeric:tabular-nums}
+td small{display:block;font-size:14.5px;font-weight:400;color:var(--gris)}
+.petit{font-size:14.5px;color:var(--gris);margin-top:14px}
+.forfaits img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--rayon);margin-bottom:26px}
+.forfaits h3{font-size:26px;margin-bottom:10px}
+.forfaits .cote p{color:var(--gris)}
+.devis{background:#fff;border:1px solid var(--trait);border-radius:16px;padding:20px 22px 6px;margin:22px 0 24px}
+.devis strong{display:block;font:700 16px/1.3 var(--titre);margin-bottom:4px}
+.devis em{display:block;font-style:normal;font-size:14px;color:var(--gris);margin-bottom:10px}
+.devis div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--bleu-trait);font-size:15.5px;font-variant-numeric:tabular-nums}
+.devis div span:last-child{white-space:nowrap}
+.devis .total{border-top:2px solid var(--encre);font-weight:600}
+.devis .total span:last-child{font:800 18px/1.4 var(--titre);color:var(--bleu-fonce)}
+
+/* Avis : une rangée qui défile, flèches et glissé au doigt */
+.avis-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:34px}
+.score-ligne{display:flex;align-items:center;gap:22px}
+.score b{font:800 clamp(72px,8vw,104px)/.9 var(--titre);letter-spacing:-.05em;color:var(--bleu);font-variant-numeric:tabular-nums}
+.score .etoiles{margin-bottom:8px}
+.score .etoiles svg{width:22px;height:22px}
+.score p{color:var(--gris);font-size:16px;margin:0}
+.avis-outils{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
+.lien{display:inline-flex;align-items:center;gap:8px;font:600 16px/1.3 var(--texte);color:var(--bleu);text-underline-offset:4px}
+.lien .ico{width:18px;height:18px}
+.fleches{display:flex;gap:10px}
+.fleches button{width:50px;height:50px;border-radius:50%;border:2px solid var(--bleu-trait);background:#fff;color:var(--bleu);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,color .15s,border-color .15s}
+.fleches button:hover:not(:disabled){background:var(--bleu);border-color:var(--bleu);color:#fff}
+.fleches button:disabled{opacity:.35;cursor:default}
+.fleches button:first-child .ico{transform:scaleX(-1)}
+.piste{list-style:none;margin:0;padding:0;display:flex;gap:24px;overflow-x:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.piste::-webkit-scrollbar{display:none}
+.piste li{flex:0 0 calc((100% - 48px)/3);min-width:0;scroll-snap-align:start;display:flex}
+.carte{display:grid;grid-template-rows:auto 1fr auto;gap:16px;width:100%;background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);padding:26px 26px 22px;text-decoration:none;transition:border-color .15s}
+.carte:hover{border-color:var(--bleu)}
+.carte:focus-visible{outline-offset:-3px;border-radius:var(--rayon)}
+.carte .etoiles svg{width:18px;height:18px}
+blockquote{margin:0}
+blockquote p{margin:0;font-size:17.5px;line-height:1.6}
+.qui{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--trait);font-size:15px;color:var(--gris)}
+.qui b{color:var(--encre);font-weight:600}
+.qui small{font-size:13.5px;color:var(--bleu);font-weight:600}
+
+/* Rendez-vous */
+.rdv{background:var(--bleu-pale)}
+.rdv .sur{background:#fff}
+.rdv .duo{align-items:start}
+.rdv p{color:#3d4a5a}
+.rdv .tel{display:inline-block;font:800 clamp(38px,4.6vw,58px)/1.1 var(--titre);letter-spacing:-.03em;color:var(--bleu-fonce);text-decoration:none;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.appel{text-align:center}
+.appel .wrap{display:grid;justify-items:center}
+.appel h2{margin-bottom:10px}
+.appel p{margin:0 auto 26px}
+form{background:#fff;border-radius:var(--rayon);padding:30px;display:grid;gap:20px;box-shadow:0 26px 50px -30px rgba(23,59,108,.5)}
+label{display:grid;gap:8px;font:600 15px/1.2 var(--texte);color:var(--encre)}
+input,select{font:500 17px/1.2 var(--texte);color:var(--encre);background:#fff;border:1.5px solid #cfd4db;border-radius:12px;padding:15px 14px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 3px rgba(31,79,143,.18)}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.plaque{display:grid;grid-template-columns:44px minmax(0,1fr) 34px;border:2.5px solid var(--encre);border-radius:12px;overflow:hidden;background:#fff}
+.plaque i{background:var(--bleu);color:#fff;font:700 14px/1 var(--titre);font-style:normal;display:grid;place-items:end center;padding-bottom:9px}
+.plaque input{border:0;border-radius:0;text-align:center;font:800 30px/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;padding:12px 6px;box-shadow:none;min-width:0}
+.plaque input::placeholder{color:#b8bfc9}
+.plaque:focus-within{border-color:var(--bleu);box-shadow:0 0 0 3px rgba(31,79,143,.2)}
+.aide{font-weight:400;font-size:14px;color:var(--gris)}
+form .btn{width:100%}
+.retour{margin:0;font-size:15.5px;line-height:1.45;color:var(--bleu-fonce);font-weight:600;max-width:none}
+.retour:empty{display:none}
+
+/* Horaires et accès */
+.acces{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+dl{margin:0;border-top:1px solid var(--trait)}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--trait)}
+dt{font-weight:600}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:#3d4a5a}
+dl .ferme dt,dl .ferme dd{color:var(--gris);font-weight:400}
+address{font:800 clamp(25px,2.7vw,33px)/1.2 var(--titre);font-style:normal;letter-spacing:-.022em;margin-bottom:18px}
+.acces ul{margin:0 0 28px;padding:0;list-style:none;display:grid;gap:12px}
+.acces li{display:flex;gap:12px;align-items:flex-start;color:#3d4a5a}
+.acces li .ico{width:21px;height:21px;color:var(--bleu);margin-top:4px;stroke-width:2.4}
+
+body>footer{background:var(--fond);border-top:1px solid var(--trait);color:var(--gris);padding:36px 0 40px;font-size:14.5px}
+body>footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+body>footer p{margin:0;max-width:none}
+
+.barre{display:none}
+
+@media (max-width:1160px) and (min-width:1001px){.tel-haut{display:none}}
+@media (max-width:1000px){
+  html{scroll-padding-top:158px}
+  .wrap{padding-inline:20px}
+  header .btn{display:none}
+  header .wrap{flex-wrap:wrap;gap:0 16px;padding-block:10px}
+  .logo small{display:none}
+  .logo svg{width:36px;height:36px}
+  .logo b{font-size:18.5px}
+  nav{order:3;width:100%;gap:20px;flex-wrap:wrap;row-gap:2px;margin-top:6px;}
+  nav::-webkit-scrollbar{display:none}
+  nav a{font-size:15px;padding:9px 0 8px}
+  body[data-formule=essentiel] nav{display:none}
+  body[data-formule=essentiel]{scroll-padding-top:0}
+  body>footer{padding-bottom:112px}
+  .barre{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;z-index:7;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--trait);box-shadow:0 -10px 24px -18px rgba(22,33,46,.5)}
+  .barre a{font:700 16px/1 var(--titre);text-decoration:none;text-align:center;padding:16px 8px;border-radius:999px;color:var(--bleu);border:2px solid var(--bleu-trait);background:#fff}
+  .barre a.fort{background:var(--appel);border-color:var(--appel);color:#fff}
+}
+@media (max-width:900px){
+  .haut .wrap,.tete,.duo,.grille,.acces{grid-template-columns:minmax(0,1fr)}
+  .haut .wrap{gap:40px}
+  .vue::before{inset:16px -8px -10px 16px}
+  .note-google{left:12px;bottom:12px;padding:12px 16px 13px}
+  .preuves .wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+  .tete{gap:14px;margin-bottom:30px}
+  .portes .wrap{grid-template-columns:minmax(0,1fr);gap:30px}
+  .porte img{aspect-ratio:16/9}
+  .liste{grid-template-columns:minmax(0,1fr)}
+  .galerie .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .etapes{grid-template-columns:minmax(0,1fr)}
+  .etapes li{padding:8px 0 30px 68px}
+  .etapes li:last-child{padding-bottom:0}
+  .etapes li::after{top:46px;bottom:0;left:22px;right:auto;width:2px;height:auto}
+  .piste{gap:16px}
+  .piste li{flex-basis:calc((100% - 16px)/2)}
+}
+@media (max-width:480px){
+  body{font-size:17px}
+  .btn{padding:17px 22px}
+  .actions .btn{width:100%}
+  .liste li{grid-template-columns:30px minmax(0,1fr) auto;gap:14px}
+  .liste .ico{width:30px;height:30px}
+  .liste h3{font-size:19px}
+  .prix b{font-size:20px}
+  .piste li{flex-basis:86%}
+  .carte{padding:22px 20px 18px}
+  .score-ligne{gap:16px}
+  .deux{grid-template-columns:minmax(0,1fr)}
+  form{padding:22px 18px}
+  .plaque input{font-size:25px}
+  th,td{padding:15px 14px}
+  td b{font-size:20px}
+  dl div{flex-direction:column;gap:2px}
+  dd{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.porte img,.porte .ico,.carte,.fleches button{transition:none}
+  .piste{scroll-behavior:auto}
+  .porte:hover .ico{transform:none}
+}
+/* Finitions, accueil Pro enrichi, pied de page */
+.btn{transition:background .15s,border-color .15s,color .15s,box-shadow .2s}
+.btn:not(.bleu):hover{box-shadow:0 10px 20px -12px rgba(179,55,18,.8)}
+.portes{padding-bottom:clamp(48px,6vw,80px)}
+.porte:hover span{color:var(--bleu)}
+.carte{transition:border-color .15s,box-shadow .2s}
+.carte:hover{box-shadow:0 18px 34px -24px rgba(23,59,108,.6)}
+.liste li{transition:background .2s}
+.galerie img{transition:opacity .2s}
+.galerie img:hover{opacity:.88}
+.atelier .btn.bleu{margin-top:28px;background:#fff}
+.atelier .btn.bleu:hover{background:var(--bleu)}
+.relance{padding-top:0}
+.relance .encart{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px 56px;align-items:center;background:var(--bleu-fonce);color:#fff;border-radius:28px;padding:clamp(30px,5vw,64px)}
+.relance .sur{background:rgba(255,255,255,.14);color:#fff}
+.relance h2{margin-bottom:12px}
+.relance p{margin:0;color:#d5e1f0}
+.relance .actions{flex-direction:column;align-items:stretch}
+.relance .btn.bleu{color:#fff;border-color:rgba(255,255,255,.5)}
+.relance .btn.bleu:hover{background:#fff;color:var(--bleu-fonce);border-color:#fff}
+body>footer{padding-top:60px;font-size:15.5px;line-height:1.55}
+
+body>footer .pied{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+body>footer .logo{margin:0 0 16px}
+body>footer p{margin:0 0 10px}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pied a{text-decoration:none}
+body>footer .pied-bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;margin-top:44px;padding-top:22px;font-size:13.5px}
+body>footer .pied-bas p{margin:0}
+@media (max-width:900px){body>footer .pied{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 24px}.pied-nom{grid-column:1/-1}}
+@media (max-width:560px){body>footer .pied{grid-template-columns:minmax(0,1fr)}}
+
+body>footer .logo{color:var(--encre)}
+body>footer .logo small{display:block}
+.pied-titre{font:700 16px/1.2 var(--titre);color:var(--encre);margin:8px 0 14px!important}
+.pied ul a{color:var(--gris)}
+.pied ul a:hover{color:var(--bleu)}
+.pied-tel{display:inline-block;font:800 25px/1.1 var(--titre);letter-spacing:-.02em;color:var(--bleu);font-variant-numeric:tabular-nums;margin-top:2px}
+.pied-tel:hover{color:var(--bleu-fonce)}
+.pied-lien{display:inline-flex;align-items:center;gap:8px;font:600 15.5px/1 var(--texte);color:var(--bleu);margin-top:4px}
+.pied-lien .ico{width:18px;height:18px;transition:transform .2s}
+.pied-lien:hover .ico{transform:translateX(4px)}
+body>footer .pied-bas{border-top:1px solid var(--trait)}
+@media (max-width:900px){.relance .encart{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.btn,.carte,.galerie img,.pied-lien .ico{transition:none}.pied-lien:hover .ico{transform:none}}
+
+/* Démo : comparer les formules, pastilles « + Pro » */
+.comparer-ouvrir{flex:none;font:500 12.5px/1 var(--texte);letter-spacing:.05em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 14px;cursor:pointer}
+.comparer-ouvrir:hover{background:rgba(255,255,255,.16)}
+.comparer{--c-fond:var(--blanc);--c-texte:var(--encre);--c-accent:var(--bleu);--c-trait:var(--trait);--c-rayon:20px;width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:var(--c-rayon);background:var(--c-fond);color:var(--c-texte);overflow-x:hidden;overflow-y:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.comparer::backdrop{background:rgba(10,10,10,.62)}
+.comparer-in{padding:clamp(20px,3.4vw,34px)}
+.comparer-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.comparer-sur{font:600 11.5px/1.3 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--c-accent);margin:0 0 8px;max-width:none}
+.comparer h2{font-size:clamp(24px,3.2vw,34px);line-height:1.08;margin:0;color:inherit}
+.comparer-fermer{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:999px;border:1px solid var(--c-trait);background:transparent;color:inherit;cursor:pointer}
+.comparer-fermer:hover{background:var(--c-texte);color:var(--c-fond)}
+.comparer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.comparer-col{position:relative;border:1px solid var(--c-trait);border-radius:var(--c-rayon);padding:24px 20px 20px;display:flex;flex-direction:column;min-width:0;background:transparent}
+.comparer-col[aria-current=true]{border-color:var(--c-accent);box-shadow:inset 0 0 0 1px var(--c-accent)}
+.comparer-col[aria-current=true]::after{content:"Formule affichée";position:absolute;top:-10px;left:16px;background:var(--c-accent);color:#fff;font:600 10.5px/1 var(--texte);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.comparer-nom{font:700 28px/1 var(--titre);margin:0 0 8px;max-width:none;color:inherit;letter-spacing:-.02em}
+.comparer-slogan{margin:0 0 14px;font:400 15px/1.4 var(--texte);opacity:.8;max-width:none;color:inherit}
+.comparer-prix{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--c-trait);font:400 15px/1.3 var(--texte);max-width:none;color:inherit}
+.comparer-prix b{font:700 30px/1 var(--titre);margin-right:6px;font-variant-numeric:tabular-nums}
+.comparer-col ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font:400 15px/1.4 var(--texte)}
+.comparer-col li{position:relative;padding:0 0 0 24px;margin:0;border:0;display:block;background:none}
+.comparer-col li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2px solid var(--c-accent);border-bottom:2px solid var(--c-accent);transform:rotate(-45deg)}
+.comparer-col li.tout{padding-left:0;font-weight:700}
+.comparer-col li.tout::before{display:none}
+.comparer-choix{margin-top:auto;align-self:flex-start;font-size:15px;padding:14px 20px}
+.comparer-note{margin:18px 0 0;font:400 13px/1.5 var(--texte);opacity:.72;max-width:none;color:inherit}
+body[data-formule=essentiel] .liste li{grid-template-columns:34px minmax(0,1fr);align-items:center;padding:18px 0}
+body[data-formule=essentiel] .liste h3{margin:0}
+.prestas-note{margin:22px 0 0;font-size:16.5px;color:var(--gris);max-width:none}
+.prestas-note a{color:var(--bleu);font-weight:600}
+main section.pro{position:relative}
+.pastille-pro{position:absolute;top:12px;right:12px;z-index:5;font:600 10.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;background:#141412;color:#fff;padding:6px 10px;border-radius:999px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+@media (max-width:640px){.comparer-cols{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:520px){.demo-barre{gap:8px;padding:0 8px}.bascule button{padding:8px 10px}.comparer-ouvrir{padding:9px 10px}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<!-- mesure d'audience sans cookies -->
+<script>
+(function(){
+  if(!/(^|\.)mikv\.io$/.test(location.hostname)&&location.search.indexOf('ph_test')<0)return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing reset set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_BGk9wATHCg7ebWYEhffAf5fpjSEuUv3uKc8KnrVCZrAB',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_feature_flags:true});
+  posthog.register({demo:'garage-clair'});
+  function envoi(nom,p){try{posthog.capture(nom,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var c=e.target.closest?e.target:null;if(!c)return;
+    var a=c.closest('a[href]'),h=a?a.getAttribute('href'):'';
+    if(h.indexOf('tel:')===0)return envoi('clic_appeler');
+    if(h.indexOf('/maps/dir')>-1)return envoi('clic_itineraire');
+    if(h.indexOf('/maps/search')>-1)return envoi('clic_avis_google');
+    var b=c.closest('.bascule button');if(b)return envoi('formule_affichee',{formule:b.dataset.f});
+    if(c.closest('.btn-comparer,#ouvrir-comparer'))return envoi('comparer_ouvert');
+    var ch=c.closest('[data-choisir]');if(ch)return envoi('formule_affichee',{formule:ch.dataset.choisir,depuis:'comparer'});
+    if(c.closest('.plein-btn'))return envoi('plein_ecran');
+    var o=c.closest('.onglets button');if(o)return envoi('style_affiche',{style:o.textContent.trim()});
+  },true);
+  document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
+})();
+</script>
+</head>
+<body data-formule="essentiel">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-coche" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+</svg>
+
+<div class="demo-barre"><span class="quoi">Démo, garage fictif · <span id="resume"></span></span><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div><button type="button" class="comparer-ouvrir" id="comparer-ouvrir" aria-haspopup="dialog">Comparer</button></div>
+<dialog class="comparer" id="comparer" aria-labelledby="comparer-titre"><div class="comparer-in">
+  <div class="comparer-tete">
+    <div><p class="comparer-sur">Démonstration · les deux formules</p><h2 id="comparer-titre">Ce que le Pro ajoute à l'Essentiel</h2></div>
+    <button type="button" class="comparer-fermer" aria-label="Fermer la comparaison"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="comparer-cols">
+    <article class="comparer-col" data-col="essentiel">
+      <p class="comparer-nom">Essentiel</p>
+      <p class="comparer-slogan">La vitrine : on vous trouve et on vous appelle.</p>
+      <p class="comparer-prix"><b>390 €</b>puis 29 €/mois</p>
+      <ul>
+        <li>Une seule page, adaptée au téléphone</li>
+        <li>Présentation du garage et quelques photos</li>
+        <li>Liste des prestations, sans les prix</li>
+        <li>Avis Google</li>
+        <li>Horaires, adresse, itinéraire</li>
+        <li>Contact par téléphone uniquement</li>
+        <li>1 modification par mois</li>
+      </ul>
+      <button type="button" class="btn bleu comparer-choix" data-f="essentiel">Voir l'Essentiel</button>
+    </article>
+    <article class="comparer-col" data-col="pro">
+      <p class="comparer-nom">Pro</p>
+      <p class="comparer-slogan">Le site qui travaille pour vous, même atelier fermé.</p>
+      <p class="comparer-prix"><b>790 €</b>puis 49 €/mois</p>
+      <ul>
+        <li class="tout">Tout l'Essentiel, plus :</li>
+        <li>Prise de rendez-vous en ligne 24 h/24, avec la plaque, reçue par email</li>
+        <li>Forfaits avec les prix et détail de chaque prestation</li>
+        <li>Galerie de photos de l'atelier</li>
+        <li>5 pages, une par rubrique, pour mieux ressortir sur Google</li>
+        <li>Modifications illimitées</li>
+      </ul>
+      <button type="button" class="btn comparer-choix" data-f="pro">Voir le Pro</button>
+    </article>
+  </div>
+  <p class="comparer-note">Prix de création du site, puis abonnement mensuel qui couvre le nom de domaine, l'hébergement et les modifications. Ce panneau fait partie de la démonstration, pas du site du garage. En formule Pro, la pastille « + Pro » signale ce qui s'ajoute.</p>
+</div></dialog>
+
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#haut">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#1f4f8f"/><path d="M11.5 13.5L21 30l9.5-16.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>Garage Vauclin</b><small>Mécanique toutes marques</small></span>
+    </a>
+    <nav aria-label="Menu"><a href="#prestations">Prestations</a><a href="#atelier">L'atelier</a><a class="pro" href="#forfaits">Forfaits</a><a class="ess" href="#avis">Avis</a><a class="ess" href="#acces">Horaires</a><a class="pro" href="#rdv">Rendez-vous</a></nav>
+    <a class="tel-haut" href="tel:+33353014782"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>03 53 01 47 82</a>
+    <a class="btn pro" href="#rdv">Prendre rendez-vous</a><a class="btn ess" href="tel:+33353014782">Appeler</a>
+  </div>
+</header>
+
+<main>
+<div class="haut" id="haut" data-page="accueil">
+  <div class="wrap">
+    <div>
+      <span class="sur">Garage indépendant · depuis 1987</span>
+      <h1>On répare. On explique. <span>Vous repartez.</span></h1>
+      <p class="chapo">Entretien, freins, pneus, diagnostic : votre voiture est suivie par les mêmes mécaniciens, et vous savez le prix avant qu'on touche à une vis.</p>
+      <ul class="coches">
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span>Devis avant travaux</li>
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span>Pièces montrées</li>
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span>Garantie 2 ans</li>
+      </ul>
+      <div class="actions">
+        <a class="btn pro" href="#rdv">Prendre rendez-vous</a>
+        <a class="btn bleu pro" href="tel:+33353014782"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>03 53 01 47 82</a>
+        <a class="btn ess" href="tel:+33353014782"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 03 53 01 47 82</a>
+        <a class="btn bleu ess" href="#prestations">Voir les prestations</a>
+      </div>
+    </div>
+    <figure class="vue">
+      <img src="atelier.jpg" alt="Un mécanicien penché sur un moteur, capot ouvert, dans l'atelier">
+      <figcaption class="note-google">
+        <span class="etoiles" aria-hidden="true"><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg></span>
+        <p><b>4,9 / 5</b> · 212 avis Google</p>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="preuves">
+    <div class="wrap">
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-5.6A2 2 0 016.9 6h10.2A2 2 0 0119 7.4l2 5.6v5H3zM3 13h18M6.5 18v2M17.5 18v2"/></svg><b>Toutes marques</b><span>Essence, diesel, hybride</span></div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9.5 13h6M9.5 17h6"/></svg><b>Devis gratuit</b><span>Avant toute intervention</span></div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5M16 7.5l3 3M13.5 10l2 2"/></svg><b>Véhicule de prêt</b><span>Sur réservation</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="portes pro" data-page="accueil">
+  <div class="wrap">
+    <a class="porte" href="#prestations"><img src="moteur.jpg" alt="" loading="lazy"><span>Prestations<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span><small>Tout ce qu'on fait</small></a>
+    <a class="porte" href="#forfaits"><img src="diagnostic.jpg" alt="" loading="lazy"><span>Forfaits<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span><small>Les prix affichés</small></a>
+    <a class="porte" href="#atelier"><img src="equipe.jpg" alt="" loading="lazy"><span>L'atelier<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></span><small>L'équipe en photos</small></a>
+  </div>
+</section>
+
+<section class="atelier gris pro" data-page="accueil">
+  <div class="wrap duo">
+    <div>
+      <span class="sur">Nos engagements</span>
+      <h2>Vous savez le prix avant qu'on touche à une vis</h2>
+      <ul class="promesses">
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span><div><b>Le prix avant les travaux</b><span>Devis écrit, et un appel si on découvre autre chose en route.</span></div></li>
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span><div><b>Les pièces changées, on vous les montre</b><span>Vous voyez l'usure de vos yeux, on ne change que le nécessaire.</span></div></li>
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span><div><b>Pièces et main-d'œuvre garanties 2 ans</b><span>Partout en France, sur facture.</span></div></li>
+      </ul>
+      <a class="btn bleu" href="#atelier">Découvrir l'atelier<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+    </div>
+    <figure class="photo">
+      <img src="outils.jpg" alt="Un coffret de douilles ouvert sur l'établi" loading="lazy">
+      <figcaption>Garantie 2 ans</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="prestations" data-page="prestations">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="sur">Prestations</span><h2>Ce qu'on fait tous les jours</h2></div>
+      <p>Du simple contrôle avant les vacances à la grosse réparation. Si ce n'est pas dans la liste, appelez : on vous dit tout de suite si on sait faire.</p>
+    </div>
+    <ul class="liste">
+      <li>
+        <svg class="ico" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 5c6 8 10 13 10 19a10 10 0 01-20 0c0-6 4-11 10-19z"/><path d="M16 25a5 5 0 005 5"/></svg>
+        <div><h3>Entretien et vidange</h3><p class="pro">Révision selon le carnet du constructeur, huile, filtres, niveaux. Votre garantie est conservée.</p></div>
+        <span class="prix pro"><small>Dès</small><b>89 €</b></span>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15"/><circle cx="21" cy="21" r="5"/><path d="M21 6v4M21 32v4M6 21h4M32 21h4"/></svg>
+        <div><h3>Freinage</h3><p class="pro">Plaquettes, disques, liquide de frein. On vous montre les pièces usées avant de les changer.</p></div>
+        <span class="prix pro"><small>Dès</small><b>119 €</b></span>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16"/><circle cx="21" cy="21" r="8"/><path d="M21 5v8M21 29v8M5 21h8M29 21h8"/></svg>
+        <div><h3>Pneus et géométrie</h3><p class="pro">Montage, équilibrage, parallélisme. Pneus été, hiver et quatre saisons, gardiennage possible.</p></div>
+        <span class="prix pro"><small>Montage</small><b>15 €</b></span>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 42 42" aria-hidden="true"><rect x="5" y="8" width="32" height="22" rx="3"/><path d="M10 20h5l3-6 5 11 3-5h6M15 36h12"/></svg>
+        <div><h3>Diagnostic électronique</h3><p class="pro">Voyant allumé, panne qui va et vient : on branche la valise et on vous explique ce qu'elle dit.</p></div>
+        <span class="prix pro"><small>Forfait</small><b>49 €</b></span>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 4v34M6.3 12.5l29.4 17M6.3 29.5l29.4-17M21 10l-4-4M21 10l4-4M21 32l-4 4M21 32l4 4"/></svg>
+        <div><h3>Climatisation</h3><p class="pro">Recharge, recherche de fuite, nettoyage du circuit et changement du filtre d'habitacle.</p></div>
+        <span class="prix pro"><small>Dès</small><b>79 €</b></span>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6h20l6 6v24H8z"/><path d="M14 22l5 5 9-10"/></svg>
+        <div><h3>Contrôle technique</h3><p class="pro">On vérifie la voiture avant, on l'emmène au centre et on gère la contre-visite s'il y en a une.</p></div>
+        <span class="prix pro"><small>Pré-contrôle</small><b>offert</b></span>
+      </li>
+    </ul>
+    <p class="prestas-note ess">Un prix pour votre voiture ? Appelez le <a href="tel:+33353014782">03 53 01 47 82</a> : le devis est gratuit.</p>
+  </div>
+</section>
+
+<section class="atelier gris" id="atelier" data-page="atelier">
+  <div class="wrap duo">
+    <figure class="photo">
+      <img src="equipe.jpg" alt="Deux mécaniciens au travail devant les établis de l'atelier" loading="lazy">
+      <figcaption>3 mécaniciens · 4 ponts</figcaption>
+    </figure>
+    <div>
+      <span class="sur">L'atelier</span>
+      <h2>Un garage où l'on vous connaît</h2>
+      <p>Le garage a été ouvert en 1987 par Michel Vauclin. Son fils Thomas l'a repris en 2014 avec la même idée : un client doit comprendre ce qu'on fait à sa voiture.</p>
+      <ul class="promesses">
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span><div><b>Le prix avant les travaux</b><span>Devis écrit, et un appel si on découvre autre chose en route.</span></div></li>
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span><div><b>Les pièces changées, on vous les montre</b><span>Vous voyez l'usure de vos yeux, on ne change que le nécessaire.</span></div></li>
+        <li><span class="coche"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg></span><div><b>Pièces et main-d'œuvre garanties 2 ans</b><span>Partout en France, sur facture.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="galerie gris pro" data-page="atelier" aria-label="Photos de l'atelier">
+  <div class="wrap">
+    <img src="atelier.jpg" alt="Un mécanicien devant un moteur" loading="lazy">
+    <img src="outils.jpg" alt="Coffret de douilles" loading="lazy">
+    <img src="moteur.jpg" alt="Intervention sur un moteur" loading="lazy">
+    <img src="diagnostic.jpg" alt="Valise de diagnostic" loading="lazy">
+  </div>
+</section>
+
+<section id="deroule" class="gris pro" data-page="prestations">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="sur">Comment ça se passe</span><h2>De l'appel aux clés rendues</h2></div>
+      <p>Pas de surprise au comptoir : chaque étape est annoncée.</p>
+    </div>
+    <ol class="etapes">
+      <li><h3>Vous appelez</h3><p>Ou vous réservez en ligne. On fixe un créneau, souvent dans la semaine.</p></li>
+      <li><h3>On regarde</h3><p>Diagnostic sur le pont, puis devis écrit avec le détail des pièces.</p></li>
+      <li><h3>Vous décidez</h3><p>Rien n'est commencé sans votre accord. Voiture de prêt si besoin.</p></li>
+      <li><h3>Vous repartez</h3><p>Voiture prête à l'heure dite, facture expliquée ligne par ligne.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="forfaits gris pro" id="forfaits" data-page="forfaits">
+  <div class="wrap grille">
+    <div>
+      <span class="sur">Forfaits</span>
+      <h2>Des prix affichés</h2>
+      <table>
+        <thead><tr><th>Prestation</th><th>Prix TTC</th></tr></thead>
+        <tbody>
+          <tr><td>Vidange et filtre à huile<small>Huile aux normes du constructeur</small></td><td><b>89 €</b></td></tr>
+          <tr><td>Révision complète<small>45 points de contrôle</small></td><td><b>189 €</b></td></tr>
+          <tr><td>Plaquettes de frein avant<small>Pièces et pose</small></td><td><b>119 €</b></td></tr>
+          <tr><td>Recharge de climatisation<small>Contrôle d'étanchéité compris</small></td><td><b>79 €</b></td></tr>
+          <tr><td>Diagnostic électronique<small>Déduit si on fait la réparation</small></td><td><b>49 €</b></td></tr>
+        </tbody>
+      </table>
+      <p class="petit">Prix d'exemple pour une citadine. Le devis précis est gratuit.</p>
+    </div>
+    <div class="cote">
+      <img src="diagnostic.jpg" alt="Une valise de diagnostic branchée dans l'habitacle d'une voiture" loading="lazy">
+      <h3>Taux horaire : 62 € TTC</h3>
+      <p>Affiché à l'accueil comme ici. Pour toute réparation hors forfait, vous recevez le nombre d'heures prévu et le prix de chaque pièce.</p>
+      <div class="devis" aria-label="Exemple de devis">
+        <strong>À quoi ressemble un devis chez nous</strong>
+        <em>Plaquettes de frein avant, citadine</em>
+        <div><span>Jeu de plaquettes avant</span><span>57 €</span></div>
+        <div><span>Main-d'œuvre, 1 h à 62 €</span><span>62 €</span></div>
+        <div class="total"><span>Total TTC</span><span>119 €</span></div>
+      </div>
+      <a class="btn bleu" href="#rdv">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<section id="avis" data-page="accueil">
+  <div class="wrap">
+    <div class="avis-tete">
+      <div class="score">
+        <span class="sur">Avis clients</span>
+        <div class="score-ligne">
+          <b>4,9</b>
+          <div><span class="etoiles" aria-hidden="true"><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg><svg><use href="#i-etoile"/></svg></span><p>212 avis sur Google</p></div>
+        </div>
+      </div>
+      <div class="avis-outils">
+        <a class="lien" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Germigny">Voir tous les avis sur Google<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+        <div class="fleches">
+          <button type="button" id="avant" aria-label="Avis précédents" aria-controls="piste"><svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></button>
+          <button type="button" id="apres" aria-label="Avis suivants" aria-controls="piste"><svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <ul class="piste" id="piste" aria-label="Avis Google de clients">
+      <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Germigny"><span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg></span><blockquote><p>« Voyant moteur allumé un vendredi. Pris le jour même, panne expliquée, facture conforme au devis. »</p></blockquote><span class="qui"><span><b>Sylvie R.</b> · Clio</span><small>Avis Google</small></span></a></li>
+      <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Germigny"><span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg></span><blockquote><p>« Ils m'ont dit que mes disques pouvaient encore faire 10 000 km. Un garage qui ne pousse pas à la dépense. »</p></blockquote><span class="qui"><span><b>Karim B.</b> · 308</span><small>Avis Google</small></span></a></li>
+      <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Germigny"><span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg></span><blockquote><p>« Toute la famille y va depuis vingt ans. Accueil simple et travail propre. »</p></blockquote><span class="qui"><span><b>Jean-Paul M.</b> · Duster</span><small>Avis Google</small></span></a></li>
+      <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Germigny"><span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg></span><blockquote><p>« Pneus hiver montés en une demi-heure. Le prix était celui annoncé au téléphone, pas un euro de plus. »</p></blockquote><span class="qui"><span><b>Nadia L.</b> · Yaris</span><small>Avis Google</small></span></a></li>
+      <li><a class="carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Germigny"><span class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg><svg aria-hidden="true"><use href="#i-etoile"/></svg></span><blockquote><p>« Contre-visite au contrôle technique. Ils ont réparé juste ce qu'il fallait et ramené la voiture au centre eux-mêmes. »</p></blockquote><span class="qui"><span><b>Bruno T.</b> · Kangoo</span><small>Avis Google</small></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="relance pro" data-page="accueil">
+  <div class="wrap">
+    <div class="encart">
+      <div>
+        <span class="sur">Rendez-vous</span>
+        <h2>Donnez-nous votre plaque, on s'occupe du reste</h2>
+        <p>Réponse dans la journée. Du lundi au vendredi, 8 h à 18 h 30. Le samedi, 8 h à 12 h.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#rdv">Prendre rendez-vous</a>
+        <a class="btn bleu" href="tel:+33353014782"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>03 53 01 47 82</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rdv appel ess" id="appel">
+  <div class="wrap">
+    <span class="sur">Rendez-vous</span>
+    <h2>Un coup de fil et c'est réglé</h2>
+    <a class="tel" href="tel:+33353014782">03 53 01 47 82</a>
+    <p>Du lundi au vendredi, 8 h à 18 h 30. Le samedi, 8 h à 12 h.</p>
+    <a class="btn" href="tel:+33353014782"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Appeler le garage</a>
+  </div>
+</section>
+
+<section class="rdv pro" id="rdv" data-page="rdv">
+  <div class="wrap duo">
+    <div>
+      <span class="sur">Rendez-vous</span>
+      <h2>Donnez-nous votre plaque, on s'occupe du reste</h2>
+      <p>Avec l'immatriculation, on retrouve le modèle exact et les bonnes pièces avant votre arrivée. Réponse dans la journée.</p>
+      <p style="margin:26px 0 0">Plus simple par téléphone ?</p>
+      <a class="tel" href="tel:+33353014782">03 53 01 47 82</a>
+      <p>Du lundi au vendredi, 8 h à 18 h 30.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Votre plaque
+        <span class="plaque"><i>F</i><input id="plaque" name="plaque" inputmode="text" autocomplete="off" placeholder="AB-123-CD" maxlength="9" aria-label="Plaque d'immatriculation"><i>51</i></span>
+        <span class="aide">Elle est sur la carte grise et à l'avant de la voiture.</span>
+      </label>
+      <label>Votre besoin
+        <select name="besoin">
+          <option>Entretien, vidange</option><option>Freins</option><option>Pneus</option><option>Voyant allumé, panne</option><option>Climatisation</option><option>Contrôle technique</option><option>Autre, je ne sais pas</option>
+        </select>
+      </label>
+      <div class="deux">
+        <label>Votre nom<input name="nom" autocomplete="name" required></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      </div>
+      <button class="btn" type="submit">Être rappelé</button>
+      <p class="retour" id="retour" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="acces" data-page="rdv">
+  <div class="wrap acces">
+    <div>
+      <span class="sur">Horaires</span>
+      <h2>Ouvert six jours</h2>
+      <dl>
+        <div><dt>Lundi au vendredi</dt><dd>8 h – 12 h · 13 h 30 – 18 h 30</dd></div>
+        <div><dt>Samedi</dt><dd>8 h – 12 h</dd></div>
+        <div class="ferme"><dt>Dimanche</dt><dd>Fermé</dd></div>
+      </dl>
+    </div>
+    <div>
+      <span class="sur">Nous trouver</span>
+      <address>12 rue de Reims<br>51390 Germigny</address>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>À 15 minutes de Reims, sortie Tinqueux</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Parking clients devant l'atelier</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Dépôt des clés possible dès 7 h 30</li>
+      </ul>
+      <a class="btn bleu" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51390+Germigny">Itinéraire<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap pied">
+    <div class="pied-nom">
+      <a class="logo" href="#haut"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#1f4f8f"/><path d="M11.5 13.5L21 30l9.5-16.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Garage Vauclin</b><small>Mécanique toutes marques</small></span></a>
+      <p>Garage indépendant depuis 1987. Entretien, freins, pneus, diagnostic : le prix est annoncé avant les travaux.</p>
+    </div>
+    <div>
+      <p class="pied-titre">Nous trouver</p>
+      <p>12 rue de Reims<br>51390 Germigny</p>
+      <p>À 15 minutes de Reims, parking clients devant l'atelier.</p>
+      <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51390+Germigny">Itinéraire<svg class="ico" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+    </div>
+    <div>
+      <p class="pied-titre">Horaires</p>
+      <p>Lundi au vendredi<br>8 h – 12 h · 13 h 30 – 18 h 30</p>
+      <p>Samedi, 8 h – 12 h<br>Dimanche, fermé</p>
+      <a class="pied-tel" href="tel:+33353014782">03 53 01 47 82</a>
+    </div>
+    <div>
+      <p class="pied-titre">Le site</p>
+      <ul>
+        <li><a href="#prestations">Prestations</a></li>
+        <li><a href="#atelier">L'atelier</a></li>
+        <li class="pro"><a href="#forfaits">Forfaits</a></li>
+        <li><a href="#avis">Avis clients</a></li>
+        <li class="pro"><a href="#rdv">Rendez-vous</a></li>
+        <li><a href="#acces">Horaires et accès</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap pied-bas">
+    <p>Site de démonstration : garage fictif, ce garage n'existe pas.</p>
+    <p>Photos : Pexels.</p>
+  </div>
+</footer>
+
+<div class="barre"><a class="pro fort" href="#rdv">Rendez-vous</a><a class="ess fort" href="tel:+33353014782">Appeler</a><a class="pro" href="tel:+33353014782">Appeler</a><a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51390+Germigny">Itinéraire</a></div>
+
+<script>
+/* Carrousel des avis : flèches, glissé au doigt, pas de défilement automatique */
+const piste = document.getElementById("piste"), avant = document.getElementById("avant"), apres = document.getElementById("apres");
+function etat(){
+  const fin = piste.scrollWidth - piste.clientWidth;
+  avant.disabled = piste.scrollLeft <= 2;
+  apres.disabled = fin <= 2 || piste.scrollLeft >= fin - 2;
+}
+function glisse(sens){
+  const li = piste.querySelector("li"), ecart = parseFloat(getComputedStyle(piste).columnGap) || 0;
+  piste.scrollBy({ left: sens * (li.getBoundingClientRect().width + ecart) });
+}
+avant.addEventListener("click", () => glisse(-1));
+apres.addEventListener("click", () => glisse(1));
+piste.addEventListener("scroll", etat, { passive: true });
+addEventListener("resize", etat);
+
+/* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
+const corps = document.body, resume = document.getElementById("resume");
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+function page(nom, cible){
+  document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("actif", s.dataset.page === nom));
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    const t = document.querySelector(a.getAttribute("href")), p = t && t.closest("[data-page]");
+    if (p && p.dataset.page === nom) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const premier = document.querySelector('[data-page="' + nom + '"]');
+  if (cible && cible !== premier) cible.scrollIntoView({ behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
+  etat();
+}
+function formule(f){
+  corps.dataset.formule = f;
+  document.querySelectorAll(".bascule button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  resume.textContent = TEXTES[f];
+  document.querySelectorAll(".comparer-col").forEach(c => c.setAttribute("aria-current", c.dataset.col === f));
+  if (f === "pro") page("accueil");
+  else { document.querySelectorAll("nav a").forEach(a => a.removeAttribute("aria-current")); scrollTo({ top: 0, behavior: "instant" }); }
+  etat();
+}
+document.querySelectorAll(".bascule button").forEach(b => b.addEventListener("click", () => formule(b.dataset.f)));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || corps.dataset.formule !== "pro") return;
+  const t = document.querySelector(a.getAttribute("href")), s = t && t.closest("[data-page]");
+  if (!s) return;
+  e.preventDefault(); page(s.dataset.page, t);
+});
+/* Démo : panneau de comparaison et pastilles « + Pro » */
+const dlg = document.getElementById("comparer");
+document.getElementById("comparer-ouvrir").addEventListener("click", () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); });
+dlg.querySelector(".comparer-fermer").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.querySelectorAll(".comparer-choix").forEach(b => b.addEventListener("click", () => { dlg.close(); formule(b.dataset.f); }));
+document.querySelectorAll("main section.pro").forEach(s => {
+  const p = document.createElement("span"); p.className = "pastille-pro"; p.textContent = "+ Pro"; p.setAttribute("aria-hidden", "true"); s.prepend(p);
+});
+formule("essentiel");
+
+const plaque = document.getElementById("plaque"), retour = document.getElementById("retour");
+// Met la plaque au format AB-123-CD pendant la saisie
+plaque.addEventListener("input", () => {
+  const brut = plaque.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 7);
+  plaque.value = [brut.slice(0, 2), brut.slice(2, 5), brut.slice(5, 7)].filter(Boolean).join("-");
+});
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.nom.value.trim() || !f.tel.value.trim()) { retour.textContent = "Indiquez votre nom et votre téléphone pour être rappelé."; return; }
+  retour.textContent = "Merci " + f.nom.value.trim() + ". Démo : rien n'est envoyé, mais ici le garage reçoit votre demande.";
+});
+</script>
+<!-- apparition -->
+<style>
+.ap{opacity:0;transform:translateY(22px)}
+.ap.vu{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.ap{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var attente=[];
+  function montre(el){el.classList.add('vu');setTimeout(function(){el.classList.remove('ap','vu')},900)}
+  function verifie(){
+    attente=attente.filter(function(el){
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return true;
+      if(r.top<innerHeight*0.92){montre(el);return false}
+      return true;
+    });
+  }
+  function prepare(){
+    document.querySelectorAll('main .wrap>*').forEach(function(el){
+      if(el.dataset.ap)return;
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed'||cs.position==='sticky')return;
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return;
+      el.dataset.ap='1';
+      if(r.top<innerHeight*0.92)return;
+      el.classList.add('ap');attente.push(el);
+    });
+    verifie();
+  }
+  if(document.readyState==='complete')prepare();else addEventListener('load',prepare);
+  addEventListener('scroll',verifie,{passive:true});
+  addEventListener('resize',verifie);
+  setInterval(function(){if(attente.length)verifie()},400);
+  document.addEventListener('click',function(){setTimeout(prepare,60)});
+})();
+</script>
+<!-- liens externes dans la page de présentation -->
+<script>
+(function(){
+  if(window.name!=='site-presentation'||window.parent===window)return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="http"]');
+    if(!a)return;
+    e.preventDefault();
+    window.parent.postMessage({lienExterne:a.href},'*');
+  });
+})();
+</script>
+</body>
+</html>
