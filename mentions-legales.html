@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentions légales | mikv</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d6b36e'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='%23151a17'%3Em%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#1f1d1b;--encre:#151a17;--gris:#5e5b57;--trait:#e0ddd8;--corail:#d6b36e;--corail-fonce:#7a5a24;
+  --titre:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--texte:"DM Sans","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f5;color:var(--encre);font:400 17px/1.65 var(--texte);-webkit-font-smoothing:antialiased}
+header{background:var(--nuit)}
+.cadre{width:min(100% - 40px,760px);margin-inline:auto}
+header .cadre{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.logo{font:800 24px/1 var(--titre);letter-spacing:-.03em;color:#fff;text-decoration:none}
+.retour{font:500 14px/1 var(--texte);color:#fff;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:4px}
+.retour:hover{border-bottom-color:var(--corail)}
+main{padding-block:56px 72px}
+h1{font:800 clamp(34px,5vw,48px)/1.05 var(--titre);letter-spacing:-.03em;margin:0 0 36px}
+h2{font:800 20px/1.2 var(--titre);margin:0 0 10px}
+section{padding-block:22px;border-top:1px solid var(--trait)}
+p{margin:0 0 6px;color:var(--gris)}
+p b{color:var(--encre);font-weight:600}
+a{color:var(--corail-fonce)}
+.manque{background:#fbeccb;color:var(--encre);padding:1px 6px;border-radius:4px}
+footer{background:#151412;color:#b3aea7;padding-block:26px 34px;font-size:14px}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<!-- mesure d'audience sans cookies -->
+<script>
+(function(){
+  if(!/(^|\.)mikv\.io$/.test(location.hostname)&&location.search.indexOf('ph_test')<0)return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing reset set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_BGk9wATHCg7ebWYEhffAf5fpjSEuUv3uKc8KnrVCZrAB',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_feature_flags:true});
+  posthog.register({demo:'mentions',lien:''});
+  function envoi(nom,p){try{posthog.capture(nom,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var c=e.target.closest?e.target:null;if(!c)return;
+    var a=c.closest('a[href]'),h=a?a.getAttribute('href'):'';
+    if(h.indexOf('tel:')===0)return envoi('clic_appeler');
+    if(h.indexOf('/maps/dir')>-1)return envoi('clic_itineraire');
+    if(h.indexOf('/maps/search')>-1)return envoi('clic_avis_google');
+    var b=c.closest('.bascule button');if(b)return envoi('formule_affichee',{formule:b.dataset.f});
+    if(c.closest('.btn-comparer,#ouvrir-comparer'))return envoi('comparer_ouvert');
+    var ch=c.closest('[data-choisir]');if(ch)return envoi('formule_affichee',{formule:ch.dataset.choisir,depuis:'comparer'});
+    if(c.closest('.plein-btn'))return envoi('plein_ecran');
+    var o=c.closest('.onglets button');if(o)return envoi('style_affiche',{style:o.textContent.trim()});
+  },true);
+  document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
+})();
+</script>
+</head>
+<body>
+<header>
+  <div class="cadre">
+    <a class="logo" href="index.html">mikv</a>
+    <a class="retour" href="index.html">Retour à l'accueil</a>
+  </div>
+</header>
+<main class="cadre">
+  <h1>Mentions légales</h1>
+
+  <section>
+    <h2>Éditeur du site</h2>
+    <p><b>VarDev</b>, société par actions simplifiée à associé unique (SASU) au capital de 100 €.</p>
+    <p>Siège : 14 rue Bausset, 75015 Paris.</p>
+    <p>Immatriculée au Registre national des entreprises sous le SIREN 992 182 741.</p>
+    <p>TVA intracommunautaire : FR27 992 182 741.</p>
+    <p><b>mikv</b> est un nom commercial de VarDev.</p>
+    <p>Contact : <a href="mailto:mikv.apps@gmail.com">mikv.apps@gmail.com</a></p>
+  </section>
+
+  <section>
+    <h2>Directeur de la publication</h2>
+    <p>Mickaël Varlet, président de VarDev.</p>
+  </section>
+
+  <section>
+    <h2>Hébergement</h2>
+    <p>GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <p>Site : <a href="https://github.com">github.com</a></p>
+  </section>
+
+  <section>
+    <h2>Données personnelles</h2>
+    <p>Le formulaire de contact prépare un email dans votre messagerie : rien n'est enregistré sur ce site. Les informations que vous nous envoyez servent uniquement à vous répondre.</p>
+    <p>Ce site mesure son audience sans cookies, avec PostHog, hébergé en Europe.</p>
+    <p>Pour toute question sur vos données, écrivez à <a href="mailto:mikv.apps@gmail.com">mikv.apps@gmail.com</a>.</p>
+  </section>
+</main>
+<footer>
+  <div class="cadre"><p style="margin:0;color:inherit"><b style="color:#fff">mikv</b> est un nom commercial de VarDev, SASU</p></div>
+</footer>
+</body>
+</html>
