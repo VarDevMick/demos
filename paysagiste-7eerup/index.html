@@ -661,17 +661,16 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
       <span class="etat">Formule affichée</span>
       <h3>Essentiel</h3>
       <p class="slogan">La vitrine : on vous trouve et on vous appelle.</p>
-      <p class="tarif">390 € <small>puis 29 € par mois</small></p>
+      <p class="tarif">390 € HT <small>puis 39 € HT par mois, réglé à l'année</small></p>
       <ul>
         <li>Une seule page, adaptée au téléphone</li>
         <li>Présentation et quelques photos</li>
-        <li>Liste courte des prestations, sans prix</li>
+        <li>Liste courte des prestations</li>
         <li>Avis Google</li>
         <li>Horaires, adresse, itinéraire</li>
         <li>Contact par téléphone uniquement</li>
-        <li>1 modification par mois</li>
+        <li>Petites modifications incluses</li>
         <li class="non">Pas de demande de devis en ligne</li>
-        <li class="non">Pas de tarifs ni de galerie</li>
       </ul>
       <button type="button" class="btn fonce" data-voir="essentiel">Afficher l'Essentiel</button>
     </div>
@@ -679,15 +678,15 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
       <span class="etat">Formule affichée</span>
       <h3>Pro</h3>
       <p class="slogan">Le site qui travaille pour vous.</p>
-      <p class="tarif">790 € <small>puis 49 € par mois</small></p>
+      <p class="tarif">790 € HT <small>puis 59 € HT par mois, réglé à l'année</small></p>
       <ul>
         <li>Tout l'Essentiel, plus :</li>
         <li class="plus">Demandes de devis en ligne, 24 h sur 24, reçues par email</li>
         <li class="plus">Tarifs affichés : formules d'entretien et fourchettes de prix</li>
         <li class="plus">Fiche détaillée de chaque prestation</li>
         <li class="plus">Galerie de réalisations</li>
-        <li class="plus">Une page par rubrique (5 pages), pensée pour le référencement local</li>
-        <li class="plus">Modifications de contenu illimitées</li>
+        <li class="plus">Plusieurs pages, une par rubrique</li>
+        <li class="plus">Suivi Google</li><li class="plus">Bilan mensuel des visites</li><li class="plus">Modifications prioritaires</li>
       </ul>
       <button type="button" class="btn" data-voir="pro">Afficher le Pro</button>
     </div>
@@ -697,7 +696,7 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
 <script>
 const $ = id => document.getElementById(id);
 const corps = document.body, resume = $("resume");
-const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, plusieurs pages, suivi Google" };
 
 /* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
 function page(nom, cible){

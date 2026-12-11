@@ -863,31 +863,31 @@ body[data-formule=pro] .pastille-pro{display:inline-block}
     <section class="cmp-col" data-f="essentiel" aria-label="Formule Essentiel">
       <p class="cmp-etq">Essentiel<span class="cmp-ici">Affichée</span></p>
       <h3>La vitrine</h3>
-      <p class="cmp-prix"><b>390 €</b>puis 29 €/mois</p>
+      <p class="cmp-prix"><b>390 € HT</b>puis 39 € HT/mois, réglé à l'année</p>
       <p class="cmp-phrase">On vous trouve et on vous appelle.</p>
       <ul>
         <li>Une seule page, adaptée au téléphone</li>
         <li>La maison présentée en quelques photos</li>
-        <li>Les chambres en liste courte, sans prix ni fiche</li>
+        <li>Les chambres en liste courte</li>
         <li>Vos avis Google</li>
         <li>Adresse, accès et itinéraire</li>
         <li>Réservation par téléphone uniquement</li>
-        <li>1 modification par mois</li>
+        <li>Petites modifications incluses</li>
       </ul>
       <button type="button" class="cmp-voir" data-f="essentiel">Afficher l'Essentiel</button>
     </section>
     <section class="cmp-col" data-f="pro" aria-label="Formule Pro">
       <p class="cmp-etq">Pro<span class="cmp-ici">Affichée</span></p>
       <h3>Le site qui travaille pour vous</h3>
-      <p class="cmp-prix"><b>790 €</b>puis 49 €/mois</p>
+      <p class="cmp-prix"><b>790 € HT</b>puis 59 € HT/mois, réglé à l'année</p>
       <p class="cmp-phrase">Tout l'Essentiel, plus :</p>
       <ul>
         <li>Demandes de réservation en ligne 24 h/24, avec dates et nombre de personnes, reçues par email</li>
         <li>La fiche de chaque chambre, avec son prix et ses équipements</li>
         <li>La rubrique « Autour de nous »</li>
         <li>Une galerie de photos</li>
-        <li>Une page par rubrique (5 pages), pensée pour le référencement local</li>
-        <li>Modifications de contenu illimitées</li>
+        <li>Plusieurs pages, une par rubrique</li>
+        <li>Suivi Google</li><li>Bilan mensuel des visites</li><li>Modifications prioritaires</li>
       </ul>
       <button type="button" class="cmp-voir" data-f="pro">Afficher le Pro</button>
     </section>
@@ -938,7 +938,7 @@ body[data-formule=pro] .pastille-pro{display:inline-block}
 <script>
 /* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
 const corps = document.body, resume = document.getElementById("resume");
-const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, plusieurs pages, suivi Google" };
 function page(nom, cible){
   document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("actif", s.dataset.page === nom));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => {

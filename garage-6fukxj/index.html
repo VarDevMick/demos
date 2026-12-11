@@ -347,34 +347,34 @@ main section.pro{position:relative}
     <article class="comparer-col" data-col="essentiel">
       <p class="comparer-nom">Essentiel</p>
       <p class="comparer-slogan">La vitrine : on vous trouve et on vous appelle.</p>
-      <p class="comparer-prix"><b>390 €</b>puis 29 €/mois</p>
+      <p class="comparer-prix"><b>390 € HT</b>puis 39 € HT/mois, réglé à l'année</p>
       <ul>
         <li>Une seule page, adaptée au téléphone</li>
         <li>Présentation du garage et quelques photos</li>
-        <li>Liste des prestations, sans les prix</li>
+        <li>Liste des prestations</li>
         <li>Avis Google</li>
         <li>Horaires, adresse, itinéraire</li>
         <li>Contact par téléphone uniquement</li>
-        <li>1 modification par mois</li>
+        <li>Petites modifications incluses</li>
       </ul>
       <button type="button" class="btn creux comparer-choix" data-f="essentiel">Voir l'Essentiel</button>
     </article>
     <article class="comparer-col" data-col="pro">
       <p class="comparer-nom">Pro</p>
       <p class="comparer-slogan">Le site qui travaille pour vous, même atelier fermé.</p>
-      <p class="comparer-prix"><b>790 €</b>puis 49 €/mois</p>
+      <p class="comparer-prix"><b>790 € HT</b>puis 59 € HT/mois, réglé à l'année</p>
       <ul>
         <li class="tout">Tout l'Essentiel, plus :</li>
         <li>Prise de rendez-vous en ligne 24 h/24, avec la plaque, reçue par email</li>
         <li>Forfaits avec les prix et détail de chaque prestation</li>
         <li>Galerie de photos de l'atelier</li>
-        <li>5 pages, une par rubrique, pensées pour le référencement local</li>
-        <li>Modifications de contenu illimitées</li>
+        <li>Plusieurs pages, une par rubrique</li>
+        <li>Suivi Google</li><li>Bilan mensuel des visites</li><li>Modifications prioritaires</li>
       </ul>
       <button type="button" class="btn comparer-choix" data-f="pro">Voir le Pro</button>
     </article>
   </div>
-  <p class="comparer-note">Prix de création du site, puis abonnement mensuel qui couvre le nom de domaine, l'hébergement et les modifications. Ce panneau fait partie de la démonstration, pas du site du garage. En formule Pro, la pastille « + Pro » signale ce qui s'ajoute.</p>
+  <p class="comparer-note">Prix hors taxes. L'abonnement couvre l'hébergement, la maintenance et l'adresse en .fr ou .com. Le site vous appartient. Ce panneau fait partie de la démonstration, pas du site du garage. En formule Pro, la pastille « + Pro » signale ce qui s'ajoute.</p>
 </div></dialog>
 
 
@@ -696,7 +696,7 @@ main section.pro{position:relative}
 
 /* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
 const corps = document.body, resume = document.getElementById("resume");
-const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, plusieurs pages, suivi Google" };
 function page(nom, cible){
   document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("actif", s.dataset.page === nom));
   document.querySelectorAll('nav a[href^="#"]').forEach(a => {
