@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo site artisan couvreur</title>
+<meta name="claude:search" content="Site vitrine de démonstration pour un artisan du bâtiment fictif, un couvreur-zingueur. Un bouton en haut fait passer de la formule Essentiel, une page avec contact par téléphone, à la formule Pro avec demande de devis en ligne, prix indicatifs, galerie de chantiers et cinq pages. Un panneau compare les deux formules. Couleurs ardoise, zinc et tuile, photos de toitures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+img{height:auto}
+:root{
+  --ardoise:#20262b;--ardoise-2:#2d353b;--ardoise-3:#3b454c;
+  --zinc:#c7ced2;--zinc-clair:#e9edef;--papier:#eef1f3;--blanc:#fff;
+  --tuile:#a8372a;--tuile-fonce:#86291e;--tuile-clair:#f2d3cd;
+  --encre:#1b2024;--gris:#57626a;--trait:#d3d9dc;
+  --titre:"Red Hat Display","Helvetica Neue",Arial,sans-serif;
+  --texte:"Red Hat Text","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0 0 14px}
+h1,h2,h3{font-family:var(--titre);margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--tuile);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Barre de démonstration */
+.demo-barre{position:sticky;top:0;z-index:20;min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;background:#101417;color:#cfd6da;font:400 12.5px/1.2 var(--texte);letter-spacing:.02em;padding:0 10px}
+.demo-barre .quoi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bascule{display:flex;flex:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
+.bascule button{font:500 12.5px/1 var(--texte);letter-spacing:.04em;color:#fff;background:transparent;border:0;border-radius:999px;padding:8px 13px;cursor:pointer}
+.bascule button[aria-pressed=true]{background:#fff;color:#101417}
+.btn-comparer{flex:none;font:500 12.5px/1 var(--texte);letter-spacing:.04em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 13px;cursor:pointer}
+.btn-comparer:hover{background:rgba(255,255,255,.14)}
+body[data-formule=essentiel] .pro{display:none!important}
+body[data-formule=pro] .ess{display:none!important}
+body[data-formule=pro] [data-page]:not(.actif){display:none!important}
+
+/* Pastille « + Pro » : appartient à la démo, pas au site */
+.avec-pastille{position:relative}
+.pastille-pro{position:absolute;top:10px;right:10px;z-index:3;font:600 10.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#101417;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 9px;pointer-events:none}
+
+/* En-tête */
+.entete{background:var(--blanc);border-bottom:1px solid var(--trait)}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:44px;height:44px;flex:none}
+.logo b{display:block;font:800 21px/1 var(--titre);letter-spacing:-.01em}
+.logo small{display:block;font:600 11px/1 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--tuile);margin-top:6px}
+.menu{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;font:500 15.5px/1.2 var(--texte)}
+.menu a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.menu a:hover,.menu a[aria-current=page]{border-bottom-color:var(--tuile)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15.5px/1 var(--titre);letter-spacing:.01em;text-decoration:none;padding:15px 22px;border-radius:6px;border:2px solid var(--tuile);background:var(--tuile);color:#fff;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.btn:hover{background:var(--tuile-fonce);border-color:var(--tuile-fonce)}
+.btn:active{transform:translateY(1px)}
+.btn.creux{background:transparent;border-color:currentColor;color:inherit}
+.btn.creux:hover{background:rgba(127,127,127,.16)}
+.btn svg{width:18px;height:18px;flex:none}
+.menu .btn{padding:12px 18px;border-bottom:2px solid var(--tuile)}
+.menu .btn:hover{border-bottom-color:var(--tuile-fonce)}
+
+/* Accueil */
+.haut{position:relative;background:var(--ardoise);color:#fff;overflow:hidden}
+.haut>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.haut::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,24,27,.94) 0%,rgba(20,24,27,.84) 46%,rgba(20,24,27,.6) 100%)}
+.haut .wrap{position:relative;z-index:1}
+.note-ligne{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:500 14.5px/1.3 var(--texte);color:#e3e8eb;text-decoration:none}
+.note-ligne b{font:800 22px/1 var(--titre);color:#fff}
+.note-ligne:hover{color:#fff}
+.rapide{background:#fff;color:var(--encre);border:0;border-top:5px solid var(--tuile);box-shadow:0 22px 50px rgba(0,0,0,.38);padding:26px 24px 22px}
+.rapide h2{font:800 24px/1.15 var(--titre);padding-right:60px}
+.rapide>p{margin:0;font-size:15px;color:var(--gris)}
+.rapide .btn{justify-content:center}
+#retour-h{margin:0;min-height:1.4em;font-size:14.5px;font-weight:500;color:var(--tuile-fonce)}
+.haut .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:124px}
+.surtitre{display:inline-flex;align-items:center;gap:10px;font:600 12.5px/1 var(--texte);letter-spacing:.18em;text-transform:uppercase;color:var(--tuile);margin:0 0 20px}
+.surtitre::before{content:"";width:26px;height:3px;background:currentColor}
+.haut .surtitre{color:#f0a092}
+.haut h1{font-weight:900;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.025em;margin-bottom:22px}
+.haut h1 em{font-style:normal;color:#f0a092}
+.haut .chapo{font-size:18.5px;color:#d6dde1;max-width:32em;margin-bottom:28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.gages{display:flex;gap:8px 10px;flex-wrap:wrap;list-style:none;margin:28px 0 0;padding:0}
+.gages li{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--texte);color:#e3e8eb;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 13px}
+.gages svg{width:15px;height:15px;color:#f0a092;flex:none}
+.etoiles{color:#d68a1e;letter-spacing:.08em}
+
+[id]{scroll-margin-top:60px}
+
+.reperes{position:relative;z-index:1;margin-top:-52px}
+.reperes .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:calc(100% - 48px);max-width:1112px;padding:0 28px;background:var(--blanc);border:1px solid var(--trait);border-top:5px solid var(--tuile);border-radius:8px;box-shadow:0 18px 40px rgba(16,20,23,.18)}
+.reperes .wrap>div{padding:22px 20px 24px 0;margin-right:20px;border-right:1px solid var(--trait)}
+.reperes .wrap>div:last-child{border-right:0;margin-right:0;padding-right:0}
+.reperes b{display:block;font:800 clamp(22px,2.4vw,30px)/1.1 var(--titre)}
+.reperes span{font-size:14.5px;color:var(--gris)}
+
+section{padding-block:76px}
+.tete{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:36px}
+.tete h2,h2.grand{font-weight:800;font-size:clamp(30px,3.8vw,46px);line-height:1.06;letter-spacing:-.02em}
+.tete p{max-width:30em;margin:0;color:var(--gris)}
+
+/* Portes (accueil Pro) */
+.portes{padding-block:64px 0}
+.portes-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.porte{position:relative;display:block;text-decoration:none;color:#fff;border-radius:8px;overflow:hidden;background:var(--ardoise)}
+.porte img{width:100%;aspect-ratio:4/3;object-fit:cover;opacity:.72;transition:opacity .3s,transform .5s}
+.porte:hover img{opacity:.9;transform:scale(1.04)}
+.porte div{position:absolute;inset:auto 0 0 0;padding:44px 20px 18px;background:linear-gradient(to top,rgba(16,20,23,.92),rgba(16,20,23,0))}
+.porte b{display:block;font:800 24px/1.1 var(--titre)}
+.porte small{font-size:14px;color:#dbe1e4}
+
+/* Prestations */
+.liste-courte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;list-style:none;margin:0;padding:0;border-top:2px solid var(--encre)}
+.liste-courte li{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--trait)}
+.liste-courte .n{font:800 14px/1 var(--titre);color:var(--tuile);flex:none;width:26px}
+.liste-courte b{display:block;font:700 19px/1.2 var(--titre)}
+.liste-courte span{color:var(--gris);font-size:15.5px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.trio img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.carte{background:var(--blanc);border:1px solid var(--trait);border-top:5px solid var(--ardoise);border-radius:8px;padding:26px 24px 24px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+.carte:hover{border-top-color:var(--tuile);box-shadow:0 14px 30px rgba(27,32,36,.1);transform:translateY(-3px)}
+.carte .n{font:800 13px/1 var(--titre);letter-spacing:.14em;color:var(--tuile)}
+.carte h3{font-weight:800;font-size:22px;line-height:1.15;margin:12px 0 10px;padding-right:56px}
+.carte p{color:var(--gris);font-size:15.5px}
+.carte ul{list-style:none;margin:4px 0 18px;padding:0;font-size:15px}
+.carte li{padding:7px 0 7px 22px;position:relative;border-top:1px solid var(--trait)}
+.carte li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:5px;border-left:2px solid var(--tuile);border-bottom:2px solid var(--tuile);transform:rotate(-45deg)}
+.carte .prix{margin-top:auto;padding-top:14px;border-top:2px solid var(--encre);font-size:14px;color:var(--gris)}
+.carte .prix b{display:block;font:800 22px/1.2 var(--titre);color:var(--encre)}
+
+.urgence{background:var(--tuile);color:#fff;padding-block:44px}
+.urgence .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.urgence h2{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.urgence p{margin:8px 0 0;color:#ffe6e1;max-width:34em}
+.urgence .btn{background:#fff;border-color:#fff;color:var(--tuile-fonce)}
+.urgence .btn:hover{background:var(--ardoise);border-color:var(--ardoise);color:#fff}
+
+/* Réalisations */
+.realisations{background:var(--zinc-clair)}
+.galerie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.galerie figure{margin:0;background:var(--blanc);border-radius:8px;overflow:hidden;border:1px solid var(--trait)}
+.galerie img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .5s}
+.galerie figure:hover img{transform:scale(1.04)}
+.galerie figcaption{padding:16px 18px 18px}
+.galerie figcaption b{display:block;font:800 18px/1.2 var(--titre)}
+.galerie figcaption span{display:block;font-size:14.5px;color:var(--gris);margin-top:4px}
+.galerie .lieu{font:600 11.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--tuile);margin:0 0 8px}
+.note-photos{margin:22px 0 0;font-size:14px;color:var(--gris)}
+
+/* Tarifs et aides */
+.grille-prix{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:start}
+.prix-liste{list-style:none;margin:0;padding:0;border-top:2px solid var(--encre);background:var(--blanc);border-radius:0 0 8px 8px}
+.prix-liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--trait)}
+.prix-liste b{font:700 17.5px/1.25 var(--titre)}
+.prix-liste small{display:block;font:400 14px/1.4 var(--texte);color:var(--gris)}
+.prix-liste .p{font:800 18px/1.2 var(--titre);color:var(--tuile-fonce);white-space:nowrap;font-variant-numeric:tabular-nums}
+.aides{background:var(--ardoise);color:#fff;border-radius:8px;padding:28px 26px}
+.aides h3{font-weight:800;font-size:24px;margin-bottom:14px}
+.aides ul{list-style:none;margin:0;padding:0}
+.aides li{padding:14px 0;border-top:1px solid rgba(255,255,255,.2);font-size:15.5px;color:#dbe1e4}
+.aides li b{display:block;font:700 17px/1.25 var(--titre);color:#fff}
+.petit{font-size:13.5px;color:var(--gris);margin:16px 0 0}
+.aides .petit{color:#b9c2c7}
+
+/* Étapes */
+.etapes{background:var(--ardoise);color:#fff}
+.etapes .tete p{color:#c7cfd3}
+.pas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0;counter-reset:pas}
+.pas li{counter-increment:pas;padding:26px 24px 6px 0;margin-right:24px;border-top:3px solid var(--ardoise-3);position:relative}
+.pas li::before{content:counter(pas,decimal-leading-zero);display:block;font:900 44px/1 var(--titre);color:#f0a092;margin-bottom:14px}
+.pas li:last-child{margin-right:0;padding-right:0}
+.pas b{display:block;font:800 20px/1.2 var(--titre);margin-bottom:8px}
+.pas span{color:#c7cfd3;font-size:15.5px}
+
+/* Avis */
+.avis .tete{align-items:center}
+.note-grande{display:flex;align-items:center;gap:16px}
+.note-grande b{font:900 clamp(54px,7vw,84px)/.9 var(--titre);letter-spacing:-.03em}
+.note-grande span{font-size:14.5px;color:var(--gris)}
+.fleches{display:flex;gap:8px}
+.fleches button{width:46px;height:46px;border-radius:999px;border:2px solid var(--encre);background:transparent;color:var(--encre);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.fleches button:hover:not(:disabled){background:var(--encre);color:#fff}
+.fleches button:disabled{opacity:.3;cursor:default}
+.fleches svg{width:20px;height:20px}
+.piste{display:flex;gap:20px;overflow-x:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.piste a{flex:0 0 calc((100% - 40px)/3);min-width:0;scroll-snap-align:start;text-decoration:none;background:var(--blanc);border:1px solid var(--trait);border-radius:8px;padding:24px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.piste a:hover{border-color:var(--tuile);box-shadow:0 12px 26px rgba(27,32,36,.1)}
+.piste blockquote{margin:12px 0 18px;font-size:16.5px;line-height:1.5}
+.piste footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--trait);font-size:14px;color:var(--gris);display:flex;justify-content:space-between;gap:10px}
+.piste footer b{color:var(--encre);font-weight:600}
+.lien-avis{display:inline-block;margin-top:22px;font:700 15.5px/1.3 var(--titre);text-decoration:none;border-bottom:2px solid var(--tuile);padding-bottom:4px}
+.lien-avis:hover{color:var(--tuile-fonce)}
+
+/* Contact, zone, devis */
+.contact{background:var(--blanc);border-top:1px solid var(--trait)}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.infos{list-style:none;margin:22px 0 0;padding:0;border-top:2px solid var(--encre)}
+.infos li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--trait)}
+.infos li>span:first-child{color:var(--gris);font-size:14.5px}
+.communes{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 22px;padding:0}
+.communes li{font:500 14px/1 var(--texte);background:var(--zinc-clair);border-radius:999px;padding:9px 13px}
+.appel{background:var(--ardoise);color:#fff;border-radius:8px;padding:32px 28px}
+.appel h3{font-weight:800;font-size:26px;line-height:1.15;margin-bottom:8px}
+.appel p{color:#d6dde1}
+.num{display:block;font:900 clamp(32px,4.4vw,46px)/1.1 var(--titre);letter-spacing:-.01em;text-decoration:none;color:#f0a092;margin:14px 0 16px;font-variant-numeric:tabular-nums}
+.num:hover{color:#fff}
+form{background:var(--papier);border:1px solid var(--trait);border-top:5px solid var(--tuile);border-radius:8px;padding:30px 26px 26px;display:grid;gap:14px}
+form h3{font-weight:800;font-size:24px;padding-right:60px}
+label{display:grid;gap:6px;font:500 14px/1.3 var(--texte);color:var(--gris)}
+input,select,textarea{font:400 16px/1.3 var(--texte);color:var(--encre);background:#fff;border:1px solid #b9c1c6;border-radius:6px;padding:12px;width:100%}
+input[type=file]{padding:9px;font-size:14.5px}
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#retour{margin:0;min-height:1.5em;font-size:15px;font-weight:500;color:var(--tuile-fonce)}
+
+/* Pied de page */
+.pied{background:#14181b;color:#c7cfd3;padding:60px 0 100px;font-size:15px}
+.pied-grille{display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr;gap:40px;padding-bottom:36px;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.16)}
+.pied .logo{color:#fff;margin-bottom:16px}
+.pied h3{font:600 11.5px/1.4 var(--texte);letter-spacing:.18em;text-transform:uppercase;color:#f0a092;margin-bottom:14px}
+.pied address{font-style:normal;line-height:1.6;margin-bottom:12px}
+.pied-lien{color:#fff;text-decoration:none;border-bottom:2px solid var(--tuile);padding-bottom:3px}
+.pied-lien:hover{color:#f0a092}
+.pied-tel{display:block;font:800 26px/1.1 var(--titre);color:#fff;text-decoration:none;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.pied-tel:hover{color:#f0a092}
+.pied-menu{display:grid;gap:9px;align-content:start;justify-items:start}
+.pied-menu h3{margin-bottom:5px}
+.pied-menu a{text-decoration:none;transition:color .2s}
+.pied-menu a:hover{color:#fff}
+.pied-bas{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:13.5px}
+.pied-bas p{margin:0}
+
+/* Barre du bas sur téléphone */
+.barre{display:none}
+
+/* Panneau Comparer */
+dialog.comparer{width:min(880px,calc(100vw - 24px));max-height:calc(100vh - 24px);border:0;border-radius:12px;padding:0;background:var(--papier);color:var(--encre);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:auto}
+dialog.comparer::backdrop{background:rgba(16,20,23,.7)}
+.cmp-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 26px 6px}
+.cmp-tete h2{font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.1}
+.cmp-tete p{margin:6px 0 0;color:var(--gris);font-size:15px}
+.cmp-fermer{flex:none;width:42px;height:42px;border-radius:999px;border:1px solid var(--trait);background:#fff;color:var(--encre);display:grid;place-items:center;cursor:pointer}
+.cmp-fermer:hover{background:var(--encre);color:#fff}
+.cmp-fermer svg{width:18px;height:18px}
+.cmp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:18px 26px 26px}
+.cmp-col{background:#fff;border:2px solid var(--trait);border-radius:10px;padding:22px 20px;display:flex;flex-direction:column}
+.cmp-col.active{border-color:var(--tuile);box-shadow:0 0 0 4px var(--tuile-clair)}
+.cmp-col .etiq{font:600 11.5px/1 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--tuile)}
+.cmp-col h3{font-weight:800;font-size:24px;margin:8px 0 2px}
+.cmp-col .but{color:var(--gris);font-size:15px;margin:0 0 12px}
+.cmp-prix{font:900 30px/1 var(--titre);margin:0 0 4px}
+.cmp-prix small{font:500 14px/1 var(--texte);color:var(--gris)}
+.cmp-col ul{list-style:none;margin:14px 0 18px;padding:0;font-size:15px}
+.cmp-col li{padding:8px 0 8px 24px;border-top:1px solid var(--trait);position:relative}
+.cmp-col li::before{content:"";position:absolute;left:3px;top:16px;width:10px;height:5px;border-left:2px solid var(--tuile);border-bottom:2px solid var(--tuile);transform:rotate(-45deg)}
+.cmp-col li.non{color:#8a949a}
+.cmp-col li.non::before{width:10px;height:0;border-left:0;border-bottom:2px solid #a9b2b7;transform:none;top:19px}
+.cmp-col li.plus{font-weight:600}
+.cmp-col .btn{margin-top:auto;justify-content:center}
+.cmp-col.active .btn{background:var(--ardoise);border-color:var(--ardoise)}
+.cmp-note{padding:0 26px 22px;margin:0;font-size:13px;color:var(--gris)}
+
+@media (max-width:980px){
+  .haut .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:44px;padding-bottom:100px}
+  .cartes,.galerie{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grille-prix,.deux{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pas{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}
+  .piste a{flex-basis:calc((100% - 20px)/2)}
+  .pied-grille{grid-template-columns:1fr 1fr;gap:30px}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .wrap{padding:0 18px}
+  section{padding-block:52px}
+  .demo-barre{gap:6px;padding:0 6px}
+  .demo-barre .quoi{display:none}
+  .entete .wrap{padding-top:12px;padding-bottom:10px}
+  .menu{gap:2px 16px;font-size:15px}
+  .menu .btn{display:none}
+  .reperes .wrap{grid-template-columns:1fr 1fr;width:calc(100% - 36px);padding:0 18px}
+  .reperes .wrap>div{padding:16px 12px 16px 0;margin-right:12px}
+  .reperes .wrap>div:nth-child(2){border-right:0;margin-right:0;padding-right:0}
+  .reperes .wrap>div:nth-child(-n+2){border-bottom:1px solid var(--trait)}
+  .portes-grille,.cartes,.galerie,.liste-courte,.trio,.pas,.cmp-cols,.ligne,.pied-grille{grid-template-columns:minmax(0,1fr)}
+  .pas li{margin-right:0;padding-right:0}
+  .piste a{flex-basis:100%}
+  .infos li{grid-template-columns:104px minmax(0,1fr);gap:10px}
+  .prix-liste li{grid-template-columns:minmax(0,1fr);padding:14px 16px}
+  .cmp-tete{padding:20px 18px 4px}
+  .cmp-cols{padding:14px 18px 20px}
+  .cmp-note{padding:0 18px 18px}
+  .barre{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;background:var(--ardoise);border-top:1px solid rgba(255,255,255,.2)}
+  .barre a{display:block;text-align:center;text-decoration:none;color:#fff;font:700 15.5px/1 var(--titre);padding:17px 8px}
+  .barre a.fort{background:var(--tuile)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .piste{scroll-behavior:auto}
+  .btn,.carte,.porte img,.galerie img,.menu a{transition:none}
+  .carte:hover{transform:none}
+  .porte:hover img,.galerie figure:hover img{transform:none}
+}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<!-- mesure d'audience sans cookies -->
+<script>
+(function(){
+  if(!/(^|\.)mikv\.io$/.test(location.hostname)&&location.search.indexOf('ph_test')<0)return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing reset set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_BGk9wATHCg7ebWYEhffAf5fpjSEuUv3uKc8KnrVCZrAB',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_feature_flags:true});
+  posthog.register({demo:'couvreur',lien:'couvreur-w7jycy'});
+  function envoi(nom,p){try{posthog.capture(nom,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var c=e.target.closest?e.target:null;if(!c)return;
+    var a=c.closest('a[href]'),h=a?a.getAttribute('href'):'';
+    if(h.indexOf('tel:')===0)return envoi('clic_appeler');
+    if(h.indexOf('/maps/dir')>-1)return envoi('clic_itineraire');
+    if(h.indexOf('/maps/search')>-1)return envoi('clic_avis_google');
+    var b=c.closest('.bascule button');if(b)return envoi('formule_affichee',{formule:b.dataset.f});
+    if(c.closest('.btn-comparer,#ouvrir-comparer'))return envoi('comparer_ouvert');
+    var ch=c.closest('[data-choisir]');if(ch)return envoi('formule_affichee',{formule:ch.dataset.choisir,depuis:'comparer'});
+    if(c.closest('.plein-btn'))return envoi('plein_ecran');
+    var o=c.closest('.onglets button');if(o)return envoi('style_affiche',{style:o.textContent.trim()});
+  },true);
+  document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
+})();
+</script>
+</head>
+<body data-formule="essentiel">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-toit" viewBox="0 0 44 44"><rect width="44" height="44" rx="8" fill="#20262b"/><path d="M7 24L22 10l15 14" fill="none" stroke="#f0a092" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 25v9h18v-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="demo-barre">
+  <span class="quoi">Démo, entreprise fictive · <span id="resume"></span></span>
+  <button type="button" class="btn-comparer" id="ouvrir-comparer" aria-haspopup="dialog">Comparer</button>
+  <div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div>
+</div>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="logo" href="#haut"><svg aria-hidden="true"><use href="#i-toit"/></svg><span><b>Couverture Aubrel</b><small>Couvreur-zingueur · Saint-Aurèle</small></span></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#prestations">Prestations</a>
+      <a class="pro" href="#realisations">Réalisations</a>
+      <a class="pro" href="#tarifs">Tarifs et aides</a>
+      <a class="ess" href="#avis">Avis</a>
+      <a class="ess" href="#contact">Zone et contact</a>
+      <a class="pro" href="#contact">Contact</a>
+      <a class="btn pro" href="#devis">Demander un devis</a>
+      <a class="btn ess" href="tel:+33353013957"><svg aria-hidden="true"><use href="#i-tel"/></svg>03 53 01 39 57</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="haut" id="haut" data-page="accueil">
+  <img src="chantier.jpg" alt="Deux couvreurs au travail sur un toit en tuiles, sous un ciel bleu" width="1600" height="1067">
+  <div class="wrap">
+    <div>
+      <p class="surtitre">Couvreur-zingueur à Saint-Aurèle · depuis 1998</p>
+      <h1>Un toit refait proprement, <em>garanti dix ans.</em></h1>
+      <p class="chapo">Couverture, zinguerie, charpente et isolation à Saint-Aurèle, Reims et dans les villages autour. Le devis est gratuit et détaillé, le chantier est tenu par la même équipe du premier au dernier jour.</p>
+      <div class="actions">
+        <a class="btn ess" href="tel:+33353013957"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 03 53 01 39 57</a>
+        <a class="btn creux pro" href="tel:+33353013957"><svg aria-hidden="true"><use href="#i-tel"/></svg>03 53 01 39 57</a>
+        <a class="btn creux ess" href="#prestations">Voir les prestations</a>
+      </div>
+      <ul class="gages">
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Garantie décennale</li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Entreprise RGE</li>
+        <li><svg aria-hidden="true"><use href="#i-ok"/></svg>Devis gratuit sous 48 h</li>
+      </ul>
+      <a class="note-ligne" href="https://www.google.com/maps/search/?api=1&query=Couverture+Aubrel+Saint-Aur%C3%A8le"><b>4,9 / 5</b><span class="etoiles" aria-hidden="true">★★★★★</span><span>143 avis Google</span></a>
+    </div>
+    <form class="rapide pro avec-pastille" id="rapide" novalidate>
+      <span class="pastille-pro">+ Pro</span>
+      <h2>Votre devis gratuit sous 48 h</h2>
+      <p>Trois champs, nous vous rappelons dans la journée.</p>
+      <label for="h-nom">Votre nom<input id="h-nom" name="nom" autocomplete="name" required></label>
+      <label for="h-tel">Téléphone<input id="h-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label for="h-ville">Commune du chantier<input id="h-ville" name="ville" autocomplete="address-level2" required></label>
+      <button class="btn" type="submit">Être rappelé</button>
+      <p id="retour-h" role="status"></p>
+    </form>
+  </div>
+  </div>
+</div>
+
+
+<div class="reperes" data-page="accueil">
+  <div class="wrap">
+    <div><b>25 km</b><span>autour de Reims</span></div>
+    <div><b>Depuis 1998</b><span>entreprise familiale, 6 compagnons</span></div>
+    <div><b>10 ans</b><span>de garantie décennale</span></div>
+    <div><b>48 h</b><span>pour recevoir votre devis</span></div>
+  </div>
+</div>
+
+<section class="portes pro" data-page="accueil" aria-label="Les rubriques du site">
+  <div class="wrap portes-grille">
+    <a class="porte" href="#prestations"><img src="fenetre-de-toit.jpg" alt="" loading="lazy" width="1300" height="867"><div><b>Prestations</b><small>Sept métiers du toit, détaillés</small></div></a>
+    <a class="porte" href="#realisations"><img src="lucarne.jpg" alt="" loading="lazy" width="1300" height="867"><div><b>Réalisations</b><small>Nos chantiers en photos</small></div></a>
+    <a class="porte" href="#tarifs"><img src="tuiles.jpg" alt="" loading="lazy" width="1300" height="867"><div><b>Tarifs et aides</b><small>Fourchettes de prix, TVA, primes</small></div></a>
+  </div>
+</section>
+
+<section id="prestations" data-page="prestations">
+  <div class="wrap">
+    <div class="tete">
+      <div><p class="surtitre">Nos prestations</p><h2>Tout ce qui touche au toit</h2></div>
+      <p>Du remplacement d'une tuile à la réfection complète, avec nos propres échafaudages et sans sous-traitance.</p>
+    </div>
+
+    <ul class="liste-courte ess">
+      <li><span class="n">01</span><div><b>Couverture neuve et rénovation</b><span>Tuile, ardoise, zinc.</span></div></li>
+      <li><span class="n">02</span><div><b>Zinguerie et gouttières</b><span>Gouttières, chéneaux, noues, habillages.</span></div></li>
+      <li><span class="n">03</span><div><b>Charpente</b><span>Réparation, renfort, traitement du bois.</span></div></li>
+      <li><span class="n">04</span><div><b>Isolation de toiture</b><span>Par l'intérieur ou par l'extérieur.</span></div></li>
+      <li><span class="n">05</span><div><b>Fenêtres de toit</b><span>Pose et remplacement.</span></div></li>
+      <li><span class="n">06</span><div><b>Démoussage</b><span>Nettoyage et traitement de la couverture.</span></div></li>
+      <li><span class="n">07</span><div><b>Recherche de fuite</b><span>Dépannage urgent et bâchage.</span></div></li>
+    </ul>
+    <div class="trio ess">
+      <img src="ardoise.jpg" alt="Toit en ardoise à écailles avec deux petites lucarnes aux volets verts" loading="lazy" width="1300" height="867">
+      <img src="fenetre-de-toit.jpg" alt="Toit en tuiles canal avec une fenêtre de toit blanche, sous un ciel bleu nuageux" loading="lazy" width="1300" height="867">
+      <img src="gouttiere.jpg" alt="Pluie qui ruisselle d'un toit en tuiles vers une gouttière" loading="lazy" width="1300" height="920">
+    </div>
+
+    <div class="cartes pro">
+      <article class="carte avec-pastille"><span class="pastille-pro">+ Pro</span><span class="n">01</span><h3>Couverture neuve et rénovation</h3><p>Dépose de l'ancienne couverture, écran sous toiture, liteaux et pose en tuile terre cuite, ardoise naturelle ou zinc à joint debout.</p><ul><li>Échafaudage et protection du jardin</li><li>Évacuation des gravats</li><li>Durée : 1 à 3 semaines</li></ul><p class="prix">À partir de<b>95 € / m²</b></p></article>
+      <article class="carte avec-pastille"><span class="pastille-pro">+ Pro</span><span class="n">02</span><h3>Zinguerie et gouttières</h3><p>Gouttières et descentes en zinc, chéneaux, noues, rives et habillage des bandeaux, façonnés à l'atelier.</p><ul><li>Zinc naturel, prépatiné ou cuivre</li><li>Reprise des fixations</li><li>Durée : 1 à 3 jours</li></ul><p class="prix">À partir de<b>55 € / mètre</b></p></article>
+      <article class="carte avec-pastille"><span class="pastille-pro">+ Pro</span><span class="n">03</span><h3>Charpente</h3><p>Remplacement de chevrons et de pannes, renfort d'une ferme, traitement du bois contre les insectes et l'humidité.</p><ul><li>Diagnostic avec photos</li><li>Bois traité classe 2</li><li>Durée : selon l'état</li></ul><p class="prix">Sur devis après<b>visite gratuite</b></p></article>
+      <article class="carte avec-pastille"><span class="pastille-pro">+ Pro</span><span class="n">04</span><h3>Isolation de toiture</h3><p>Isolation par l'extérieur lors d'une réfection (sarking), ou par l'intérieur sous les rampants et dans les combles.</p><ul><li>Entreprise RGE : ouvre droit aux aides</li><li>Laine de bois ou panneaux rigides</li><li>Durée : 2 à 10 jours</li></ul><p class="prix">À partir de<b>60 € / m²</b></p></article>
+      <article class="carte avec-pastille"><span class="pastille-pro">+ Pro</span><span class="n">05</span><h3>Fenêtres de toit</h3><p>Création d'une ouverture ou remplacement d'une ancienne fenêtre, avec raccord d'étanchéité et finition intérieure.</p><ul><li>Volet roulant ou store en option</li><li>Pose en une journée</li><li>Garantie sur l'étanchéité</li></ul><p class="prix">À partir de<b>890 € posée</b></p></article>
+      <article class="carte avec-pastille"><span class="pastille-pro">+ Pro</span><span class="n">06</span><h3>Démoussage</h3><p>Brossage manuel ou nettoyage basse pression, traitement anti-mousse, puis hydrofuge si la tuile est poreuse.</p><ul><li>Remplacement des tuiles cassées</li><li>Nettoyage des gouttières compris</li><li>Durée : 1 à 2 jours</li></ul><p class="prix">À partir de<b>18 € / m²</b></p></article>
+    </div>
+  </div>
+</section>
+
+<div class="urgence" data-page="prestations">
+  <div class="wrap">
+    <div><h2>Une fuite ou des tuiles envolées ?</h2><p>Nous passons sous 24 h pour bâcher et mettre hors d'eau, puis nous chiffrons la réparation.</p></div>
+    <a class="btn" href="tel:+33353013957"><svg aria-hidden="true"><use href="#i-tel"/></svg>03 53 01 39 57</a>
+  </div>
+</div>
+
+<section class="realisations pro" id="realisations" data-page="realisations">
+  <div class="wrap avec-pastille">
+    <span class="pastille-pro">+ Pro</span>
+    <div class="tete">
+      <div><p class="surtitre">Réalisations</p><h2>Quelques chantiers récents</h2></div>
+      <p>Chaque chantier est photographié à la réception. Le client reçoit les photos avec sa facture.</p>
+    </div>
+    <div class="galerie">
+      <figure><img src="ardoise.jpg" alt="Toit en ardoise à écailles avec deux petites lucarnes aux volets verts" loading="lazy" width="1300" height="867"><figcaption><p class="lieu">Gueux</p><b>Réfection en ardoise naturelle</b><span>180 m², deux lucarnes reprises. 3 semaines.</span></figcaption></figure>
+      <figure><img src="lucarne.jpg" alt="Toit en tuiles plates avec une lucarne en bois dont les joues sont habillées d'ardoise" loading="lazy" width="1300" height="867"><figcaption><p class="lieu">Rosnay</p><b>Tuiles plates et lucarne</b><span>Remaniage de la couverture, joues de lucarne en ardoise. 8 jours.</span></figcaption></figure>
+      <figure><img src="fenetre-de-toit.jpg" alt="Toit en tuiles canal avec une fenêtre de toit blanche, sous un ciel bleu nuageux" loading="lazy" width="1300" height="867"><figcaption><p class="lieu">Muizon</p><b>Ouverture dans les combles</b><span>Création d'une fenêtre de toit et raccords. 2 jours.</span></figcaption></figure>
+      <figure><img src="charpente.jpg" alt="Charpente ancienne en bois dans un comble, toiture déposée, le soleil passe entre les liteaux" loading="lazy" width="1300" height="867"><figcaption><p class="lieu">Thillois</p><b>Charpente d'une grange</b><span>Couverture déposée, chevrons remplacés avant repose. 4 semaines.</span></figcaption></figure>
+      <figure><img src="gouttiere.jpg" alt="Pluie qui ruisselle d'un toit en tuiles vers une gouttière" loading="lazy" width="1300" height="920"><figcaption><p class="lieu">Jonchery-sur-Vesle</p><b>Gouttières et rives</b><span>32 mètres de gouttière remplacés, rives refaites. 2 jours.</span></figcaption></figure>
+      <figure><img src="faitage.jpg" alt="Faîtage en tuiles rondes vu de près, sur un toit de tuiles anciennes" loading="lazy" width="1300" height="867"><figcaption><p class="lieu">Saint-Aurèle</p><b>Faîtage refait au mortier</b><span>Tuiles faîtières reposées et scellées. 3 jours.</span></figcaption></figure>
+    </div>
+    <p class="note-photos">Photos d'illustration (Pexels) : sur le site d'un vrai artisan, ce sont ses propres chantiers, avec l'avant et l'après.</p>
+  </div>
+</section>
+
+<section class="pro" id="tarifs" data-page="tarifs">
+  <div class="wrap avec-pastille">
+    <span class="pastille-pro">+ Pro</span>
+    <div class="tete">
+      <div><p class="surtitre">Tarifs et aides</p><h2>Des prix annoncés avant de monter sur le toit</h2></div>
+      <p>Ces fourchettes donnent un ordre de grandeur. Le prix exact figure sur le devis, après visite.</p>
+    </div>
+    <div class="grille-prix">
+      <ul class="prix-liste">
+        <li><div><b>Réfection en tuile terre cuite</b><small>Dépose, écran, liteaux et pose</small></div><span class="p">95 à 140 € / m²</span></li>
+        <li><div><b>Réfection en ardoise naturelle</b><small>Pose au crochet inox</small></div><span class="p">130 à 190 € / m²</span></li>
+        <li><div><b>Gouttière en zinc</b><small>Fourniture et pose, descente comprise</small></div><span class="p">55 à 80 € / mètre</span></li>
+        <li><div><b>Isolation par l'extérieur</b><small>Lors d'une réfection de couverture</small></div><span class="p">60 à 110 € / m²</span></li>
+        <li><div><b>Fenêtre de toit</b><small>Remplacement à l'identique</small></div><span class="p">890 à 1 400 €</span></li>
+        <li><div><b>Démoussage et traitement</b><small>Gouttières nettoyées</small></div><span class="p">18 à 30 € / m²</span></li>
+        <li><div><b>Recherche de fuite</b><small>Déplacement et première heure</small></div><span class="p">120 €</span></li>
+      </ul>
+      <div class="aides">
+        <h3>Les aides possibles</h3>
+        <ul>
+          <li><b>TVA à 10 %</b>Pour les travaux de rénovation dans un logement de plus de deux ans.</li>
+          <li><b>TVA à 5,5 %</b>Pour les travaux d'isolation de la toiture.</li>
+          <li><b>Primes à la rénovation énergétique</b>L'isolation réalisée par une entreprise RGE peut y ouvrir droit, selon vos revenus.</li>
+        </ul>
+        <p class="petit">Les conditions changent régulièrement : nous vérifions votre situation au moment du devis.</p>
+      </div>
+    </div>
+    <p class="petit">Prix d'exemple, toutes taxes comprises, pour une entreprise fictive.</p>
+  </div>
+</section>
+
+<section class="etapes" data-page="accueil">
+  <div class="wrap">
+    <div class="tete">
+      <div><p class="surtitre" style="color:#f0a092">Comment ça se passe</p><h2>Un chantier en quatre étapes</h2></div>
+      <p>Vous savez à chaque étape ce qui va se passer et combien cela coûte.</p>
+    </div>
+    <ol class="pas">
+      <li><b>Visite et métrage</b><span>Nous montons sur le toit, prenons les mesures et des photos de ce qui doit être repris.</span></li>
+      <li><b>Devis détaillé</b><span>Vous le recevez sous 48 h : matériaux, surface, durée et prix, ligne par ligne.</span></li>
+      <li><b>Chantier</b><span>Échafaudage, bâchage chaque soir, nettoyage du terrain. Le chef d'équipe vous tient au courant.</span></li>
+      <li><b>Réception</b><span>Nous faisons le tour ensemble. Vous recevez les photos et l'attestation décennale.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="avis" id="avis" data-page="accueil">
+  <div class="wrap">
+    <div class="tete">
+      <div class="note-grande"><b>4,9</b><div><span class="etoiles" aria-hidden="true">★★★★★</span><br><span>sur 5, d'après 143 avis Google</span></div></div>
+      <div class="fleches"><button type="button" id="avis-prec" aria-label="Avis précédents"><svg aria-hidden="true"><use href="#i-g"/></svg></button><button type="button" id="avis-suiv" aria-label="Avis suivants"><svg aria-hidden="true"><use href="#i-d"/></svg></button></div>
+    </div>
+    <div class="piste" id="piste">
+      <a href="https://www.google.com/maps/search/?api=1&query=Couverture+Aubrel+Saint-Aur%C3%A8le"><span class="etoiles" aria-hidden="true">★★★★★</span><blockquote>« Toiture refaite en trois semaines comme annoncé. Le jardin était propre chaque soir. »</blockquote><footer><b>Martine D.</b><span>Avis Google</span></footer></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Couverture+Aubrel+Saint-Aur%C3%A8le"><span class="etoiles" aria-hidden="true">★★★★★</span><blockquote>« Fuite un dimanche d'orage, bâché le lundi matin. Réparation faite la semaine suivante, au prix du devis. »</blockquote><footer><b>Thierry L.</b><span>Avis Google</span></footer></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Couverture+Aubrel+Saint-Aur%C3%A8le"><span class="etoiles" aria-hidden="true">★★★★★</span><blockquote>« Devis clair, on comprend chaque ligne. Ils nous ont aidés pour le dossier d'aide à l'isolation. »</blockquote><footer><b>Sophie et Marc B.</b><span>Avis Google</span></footer></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Couverture+Aubrel+Saint-Aur%C3%A8le"><span class="etoiles" aria-hidden="true">★★★★★</span><blockquote>« Gouttières en zinc posées en deux jours. Du beau travail, les soudures sont nettes. »</blockquote><footer><b>Jean-Claude P.</b><span>Avis Google</span></footer></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Couverture+Aubrel+Saint-Aur%C3%A8le"><span class="etoiles" aria-hidden="true">★★★★☆</span><blockquote>« Chantier décalé d'une semaine à cause de la pluie, mais prévenus à temps. Résultat impeccable. »</blockquote><footer><b>Nadia R.</b><span>Avis Google</span></footer></a>
+    </div>
+    <a class="lien-avis" href="https://www.google.com/maps/search/?api=1&query=Couverture+Aubrel+Saint-Aur%C3%A8le">Lire les 143 avis sur Google</a>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-page="devis">
+  <div class="wrap deux">
+    <div>
+      <p class="surtitre">Zone et contact</p>
+      <h2 class="grand">Nous intervenons à 25 km autour de Reims</h2>
+      <ul class="communes">
+        <li>Saint-Aurèle</li><li>Reims</li><li>Tinqueux</li><li>Gueux</li><li>Rosnay</li><li>Thillois</li><li>Muizon</li><li>Jonchery-sur-Vesle</li><li>Fismes</li><li>Ville-en-Tardenois</li>
+      </ul>
+      <ul class="infos">
+        <li><span>Atelier</span><span>27 rue du Moulin, 51990 Saint-Aurèle · <a href="https://www.google.com/maps/dir/?api=1&destination=Rue+du+Moulin+51990+Saint-Aur%C3%A8le">Itinéraire</a></span></li>
+        <li><span>Téléphone</span><span><a href="tel:+33353013957">03 53 01 39 57</a></span></li>
+        <li><span>Bureau</span><span>du lundi au vendredi, 8 h à 18 h</span></li>
+        <li><span>Urgences</span><span>le samedi matin, par téléphone</span></li>
+        <li><span>Garanties</span><span>décennale et responsabilité civile, attestations remises avec le devis</span></li>
+      </ul>
+    </div>
+
+    <div class="appel ess">
+      <h3>Un devis ? Appelez-nous</h3>
+      <p>Nous fixons ensemble une visite. Le devis est gratuit et vous le recevez sous 48 h.</p>
+      <a class="num" href="tel:+33353013957">03 53 01 39 57</a>
+      <a class="btn" href="tel:+33353013957"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler maintenant</a>
+    </div>
+
+    <form class="pro avec-pastille" id="devis" novalidate>
+      <span class="pastille-pro">+ Pro</span>
+      <h3>Demander un devis gratuit</h3>
+      <label for="d-type">Type de travaux
+        <select id="d-type" name="type"><option>Réfection de couverture</option><option>Zinguerie, gouttières</option><option>Charpente</option><option>Isolation de toiture</option><option>Fenêtre de toit</option><option>Démoussage</option><option>Fuite, dépannage</option></select>
+      </label>
+      <div class="ligne">
+        <label for="d-nom">Votre nom<input id="d-nom" name="nom" autocomplete="name" required></label>
+        <label for="d-tel">Téléphone<input id="d-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      </div>
+      <label for="d-ville">Commune du chantier<input id="d-ville" name="ville" autocomplete="address-level2" required></label>
+      <label for="d-msg">Décrivez le toit et le problème<textarea id="d-msg" name="msg" rows="3"></textarea></label>
+      <label for="d-photos">Photos du toit (facultatif)<input id="d-photos" name="photos" type="file" accept="image/*" multiple></label>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <p id="retour" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <a class="logo" href="#haut"><svg aria-hidden="true"><use href="#i-toit"/></svg><span><b>Couverture Aubrel</b><small>Couvreur-zingueur · Saint-Aurèle</small></span></a>
+        <p>Couverture, zinguerie, charpente et isolation depuis 1998. Garantie décennale, entreprise RGE.</p>
+      </div>
+      <div>
+        <h3>Nous trouver</h3>
+        <address>27 rue du Moulin<br>51990 Saint-Aurèle</address>
+        <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+du+Moulin+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+      </div>
+      <div>
+        <h3>Nous appeler</h3>
+        <a class="pied-tel" href="tel:+33353013957">03 53 01 39 57</a>
+        <p>Du lundi au vendredi, 8 h à 18 h.<br>Urgences le samedi matin.</p>
+      </div>
+      <div class="pied-menu">
+        <h3>Le site</h3>
+        <a href="#prestations">Prestations</a>
+        <a class="pro" href="#realisations">Réalisations</a>
+        <a class="pro" href="#tarifs">Tarifs et aides</a>
+        <a href="#avis">Avis clients</a>
+        <a class="pro" href="#devis">Demander un devis</a>
+        <a class="ess" href="#contact">Zone et contact</a>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <p>Site de démonstration : Couverture Aubrel est une entreprise fictive, les prix et les avis sont des exemples.</p>
+      <p>Photos : Pexels.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="barre">
+  <a class="fort ess" href="tel:+33353013957">Appeler</a>
+  <a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+du+Moulin+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+  <a class="fort pro" href="#devis">Devis gratuit</a>
+  <a class="pro" href="tel:+33353013957">Appeler</a>
+</div>
+
+<dialog class="comparer" id="comparer" aria-labelledby="cmp-titre">
+  <div class="cmp-tete">
+    <div><h2 id="cmp-titre">Essentiel ou Pro : ce qui change</h2><p>L'Essentiel fait connaître l'entreprise. Le Pro lui apporte des demandes de devis.</p></div>
+    <button type="button" class="cmp-fermer" id="fermer-comparer" aria-label="Fermer la comparaison"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cmp-cols">
+    <div class="cmp-col" data-col="essentiel">
+      <span class="etiq">La vitrine</span>
+      <h3>Essentiel</h3>
+      <p class="but">On vous trouve et on vous appelle.</p>
+      <p class="cmp-prix">390 € <small>puis 29 € / mois</small></p>
+      <ul>
+        <li>Une seule page, adaptée au téléphone</li>
+        <li>Présentation et 3 photos</li>
+        <li>Liste courte des prestations, sans prix</li>
+        <li>Avis Google</li>
+        <li>Zone d'intervention, horaires, itinéraire</li>
+        <li>Contact par téléphone uniquement</li>
+        <li>1 modification par mois</li>
+        <li class="non">Pas de demande de devis en ligne</li>
+        <li class="non">Pas de galerie de chantiers</li>
+      </ul>
+      <button type="button" class="btn" data-choisir="essentiel">Afficher l'Essentiel</button>
+    </div>
+    <div class="cmp-col" data-col="pro">
+      <span class="etiq">Le site qui travaille pour vous</span>
+      <h3>Pro</h3>
+      <p class="but">Tout l'Essentiel, plus :</p>
+      <p class="cmp-prix">790 € <small>puis 49 € / mois</small></p>
+      <ul>
+        <li class="plus">Demande de devis en ligne 24 h/24, avec photos, reçue par email</li>
+        <li class="plus">Fiche détaillée et prix « à partir de » par prestation</li>
+        <li class="plus">Page tarifs et aides (TVA, primes)</li>
+        <li class="plus">Galerie de chantiers réalisés</li>
+        <li class="plus">Une page par rubrique (5 pages), pensée pour le référencement local</li>
+        <li class="plus">Modifications de contenu illimitées</li>
+      </ul>
+      <button type="button" class="btn" data-choisir="pro">Afficher le Pro</button>
+    </div>
+  </div>
+  <p class="cmp-note">Dans cette démo, les blocs réservés au Pro portent une pastille « + Pro ».</p>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const corps = document.body, resume = $("resume");
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+
+/* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
+function page(nom, cible){
+  document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("actif", s.dataset.page === nom));
+  document.querySelectorAll('.menu a[href^="#"]').forEach(a => {
+    const t = document.querySelector(a.getAttribute("href")), p = t && t.closest("[data-page]");
+    if (p && p.dataset.page === nom && !a.classList.contains("btn")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const premier = document.querySelector('[data-page="' + nom + '"]');
+  if (cible && cible !== premier && !cible.contains(premier)) cible.scrollIntoView({ behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
+  majFleches();
+}
+function formule(f){
+  corps.dataset.formule = f;
+  document.querySelectorAll(".bascule button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  document.querySelectorAll(".cmp-col").forEach(c => c.classList.toggle("active", c.dataset.col === f));
+  resume.textContent = TEXTES[f];
+  if (f === "pro") page("accueil");
+  else { document.querySelectorAll(".menu a").forEach(a => a.removeAttribute("aria-current")); scrollTo({ top: 0, behavior: "instant" }); majFleches(); }
+}
+document.querySelectorAll(".bascule button").forEach(b => b.addEventListener("click", () => formule(b.dataset.f)));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || corps.dataset.formule !== "pro") return;
+  const t = document.querySelector(a.getAttribute("href")), s = t && t.closest("[data-page]");
+  if (!s) return;
+  e.preventDefault(); page(s.dataset.page, t);
+});
+
+/* Panneau Comparer */
+const panneau = $("comparer");
+$("ouvrir-comparer").addEventListener("click", () => { if (panneau.showModal) panneau.showModal(); else panneau.setAttribute("open", ""); });
+function fermer(){ if (panneau.close) panneau.close(); else panneau.removeAttribute("open"); }
+$("fermer-comparer").addEventListener("click", fermer);
+panneau.addEventListener("click", e => { if (e.target === panneau) fermer(); });
+document.querySelectorAll("[data-choisir]").forEach(b => b.addEventListener("click", () => { fermer(); formule(b.dataset.choisir); }));
+
+/* Carrousel des avis : flèches uniquement, pas de défilement automatique */
+const piste = $("piste"), prec = $("avis-prec"), suiv = $("avis-suiv");
+function pasCarte(){ const c = piste.querySelector("a"); return c ? c.getBoundingClientRect().width + 20 : 0; }
+function majFleches(){
+  prec.disabled = piste.scrollLeft <= 2;
+  suiv.disabled = piste.scrollLeft >= piste.scrollWidth - piste.clientWidth - 2;
+}
+prec.addEventListener("click", () => { piste.scrollBy({ left: -pasCarte() }); setTimeout(majFleches, 450); });
+suiv.addEventListener("click", () => { piste.scrollBy({ left: pasCarte() }); setTimeout(majFleches, 450); });
+piste.addEventListener("scroll", majFleches, { passive: true });
+addEventListener("resize", majFleches);
+
+/* Formulaire : rien n'est envoyé dans cette démo */
+$("devis").addEventListener("submit", e => {
+  e.preventDefault();
+  const ok = $("d-nom").value.trim() && $("d-tel").value.trim() && $("d-ville").value.trim();
+  $("retour").textContent = ok
+    ? "Merci " + $("d-nom").value.trim() + ". Sur un vrai site, la demande et les photos partiraient par email à l'artisan. Ici, rien n'est envoyé."
+    : "Indiquez votre nom, votre téléphone et la commune du chantier.";
+});
+
+$("rapide").addEventListener("submit", e => {
+  e.preventDefault();
+  const ok = $("h-nom").value.trim() && $("h-tel").value.trim() && $("h-ville").value.trim();
+  $("retour-h").textContent = ok
+    ? "Merci " + $("h-nom").value.trim() + ". Sur un vrai site, l'artisan recevrait votre demande par email. Ici, rien n'est envoyé."
+    : "Indiquez votre nom, votre téléphone et la commune.";
+});
+
+formule("essentiel");
+</script>
+<!-- apparition -->
+<style>
+.ap{opacity:0;transform:translateY(22px)}
+.ap.vu{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.ap{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var attente=[];
+  function montre(el){el.classList.add('vu');setTimeout(function(){el.classList.remove('ap','vu')},900)}
+  function verifie(){
+    attente=attente.filter(function(el){
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return true;
+      if(r.top<innerHeight*0.92){montre(el);return false}
+      return true;
+    });
+  }
+  function prepare(){
+    document.querySelectorAll('main .wrap>*').forEach(function(el){
+      if(el.dataset.ap)return;
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed'||cs.position==='sticky')return;
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return;
+      el.dataset.ap='1';
+      if(r.top<innerHeight*0.92)return;
+      el.classList.add('ap');attente.push(el);
+    });
+    verifie();
+  }
+  if(document.readyState==='complete')prepare();else addEventListener('load',prepare);
+  addEventListener('scroll',verifie,{passive:true});
+  addEventListener('resize',verifie);
+  setInterval(function(){if(attente.length)verifie()},400);
+  document.addEventListener('click',function(){setTimeout(prepare,60)});
+})();
+</script>
+<!-- liens externes dans la page de présentation -->
+<script>
+(function(){
+  if(window.name!=='site-presentation'||window.parent===window)return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="http"]');
+    if(!a)return;
+    e.preventDefault();
+    window.parent.postMessage({lienExterne:a.href},'*');
+  });
+})();
+</script>
+</body>
+</html>
