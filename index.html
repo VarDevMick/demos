@@ -524,14 +524,14 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     <div>
       <p class="sur">Contact</p>
       <h2>Envie de voir la maquette de votre commerce ?</h2>
-      <p class="texte">Donnez-moi le nom de votre commerce et votre métier. Je regarde votre commerce et je vous réponds par email.</p>
-      <a class="direct" href="mailto:mikv.apps@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>mikv.apps@gmail.com</a>
+      <p class="texte">Donnez-moi le nom de votre commerce, votre métier et votre ville. Je regarde votre commerce et je vous réponds par email.</p>
     </div>
     <form id="demande" novalidate>
       <h3 class="f-titre">Recevoir ma maquette gratuite</h3>
+      <label for="f-commerce">Nom de votre commerce<input id="f-commerce" name="commerce" autocomplete="organization" required></label>
       <div class="duo">
-        <label for="f-commerce">Nom de votre commerce<input id="f-commerce" name="commerce" autocomplete="organization" required></label>
         <label for="f-metier">Votre métier<input id="f-metier" name="metier" placeholder="Vigneron, couvreur, gîte…" required></label>
+        <label for="f-ville">Ville<input id="f-ville" name="ville" autocomplete="address-level2" required></label>
       </div>
       <fieldset class="choix-f">
         <legend>Où en êtes-vous ?</legend>
@@ -549,6 +549,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       </details>
       <ul class="gages"><li><svg aria-hidden="true"><use href="#ok"/></svg>Maquette gratuite</li><li><svg aria-hidden="true"><use href="#ok"/></svg>Sans engagement</li></ul>
       <button class="bouton" type="submit"><svg aria-hidden="true"><use href="#mail"/></svg>Envoyer ma demande</button>
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p id="retour" role="status"></p>
     </form>
   </div>
@@ -563,22 +564,44 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 </footer>
 
 <script>
-/* Le formulaire prépare un email dans la messagerie du visiteur : aucun serveur ne reçoit les données. */
+/* Le formulaire envoie la demande par Web3Forms, qui la transmet par email à mikv.
+   Sans clé, ou si l'envoi échoue, il prépare l'email dans la messagerie du visiteur. */
+var CLE_WEB3FORMS = "53d696b9-bcdf-4f86-b272-11ce660275af";
 document.getElementById("demande").addEventListener("submit", function (e) {
   e.preventDefault();
+  var form = this;
   var v = function (id) { return document.getElementById(id).value.trim(); };
   var retour = document.getElementById("retour");
-  if (!v("f-commerce") || !v("f-metier") || !v("f-nom") || !v("f-mail")) {
-    retour.textContent = "Indiquez le nom du commerce, votre métier, votre nom et votre email.";
+  var bouton = form.querySelector("button[type=submit]");
+  if (!v("f-commerce") || !v("f-metier") || !v("f-ville") || !v("f-nom") || !v("f-mail")) {
+    retour.textContent = "Indiquez le nom du commerce, votre métier, la ville, votre nom et votre email.";
     return;
   }
   var besoins = Array.prototype.map.call(document.querySelectorAll("#demande input[name=besoin]:checked"), function (c) { return c.value; });
-  var corps = "Commerce : " + v("f-commerce") + "\nMétier : " + v("f-metier") + "\nNom : " + v("f-nom") +
+  var sujet = "Demande de maquette : " + v("f-commerce") + " (" + v("f-ville") + ")";
+  var corps = "Commerce : " + v("f-commerce") + "\nMétier : " + v("f-metier") + "\nVille : " + v("f-ville") + "\nNom : " + v("f-nom") +
     "\nPour me joindre : " + [v("f-mail"), v("f-tel")].filter(Boolean).join(" / ") + "\nSituation : " + (besoins.join(", ") || "non précisée") + (v("f-msg") ? "\n\n" + v("f-msg") : "");
-  var lien = document.createElement("a");
-  lien.href = "mailto:mikv.apps@gmail.com?subject=" + encodeURIComponent("Demande de maquette : " + v("f-commerce")) + "&body=" + encodeURIComponent(corps);
-  lien.click();
-  retour.textContent = "Votre messagerie s'ouvre avec la demande prête : il ne reste qu'à l'envoyer.";
+  function messagerie() {
+    var lien = document.createElement("a");
+    lien.href = "mailto:mikv.apps@gmail.com?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
+    lien.click();
+    retour.textContent = "Votre messagerie s'ouvre avec la demande prête : il ne reste qu'à l'envoyer.";
+  }
+  if (!CLE_WEB3FORMS || !window.fetch) { messagerie(); return; }
+  if (form.querySelector("[name=botcheck]").checked) return;
+  bouton.disabled = true;
+  retour.textContent = "Envoi en cours…";
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ access_key: CLE_WEB3FORMS, subject: sujet, from_name: "Site mikv", replyto: v("f-mail"), message: corps })
+  }).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d.success) throw new Error(d.message);
+    form.reset();
+    retour.textContent = "Merci, votre demande est bien partie. Je vous réponds par email.";
+  }).catch(function () {
+    messagerie();
+  }).then(function () { bouton.disabled = false; });
 });
 
 /* Menu toujours visible : il prend un fond sombre dès qu'on quitte le haut de page. */
