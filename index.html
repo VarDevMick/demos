@@ -167,7 +167,8 @@ h2{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.08}
 .ex .leg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px 0}
 .ex .leg b{display:block;font:800 18px/1.2 var(--titre)}
 .ex .leg span{font-size:14.5px;color:var(--gris)}
-.ex .voir{flex:none;font:700 14.5px/1 var(--titre);color:var(--corail-fonce);white-space:nowrap}
+.ex>a{display:block}
+.ex .voir{text-decoration:none;flex:none;font:700 14.5px/1 var(--titre);color:var(--corail-fonce);white-space:nowrap}
 .fictif{font-size:14.5px;color:var(--gris);margin-top:20px}
 
 /* Étapes */
@@ -398,33 +399,33 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   <div class="cadre">
     <div class="tete">
       <h2>Des sites sur mesure, <em>faits par une seule personne.</em></h2>
-      <p>Sites de démonstration, pour des commerces fictifs.</p>
+      <p>Cliquez sur un site pour le visiter.</p>
     </div>
     <div class="exemples">
       <figure class="ex grand">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="captures/champagne.jpg" alt="Aperçu du site de démonstration : maison de champagne" loading="lazy" width="1000" height="625">
-        <figcaption class="leg"><div><b>Maison de champagne</b><span>Cuvées, visites de cave, histoire de la maison</span></div></figcaption>
+        <a href="https://demo.mikv.io/champagne-qhmpbx/" target="_blank" rel="noopener"><img src="captures/champagne.jpg" alt="Aperçu du site de démonstration : maison de champagne" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Maison de champagne</b><span>Cuvées, visites de cave, histoire de la maison</span></div><a class="voir" href="https://demo.mikv.io/champagne-qhmpbx/" target="_blank" rel="noopener">Visiter</a></figcaption>
       </figure>
       <figure class="ex">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="captures/couvreur.jpg" alt="Aperçu du site de démonstration : couvreur" loading="lazy" width="1000" height="625">
-        <figcaption class="leg"><div><b>Couvreur</b><span>Prestations, chantiers, demande de devis</span></div></figcaption>
+        <a href="https://demo.mikv.io/couvreur-ykky5j/" target="_blank" rel="noopener"><img src="captures/couvreur.jpg" alt="Aperçu du site de démonstration : couvreur" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Couvreur</b><span>Prestations, chantiers, demande de devis</span></div><a class="voir" href="https://demo.mikv.io/couvreur-ykky5j/" target="_blank" rel="noopener">Visiter</a></figcaption>
       </figure>
       <figure class="ex">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="captures/chambres.jpg" alt="Aperçu du site de démonstration : chambres d'hôtes" loading="lazy" width="1000" height="625">
-        <figcaption class="leg"><div><b>Chambres d'hôtes</b><span>Chambres, tarifs, demande de réservation</span></div></figcaption>
+        <a href="https://demo.mikv.io/chambres-qf7hsc/" target="_blank" rel="noopener"><img src="captures/chambres.jpg" alt="Aperçu du site de démonstration : chambres d'hôtes" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Chambres d'hôtes</b><span>Chambres, tarifs, demande de réservation</span></div><a class="voir" href="https://demo.mikv.io/chambres-qf7hsc/" target="_blank" rel="noopener">Visiter</a></figcaption>
       </figure>
       <figure class="ex">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="captures/garage.jpg" alt="Aperçu du site de démonstration : garage" loading="lazy" width="1000" height="625">
-        <figcaption class="leg"><div><b>Garage</b><span>Prestations, horaires, prise de rendez-vous</span></div></figcaption>
+        <a href="https://demo.mikv.io/garage-6fukxj/" target="_blank" rel="noopener"><img src="captures/garage.jpg" alt="Aperçu du site de démonstration : garage" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Garage</b><span>Prestations, horaires, prise de rendez-vous</span></div><a class="voir" href="https://demo.mikv.io/garage-6fukxj/" target="_blank" rel="noopener">Visiter</a></figcaption>
       </figure>
       <figure class="ex">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="captures/paysagiste.jpg" alt="Aperçu du site de démonstration : paysagiste" loading="lazy" width="1000" height="625">
-        <figcaption class="leg"><div><b>Paysagiste</b><span>Réalisations, zone d'intervention, devis</span></div></figcaption>
+        <a href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener"><img src="captures/paysagiste.jpg" alt="Aperçu du site de démonstration : paysagiste" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Paysagiste</b><span>Réalisations, zone d'intervention, devis</span></div><a class="voir" href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener">Visiter</a></figcaption>
       </figure>
     </div>
     <div class="signature">
@@ -482,7 +483,6 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Bouton d'appel direct</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Petites modifications incluses</li>
         </ul>
-        <a class="bouton" href="mailto:mikv.apps@gmail.com?subject=Formule%20Essentiel">Choisir l'Essentiel</a>
       </article>
       <article class="offre phare">
         <span class="conseil">Le plus complet</span>
@@ -496,7 +496,6 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Bilan mensuel des visites</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Modifications prioritaires</li>
         </ul>
-        <a class="bouton" href="mailto:mikv.apps@gmail.com?subject=Formule%20Pro">Choisir le Pro</a>
       </article>
       <article class="offre mesure">
         <h3>Options</h3>
@@ -506,7 +505,6 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Réservation avec paiement</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Site en plusieurs langues</li>
         </ul>
-        <a class="bouton" href="mailto:mikv.apps@gmail.com?subject=Projet%20sur%20mesure">Parler de mon projet</a>
       </article>
     </div>
     <div class="note">

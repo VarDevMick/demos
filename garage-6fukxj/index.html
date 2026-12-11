@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo site garage</title>
+<meta name="claude:search" content="Démonstration d'un site vitrine pour un garage automobile indépendant. Garage fictif : Garage Vauclin. Style moderne et chaleureux, esprit atelier mécanique : grande photo d'atelier, prestations, déroulé d'une réparation, forfaits, avis clients, prise de rendez-vous avec plaque d'immatriculation, horaires et accès.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Idée : l'atelier d'un garage de village, propre et accueillant.
+   Lettres de plaque et d'enseigne (Barlow Condensed), papier chaud, brun d'huile,
+   un orange de pont élévateur en seul accent. La plaque d'immatriculation
+   sert de fil rouge : c'est par elle qu'on prend rendez-vous. */
+:root{
+  color-scheme: light;
+  --papier:#f1f2f4;
+  --carton:#e3e5e9;
+  --blanc:#ffffff;
+  --cambouis:#211c18;
+  --brun:#3a312a;
+  --gris:#6f655b;
+  --trait:#d3d6db;
+  --pont:#d8501c;
+  --pont-fonce:#b23f12;
+  --titre:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --texte:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--papier);color:var(--cambouis);font:400 17px/1.6 var(--texte)}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--pont);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:28px}
+h1,h2,h3{font-family:var(--titre);font-weight:700;text-transform:uppercase;margin:0;line-height:.96;letter-spacing:.005em;text-wrap:balance}
+p{margin:0 0 14px;max-width:36em}
+.sur{display:flex;align-items:center;gap:12px;font:600 14px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:var(--pont-fonce);margin-bottom:18px}
+.sur::before{content:"";width:34px;height:3px;background:var(--pont)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:17px 24px;border-radius:6px;background:var(--pont);color:#fff;border:2px solid var(--pont);cursor:pointer}
+.btn:hover{background:var(--pont-fonce);border-color:var(--pont-fonce)}
+.btn.creux{background:transparent;color:inherit;border-color:currentColor}
+.btn.creux:hover{background:var(--cambouis);color:var(--papier);border-color:var(--cambouis)}
+
+
+.demo-barre{position:sticky;top:0;z-index:8;height:46px;display:flex;align-items:center;justify-content:center;gap:14px;background:#141412;color:#d5cfc2;font:400 12.5px/1.2 var(--texte);letter-spacing:.02em;padding:0 12px}
+.demo-barre .quoi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bascule{display:flex;flex:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px}
+.bascule button{font:500 12.5px/1 var(--texte);letter-spacing:.05em;color:#fff;background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.bascule button[aria-pressed=true]{background:#fff;color:#141412}
+body[data-formule=essentiel] .pro{display:none!important}
+body[data-formule=pro] .ess{display:none!important}
+body[data-formule=pro] [data-page]:not(.actif){display:none!important}
+nav a[aria-current]{border-color:var(--pont)}
+.portes{padding-block:clamp(50px,7vw,90px) 0}
+.portes .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.porte{position:relative;display:block;color:#fff;text-decoration:none;overflow:hidden;border-radius:8px;background:var(--cambouis)}
+.porte img{width:100%;aspect-ratio:4/3;object-fit:cover;opacity:.62;transition:transform .5s,opacity .3s}
+.porte:hover img{transform:scale(1.04);opacity:.45}
+.porte span{position:absolute;left:22px;right:22px;bottom:20px;font:700 34px/1 var(--titre);text-transform:uppercase}
+.porte small{display:block;margin-top:8px;font:600 15px/1 var(--titre);letter-spacing:.14em;color:#f2b08f}
+.galerie{padding-top:0;background:var(--cambouis)}
+.galerie .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.galerie img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.appel{text-align:center}
+.appel .wrap{display:grid;justify-items:center}
+.appel p{margin-inline:auto}
+
+header{position:sticky;top:46px;z-index:6;background:rgba(245,240,232,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+header .wrap{display:flex;align-items:center;gap:28px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font:700 25px/1 var(--titre);letter-spacing:.04em;text-transform:uppercase}
+.logo small{display:block;font:500 11.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:4px}
+nav{display:flex;gap:24px}
+nav a{font:600 16px/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--pont)}
+header .btn{padding:12px 18px;font-size:16px}
+
+.haut{position:relative;color:#fff;background:var(--cambouis);overflow:hidden}
+.haut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.haut::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,28,24,.94) 0%,rgba(33,28,24,.78) 42%,rgba(33,28,24,.15) 100%)}
+.haut .wrap{position:relative;z-index:1;padding-block:clamp(72px,11vw,150px) clamp(60px,8vw,110px)}
+.haut .sur{color:#f2b08f}
+h1{font-size:clamp(58px,9.4vw,136px);max-width:8.5em}
+h1 span{color:var(--pont)}
+.haut p{font-size:clamp(18px,1.7vw,21px);max-width:28em;margin:26px 0 32px;color:#e9ebee}
+.haut .actions{display:flex;gap:14px;flex-wrap:wrap}
+.haut .btn.creux:hover{background:#fff;color:var(--cambouis);border-color:#fff}
+.preuves{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.2)}
+.preuves .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:0}
+.preuves div{padding:22px 20px 24px 0;border-right:1px solid rgba(255,255,255,.2);margin-right:20px}
+.preuves div:last-child{border-right:0;margin-right:0}
+.preuves b{display:block;font:700 34px/1 var(--titre);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.preuves span{font-size:14px;color:#d9cfc0}
+
+section{padding-block:clamp(70px,9vw,124px)}
+h2{font-size:clamp(42px,5.6vw,76px);margin-bottom:22px}
+.tete{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:46px}
+.tete p{margin:0 0 8px;color:var(--brun)}
+
+.prestas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--cambouis);border-left:1px solid var(--trait)}
+.presta{padding:30px 28px 32px;border-right:1px solid var(--trait);border-bottom:1px solid var(--trait);background:var(--blanc);transition:background .2s}
+.presta:hover{background:#f6f7f9}
+.presta svg{width:42px;height:42px;color:var(--pont);margin-bottom:20px}
+.presta h3{font-size:29px;margin-bottom:10px}
+.presta p{font-size:15.5px;color:var(--brun);margin-bottom:16px}
+.presta .des{font:600 15px/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.presta .des b{font:700 24px/1 var(--titre);color:var(--cambouis);letter-spacing:.02em;margin-left:6px;font-variant-numeric:tabular-nums}
+
+.atelier{background:var(--cambouis);color:var(--papier)}
+.atelier .sur{color:#f2b08f}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:8px}
+.photo figcaption{position:absolute;left:-14px;bottom:26px;background:var(--pont);color:#fff;font:600 16px/1.2 var(--titre);letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;border-radius:4px}
+figure{margin:0}
+.atelier p{color:#dcdfe4}
+.promesses{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.2)}
+.promesses li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.promesses svg{width:26px;height:26px;color:var(--pont);margin-top:2px}
+.promesses b{display:block;font:600 21px/1.15 var(--titre);letter-spacing:.05em;text-transform:uppercase}
+.promesses span{font-size:15.5px;color:#d9cfc0}
+
+.etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:e;list-style:none;margin:0;padding:0;border-top:2px solid var(--cambouis)}
+.etapes li{counter-increment:e;padding:26px 26px 0 0;position:relative}
+.etapes li::before{content:"0" counter(e);display:block;font:700 64px/1 var(--titre);color:var(--pont);margin-bottom:14px;font-variant-numeric:tabular-nums}
+.etapes h3{font-size:26px;margin-bottom:8px}
+.etapes p{font-size:15.5px;color:var(--brun);margin:0}
+
+.forfaits{background:var(--carton)}
+.grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
+table{width:100%;border-collapse:collapse;background:var(--blanc);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:17px 20px;border-bottom:1px solid var(--trait);vertical-align:baseline}
+tr:last-child td{border-bottom:0}
+thead th{font:600 14px/1 var(--titre);letter-spacing:.16em;text-transform:uppercase;color:var(--gris);background:var(--blanc)}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+td b{font:700 25px/1 var(--titre);font-variant-numeric:tabular-nums}
+td small{display:block;font-size:14px;color:var(--gris)}
+.note{font-size:14px;color:var(--gris);margin-top:14px}
+.forfaits img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:22px}
+
+.avis{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(30px,5vw,70px);align-items:start}
+.score b{display:block;font:700 clamp(96px,12vw,150px)/.85 var(--titre);font-variant-numeric:tabular-nums}
+.score .et{color:var(--pont);letter-spacing:.14em;font-size:22px;margin:12px 0 4px}
+.score span{color:var(--gris);font-size:15px}
+.carrousel{min-width:0}
+.piste{display:flex;gap:18px;overflow-x:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.piste::-webkit-scrollbar{display:none}
+.avis-carte{flex:0 0 min(340px,82%);scroll-snap-align:start;display:grid;gap:14px;align-content:space-between;background:var(--blanc);border:1px solid var(--trait);border-radius:8px;padding:24px 22px;text-decoration:none;transition:border-color .2s}
+.avis-carte:hover{border-color:var(--pont)}
+.avis-carte .et{color:var(--pont);letter-spacing:.12em;font-size:17px}
+.avis-carte p{margin:0;font-size:16.5px}
+.avis-carte .qui{font:600 15px/1.3 var(--titre);letter-spacing:.1em;text-transform:uppercase}
+.avis-carte small{display:block;font:500 12.5px/1.4 var(--texte);letter-spacing:.02em;text-transform:none;color:var(--gris)}
+.commandes{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.commandes button{width:46px;height:46px;border-radius:50%;border:2px solid var(--cambouis);background:transparent;color:var(--cambouis);display:grid;place-items:center;cursor:pointer}
+.commandes button:hover:not(:disabled){background:var(--cambouis);color:var(--papier)}
+.commandes button:disabled{opacity:.3;cursor:default}
+.commandes a{margin-left:auto;font:600 16px/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;text-underline-offset:5px}
+blockquote{margin:0;background:var(--blanc);border:1px solid var(--trait);border-radius:8px;padding:24px 22px;display:grid;gap:16px;align-content:space-between}
+blockquote p{margin:0;font-size:16.5px}
+blockquote footer{font:600 15px/1.3 var(--titre);letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+
+.rdv{background:var(--pont);color:#fff}
+.rdv .sur{color:#fff}.rdv .sur::before{background:#fff}
+.rdv .duo{align-items:start}
+.rdv p{color:#ffe9dd}
+.rdv .tel{display:inline-block;font:700 clamp(44px,5.4vw,70px)/1 var(--titre);text-decoration:none;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+form{background:var(--blanc);color:var(--cambouis);border-radius:10px;padding:28px;display:grid;gap:18px;box-shadow:0 24px 50px -24px rgba(33,28,24,.6)}
+label{display:grid;gap:7px;font:600 14px/1 var(--titre);letter-spacing:.14em;text-transform:uppercase;color:var(--brun)}
+input,select{font:500 17px/1.2 var(--texte);color:var(--cambouis);background:#fff;border:1.5px solid var(--trait);border-radius:6px;padding:14px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--pont);box-shadow:0 0 0 3px rgba(216,80,28,.2)}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.plaque{display:grid;grid-template-columns:44px minmax(0,1fr) 30px;border:2.5px solid var(--cambouis);border-radius:8px;overflow:hidden;background:#fff}
+.plaque i{background:#1d3f8f;color:#fff;font:700 15px/1 var(--titre);font-style:normal;display:grid;place-items:end center;padding-bottom:8px}
+.plaque i:last-child{background:#1d3f8f}
+.plaque input{border:0;border-radius:0;text-align:center;font:700 34px/1 var(--titre);letter-spacing:.12em;text-transform:uppercase;padding:10px 6px;box-shadow:none}
+.plaque:focus-within{border-color:var(--pont);box-shadow:0 0 0 3px rgba(216,80,28,.25)}
+form .btn{justify-content:center;width:100%}
+.retour{margin:0;font-size:15px;min-height:1.5em;color:var(--pont-fonce);font-weight:600}
+
+.acces{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px)}
+dl{margin:0;border-top:2px solid var(--cambouis)}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--trait)}
+dt{font-weight:500}
+dd{margin:0;font-variant-numeric:tabular-nums;color:var(--brun)}
+dl .ferme dd{color:var(--gris)}
+address{font-style:normal;font:600 clamp(28px,3vw,38px)/1.1 var(--titre);text-transform:uppercase;letter-spacing:.02em;margin-bottom:16px}
+.acces ul{margin:0 0 26px;padding:0;list-style:none}
+.acces li{padding:8px 0 8px 22px;position:relative;color:var(--brun)}
+.acces li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:3px;background:var(--pont)}
+
+body>footer{background:var(--cambouis);color:#b9ad9c;padding:44px 0 110px;font-size:14px}
+body>footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+body>footer p{margin:0;max-width:none}
+
+.barre{display:none}
+@media (max-width:900px){
+  nav,header .btn{display:none}
+  .preuves .wrap{grid-template-columns:1fr 1fr}
+  .preuves div:nth-child(2){border-right:0;margin-right:0}
+  .preuves div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.2)}
+  .tete,.duo,.grille,.avis,.acces{grid-template-columns:minmax(0,1fr)}
+  .tete{gap:8px;margin-bottom:32px}
+  .prestas{grid-template-columns:minmax(0,1fr)}
+  .portes .wrap{grid-template-columns:minmax(0,1fr)}
+  .porte img{aspect-ratio:16/9}
+  .galerie .wrap{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:1fr 1fr;row-gap:10px}
+  .photo figcaption{left:10px}
+  .haut::after{background:linear-gradient(180deg,rgba(33,28,24,.82),rgba(33,28,24,.7))}
+  .barre{display:grid;grid-template-columns:1fr 1fr;position:fixed;z-index:7;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--cambouis)}
+  .barre a{font:600 17px/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;text-align:center;padding:19px 8px;color:#fff}
+  .barre a.fort{background:var(--pont)}
+}
+@media (max-width:480px){.etapes{grid-template-columns:1fr}.deux{grid-template-columns:1fr}th,td{padding:14px 14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.presta{transition:none}}
+/* Finitions, accueil Pro enrichi, pied de page */
+.btn{transition:background .15s,border-color .15s,color .15s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none}
+.portes{padding-bottom:clamp(50px,7vw,90px)}
+.porte::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,rgba(33,28,24,0),rgba(33,28,24,.9));pointer-events:none}
+.porte span{z-index:1}
+.porte span::before{content:"";float:right;width:28px;height:28px;margin-top:2px;background:var(--pont);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s}
+.porte:hover span::before{transform:translateX(6px)}
+.piste{padding-top:5px;margin-top:-5px}
+.avis-carte{transition:border-color .2s,transform .2s,box-shadow .2s}
+.avis-carte:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(33,28,24,.55)}
+.galerie img{transition:filter .3s}
+.galerie img:hover{filter:brightness(1.12)}
+.atelier .btn.creux{margin-top:28px}
+.atelier .btn.creux:hover{background:#fff;color:var(--cambouis);border-color:#fff}
+.bandeau{position:relative;color:#fff;background:var(--cambouis);overflow:hidden}
+.bandeau>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bandeau::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(33,28,24,.96) 0%,rgba(33,28,24,.86) 55%,rgba(33,28,24,.55) 100%)}
+.bandeau .wrap{position:relative;z-index:1}
+.bandeau .sur{color:#f2b08f}
+.bandeau h2{max-width:11em}
+.bandeau p{color:#e9ebee;font-size:19px;margin-bottom:28px}
+.bandeau .actions{display:flex;gap:14px;flex-wrap:wrap}
+.bandeau .btn.creux:hover{background:#fff;color:var(--cambouis);border-color:#fff}
+body>footer{padding-top:64px;font-size:15px;line-height:1.55}
+
+body>footer .pied{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+body>footer .logo{margin:0 0 16px}
+body>footer p{margin:0 0 10px}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pied a{text-decoration:none}
+body>footer .pied-bas{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;margin-top:44px;padding-top:22px;font-size:13.5px}
+body>footer .pied-bas p{margin:0}
+@media (max-width:900px){body>footer .pied{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 24px}.pied-nom{grid-column:1/-1}}
+@media (max-width:560px){body>footer .pied{grid-template-columns:minmax(0,1fr)}}
+
+body>footer .logo{color:#fff}
+body>footer .logo small{color:#b9ad9c}
+.pied-titre{font:600 14px/1 var(--titre);letter-spacing:.2em;text-transform:uppercase;color:#f2b08f;margin:6px 0 16px!important}
+.pied ul a{color:#e9ebee}
+.pied ul a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--pont);text-decoration-thickness:2px;text-underline-offset:5px}
+.pied-tel{display:inline-block;font:700 30px/1 var(--titre);color:#fff;margin-top:4px;font-variant-numeric:tabular-nums}
+.pied-tel:hover{color:#f2b08f}
+.pied-lien{display:inline-block;font:600 16px/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;color:#fff;border-bottom:2px solid var(--pont);padding-bottom:5px;margin-top:6px}
+.pied-lien:hover{color:#f2b08f}
+body>footer .pied-bas{border-top:1px solid rgba(255,255,255,.16)}
+@media (min-width:901px){body>footer{padding-bottom:36px}}
+@media (max-width:900px){.bandeau::after{background:rgba(33,28,24,.88)}}
+@media (prefers-reduced-motion:reduce){.btn,.avis-carte,.porte img,.porte span::before,.galerie img{transition:none}.btn:hover,.avis-carte:hover,.porte:hover img,.porte:hover span::before{transform:none}}
+
+/* Démo : comparer les formules, pastilles « + Pro » */
+.comparer-ouvrir{flex:none;font:500 12.5px/1 var(--texte);letter-spacing:.05em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 14px;cursor:pointer}
+.comparer-ouvrir:hover{background:rgba(255,255,255,.16)}
+.comparer{--c-fond:var(--blanc);--c-texte:var(--cambouis);--c-accent:var(--pont);--c-trait:var(--trait);--c-rayon:8px;width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:var(--c-rayon);background:var(--c-fond);color:var(--c-texte);overflow-x:hidden;overflow-y:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.comparer::backdrop{background:rgba(10,10,10,.62)}
+.comparer-in{padding:clamp(20px,3.4vw,34px)}
+.comparer-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.comparer-sur{font:600 11.5px/1.3 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--c-accent);margin:0 0 8px;max-width:none}
+.comparer h2{font-size:clamp(24px,3.2vw,34px);line-height:1.08;margin:0;color:inherit}
+.comparer-fermer{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:999px;border:1px solid var(--c-trait);background:transparent;color:inherit;cursor:pointer}
+.comparer-fermer:hover{background:var(--c-texte);color:var(--c-fond)}
+.comparer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.comparer-col{position:relative;border:1px solid var(--c-trait);border-radius:var(--c-rayon);padding:24px 20px 20px;display:flex;flex-direction:column;min-width:0;background:transparent}
+.comparer-col[aria-current=true]{border-color:var(--c-accent);box-shadow:inset 0 0 0 1px var(--c-accent)}
+.comparer-col[aria-current=true]::after{content:"Formule affichée";position:absolute;top:-10px;left:16px;background:var(--c-accent);color:#fff;font:600 10.5px/1 var(--texte);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.comparer-nom{font:700 28px/1 var(--titre);margin:0 0 8px;max-width:none;color:inherit;text-transform:uppercase;letter-spacing:.03em;font-size:32px}
+.comparer-slogan{margin:0 0 14px;font:400 15px/1.4 var(--texte);opacity:.8;max-width:none;color:inherit}
+.comparer-prix{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--c-trait);font:400 15px/1.3 var(--texte);max-width:none;color:inherit}
+.comparer-prix b{font:700 30px/1 var(--titre);margin-right:6px;font-variant-numeric:tabular-nums}
+.comparer-col ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font:400 15px/1.4 var(--texte)}
+.comparer-col li{position:relative;padding:0 0 0 24px;margin:0;border:0;display:block;background:none}
+.comparer-col li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2px solid var(--c-accent);border-bottom:2px solid var(--c-accent);transform:rotate(-45deg)}
+.comparer-col li.tout{padding-left:0;font-weight:700}
+.comparer-col li.tout::before{display:none}
+.comparer-choix{margin-top:auto;align-self:flex-start;font-size:15px;padding:14px 20px}
+.comparer-note{margin:18px 0 0;font:400 13px/1.5 var(--texte);opacity:.72;max-width:none;color:inherit}
+body[data-formule=essentiel] .presta{display:flex;align-items:center;gap:16px;padding:20px 24px}
+body[data-formule=essentiel] .presta svg{flex:none;width:34px;height:34px;margin-bottom:0}
+body[data-formule=essentiel] .presta h3{font-size:25px;margin:0}
+.prestas-note{margin:22px 0 0;font-size:16.5px;color:var(--brun);max-width:none}
+.prestas-note a{color:var(--pont-fonce);font-weight:600}
+main section.pro{position:relative}
+.pastille-pro{position:absolute;top:12px;right:12px;z-index:5;font:600 10.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;background:#141412;color:#fff;padding:6px 10px;border-radius:999px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+@media (max-width:640px){.comparer-cols{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media (max-width:520px){.demo-barre{gap:8px;padding:0 8px}.bascule button{padding:8px 10px}.comparer-ouvrir{padding:9px 10px}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<!-- mesure d'audience sans cookies -->
+<script>
+(function(){
+  if(!/(^|\.)mikv\.io$/.test(location.hostname)&&location.search.indexOf('ph_test')<0)return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing reset set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_BGk9wATHCg7ebWYEhffAf5fpjSEuUv3uKc8KnrVCZrAB',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_feature_flags:true});
+  posthog.register({demo:'garage',lien:'garage-6fukxj'});
+  function envoi(nom,p){try{posthog.capture(nom,p||{})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var c=e.target.closest?e.target:null;if(!c)return;
+    var a=c.closest('a[href]'),h=a?a.getAttribute('href'):'';
+    if(h.indexOf('tel:')===0)return envoi('clic_appeler');
+    if(h.indexOf('/maps/dir')>-1)return envoi('clic_itineraire');
+    if(h.indexOf('/maps/search')>-1)return envoi('clic_avis_google');
+    var b=c.closest('.bascule button');if(b)return envoi('formule_affichee',{formule:b.dataset.f});
+    if(c.closest('.btn-comparer,#ouvrir-comparer'))return envoi('comparer_ouvert');
+    var ch=c.closest('[data-choisir]');if(ch)return envoi('formule_affichee',{formule:ch.dataset.choisir,depuis:'comparer'});
+    if(c.closest('.plein-btn'))return envoi('plein_ecran');
+    var o=c.closest('.onglets button');if(o)return envoi('style_affiche',{style:o.textContent.trim()});
+  },true);
+  document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
+})();
+</script>
+</head>
+<body data-formule="essentiel">
+<div class="demo-barre"><span class="quoi">Démo, garage fictif · <span id="resume"></span></span><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div><button type="button" class="comparer-ouvrir" id="comparer-ouvrir" aria-haspopup="dialog">Comparer</button></div>
+<dialog class="comparer" id="comparer" aria-labelledby="comparer-titre"><div class="comparer-in">
+  <div class="comparer-tete">
+    <div><p class="comparer-sur">Démonstration · les deux formules</p><h2 id="comparer-titre">Ce que le Pro ajoute à l'Essentiel</h2></div>
+    <button type="button" class="comparer-fermer" aria-label="Fermer la comparaison"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="comparer-cols">
+    <article class="comparer-col" data-col="essentiel">
+      <p class="comparer-nom">Essentiel</p>
+      <p class="comparer-slogan">La vitrine : on vous trouve et on vous appelle.</p>
+      <p class="comparer-prix"><b>390 €</b>puis 29 €/mois</p>
+      <ul>
+        <li>Une seule page, adaptée au téléphone</li>
+        <li>Présentation du garage et quelques photos</li>
+        <li>Liste des prestations, sans les prix</li>
+        <li>Avis Google</li>
+        <li>Horaires, adresse, itinéraire</li>
+        <li>Contact par téléphone uniquement</li>
+        <li>1 modification par mois</li>
+      </ul>
+      <button type="button" class="btn creux comparer-choix" data-f="essentiel">Voir l'Essentiel</button>
+    </article>
+    <article class="comparer-col" data-col="pro">
+      <p class="comparer-nom">Pro</p>
+      <p class="comparer-slogan">Le site qui travaille pour vous, même atelier fermé.</p>
+      <p class="comparer-prix"><b>790 €</b>puis 49 €/mois</p>
+      <ul>
+        <li class="tout">Tout l'Essentiel, plus :</li>
+        <li>Prise de rendez-vous en ligne 24 h/24, avec la plaque, reçue par email</li>
+        <li>Forfaits avec les prix et détail de chaque prestation</li>
+        <li>Galerie de photos de l'atelier</li>
+        <li>5 pages, une par rubrique, pensées pour le référencement local</li>
+        <li>Modifications de contenu illimitées</li>
+      </ul>
+      <button type="button" class="btn comparer-choix" data-f="pro">Voir le Pro</button>
+    </article>
+  </div>
+  <p class="comparer-note">Prix de création du site, puis abonnement mensuel qui couvre le nom de domaine, l'hébergement et les modifications. Ce panneau fait partie de la démonstration, pas du site du garage. En formule Pro, la pastille « + Pro » signale ce qui s'ajoute.</p>
+</div></dialog>
+
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#haut">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#211c18"/><path d="M9 11l8.2 18h5.6L31 11h-5.4L20 24.4 14.4 11z" fill="#d8501c"/></svg>
+      <span><b>Garage Vauclin</b><small>Mécanique toutes marques</small></span>
+    </a>
+    <nav aria-label="Menu"><a href="#prestations">Prestations</a><a href="#atelier">L'atelier</a><a class="pro" href="#forfaits">Forfaits</a><a class="ess" href="#avis">Avis</a><a class="ess" href="#acces">Horaires</a><a class="pro" href="#rdv">Rendez-vous</a></nav>
+    <a class="btn pro" href="#rdv">Prendre rendez-vous</a><a class="btn ess" href="tel:+33353014782">Appeler</a>
+  </div>
+</header>
+
+<main>
+<div class="haut" id="haut" data-page="accueil">
+  <img src="atelier.jpg" alt="Un mécanicien penché sur un moteur, capot ouvert, dans l'atelier">
+  <div class="wrap">
+    <span class="sur">Garage indépendant · depuis 1987</span>
+    <h1>On répare.<br>On explique.<br><span>Vous repartez.</span></h1>
+    <p>Entretien, freins, pneus, diagnostic : votre voiture est suivie par les mêmes mécaniciens, et vous savez le prix avant qu'on touche à une vis.</p>
+    <div class="actions">
+      <a class="btn pro" href="#rdv">Prendre rendez-vous</a>
+      <a class="btn creux pro" href="tel:+33353014782">03 53 01 47 82</a>
+      <a class="btn ess" href="tel:+33353014782">Appeler le 03 53 01 47 82</a>
+      <a class="btn creux ess" href="#prestations">Voir les prestations</a>
+    </div>
+  </div>
+  <div class="preuves">
+    <div class="wrap">
+      <div><b>4,9 / 5</b><span>sur 212 avis Google</span></div>
+      <div><b>Toutes marques</b><span>essence, diesel, hybride</span></div>
+      <div><b>Devis gratuit</b><span>avant toute intervention</span></div>
+      <div><b>Véhicule de prêt</b><span>sur réservation</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="portes pro" data-page="accueil">
+  <div class="wrap">
+    <a class="porte" href="#prestations"><img src="moteur.jpg" alt="" loading="lazy"><span>Prestations<small>Tout ce qu'on fait</small></span></a>
+    <a class="porte" href="#forfaits"><img src="diagnostic.jpg" alt="" loading="lazy"><span>Forfaits<small>Les prix affichés</small></span></a>
+    <a class="porte" href="#atelier"><img src="equipe.jpg" alt="" loading="lazy"><span>L'atelier<small>L'équipe en photos</small></span></a>
+  </div>
+</section>
+
+<section class="atelier pro" data-page="accueil">
+  <div class="wrap duo">
+    <div>
+      <span class="sur">Nos engagements</span>
+      <h2>Vous savez le prix avant qu'on touche à une vis</h2>
+      <ul class="promesses">
+        <li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l6 6L22 6"/></svg><div><b>Le prix avant les travaux</b><span>Devis écrit, et un appel si on découvre autre chose en route.</span></div></li>
+        <li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l6 6L22 6"/></svg><div><b>Les pièces changées, on vous les montre</b><span>Vous voyez l'usure de vos yeux, on ne change que le nécessaire.</span></div></li>
+        <li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l6 6L22 6"/></svg><div><b>Pièces et main-d'œuvre garanties 2 ans</b><span>Partout en France, sur facture.</span></div></li>
+      </ul>
+      <a class="btn creux" href="#atelier">Découvrir l'atelier</a>
+    </div>
+    <figure class="photo">
+      <img src="outils.jpg" alt="Un coffret de douilles ouvert sur l'établi" loading="lazy">
+      <figcaption>Garantie 2 ans</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="prestations" data-page="prestations">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="sur">Prestations</span><h2>Ce qu'on fait tous les jours</h2></div>
+      <p>Du simple contrôle avant les vacances à la grosse réparation. Si ce n'est pas dans la liste, appelez : on vous dit tout de suite si on sait faire.</p>
+    </div>
+    <div class="prestas">
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5c6 8 10 13 10 19a10 10 0 01-20 0c0-6 4-11 10-19z"/><path d="M16 25a5 5 0 005 5"/></svg>
+        <h3>Entretien et vidange</h3>
+        <p class="pro">Révision selon le carnet du constructeur, huile, filtres, niveaux. Votre garantie est conservée.</p>
+        <span class="des pro">Dès <b>89 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="21" cy="21" r="15"/><circle cx="21" cy="21" r="5"/><path d="M21 6v4M21 32v4M6 21h4M32 21h4"/></svg>
+        <h3>Freinage</h3>
+        <p class="pro">Plaquettes, disques, liquide de frein. On vous montre les pièces usées avant de les changer.</p>
+        <span class="des pro">Dès <b>119 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="21" cy="21" r="16"/><circle cx="21" cy="21" r="8"/><path d="M21 5v8M21 29v8M5 21h8M29 21h8"/></svg>
+        <h3>Pneus et géométrie</h3>
+        <p class="pro">Montage, équilibrage, parallélisme. Pneus été, hiver et quatre saisons, gardiennage possible.</p>
+        <span class="des pro">Montage <b>15 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="32" height="22" rx="3"/><path d="M10 20h5l3-6 5 11 3-5h6M15 36h12"/></svg>
+        <h3>Diagnostic électronique</h3>
+        <p class="pro">Voyant allumé, panne qui va et vient : on branche la valise et on vous explique ce qu'elle dit.</p>
+        <span class="des pro">Forfait <b>49 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M21 4v34M6.3 12.5l29.4 17M6.3 29.5l29.4-17M21 10l-4-4M21 10l4-4M21 32l-4 4M21 32l4 4"/></svg>
+        <h3>Climatisation</h3>
+        <p class="pro">Recharge, recherche de fuite, nettoyage du circuit et changement du filtre d'habitacle.</p>
+        <span class="des pro">Dès <b>79 €</b></span>
+      </article>
+      <article class="presta">
+        <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h20l6 6v24H8z"/><path d="M14 22l5 5 9-10"/></svg>
+        <h3>Contrôle technique</h3>
+        <p class="pro">On vérifie la voiture avant, on l'emmène au centre et on gère la contre-visite s'il y en a une.</p>
+        <span class="des pro">Pré-contrôle <b>offert</b></span>
+      </article>
+    </div>
+    <p class="prestas-note ess">Un prix pour votre voiture ? Appelez le <a href="tel:+33353014782">03 53 01 47 82</a> : le devis est gratuit.</p>
+  </div>
+</section>
+
+<section class="atelier" id="atelier" data-page="atelier">
+  <div class="wrap duo">
+    <figure class="photo">
+      <img src="equipe.jpg" alt="Deux mécaniciens au travail devant les établis de l'atelier" loading="lazy">
+      <figcaption>3 mécaniciens · 4 ponts</figcaption>
+    </figure>
+    <div>
+      <span class="sur">L'atelier</span>
+      <h2>Un garage où l'on vous connaît</h2>
+      <p>Le garage a été ouvert en 1987 par Michel Vauclin. Son fils Thomas l'a repris en 2014 avec la même idée : un client doit comprendre ce qu'on fait à sa voiture.</p>
+      <ul class="promesses">
+        <li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l6 6L22 6"/></svg><div><b>Le prix avant les travaux</b><span>Devis écrit, et un appel si on découvre autre chose en route.</span></div></li>
+        <li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l6 6L22 6"/></svg><div><b>Les pièces changées, on vous les montre</b><span>Vous voyez l'usure de vos yeux, on ne change que le nécessaire.</span></div></li>
+        <li><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14l6 6L22 6"/></svg><div><b>Pièces et main-d'œuvre garanties 2 ans</b><span>Partout en France, sur facture.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="galerie pro" data-page="atelier" aria-label="Photos de l'atelier">
+  <div class="wrap">
+    <img src="atelier.jpg" alt="Un mécanicien devant un moteur" loading="lazy">
+    <img src="outils.jpg" alt="Coffret de douilles" loading="lazy">
+    <img src="moteur.jpg" alt="Intervention sur un moteur" loading="lazy">
+    <img src="diagnostic.jpg" alt="Valise de diagnostic" loading="lazy">
+  </div>
+</section>
+
+<section id="deroule" class="pro" data-page="prestations">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="sur">Comment ça se passe</span><h2>De l'appel aux clés rendues</h2></div>
+      <p>Pas de surprise au comptoir : chaque étape est annoncée.</p>
+    </div>
+    <ol class="etapes">
+      <li><h3>Vous appelez</h3><p>Ou vous réservez en ligne. On fixe un créneau, souvent dans la semaine.</p></li>
+      <li><h3>On regarde</h3><p>Diagnostic sur le pont, puis devis écrit avec le détail des pièces.</p></li>
+      <li><h3>Vous décidez</h3><p>Rien n'est commencé sans votre accord. Voiture de prêt si besoin.</p></li>
+      <li><h3>Vous repartez</h3><p>Voiture prête à l'heure dite, facture expliquée ligne par ligne.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="forfaits pro" id="forfaits" data-page="forfaits">
+  <div class="wrap grille">
+    <div>
+      <span class="sur">Forfaits</span>
+      <h2>Des prix affichés</h2>
+      <table>
+        <thead><tr><th>Prestation</th><th>Prix TTC</th></tr></thead>
+        <tbody>
+          <tr><td>Vidange et filtre à huile<small>Huile aux normes du constructeur</small></td><td><b>89 €</b></td></tr>
+          <tr><td>Révision complète<small>45 points de contrôle</small></td><td><b>189 €</b></td></tr>
+          <tr><td>Plaquettes de frein avant<small>Pièces et pose</small></td><td><b>119 €</b></td></tr>
+          <tr><td>Recharge de climatisation<small>Contrôle d'étanchéité compris</small></td><td><b>79 €</b></td></tr>
+          <tr><td>Diagnostic électronique<small>Déduit si on fait la réparation</small></td><td><b>49 €</b></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prix d'exemple pour une citadine. Le devis précis est gratuit.</p>
+    </div>
+    <div>
+      <img src="diagnostic.jpg" alt="Une valise de diagnostic branchée dans l'habitacle d'une voiture" loading="lazy">
+      <h3 style="font-size:30px;margin-bottom:10px">Taux horaire : 62 € TTC</h3>
+      <p>Affiché à l'accueil comme ici. Pour toute réparation hors forfait, vous recevez le nombre d'heures prévu et le prix de chaque pièce.</p>
+      <a class="btn creux" href="#rdv">Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<section id="avis" data-page="accueil">
+  <div class="wrap avis">
+    <div class="score">
+      <span class="sur">Avis clients</span>
+      <b>4,9</b>
+      <div class="et" aria-hidden="true">★★★★★</div>
+      <span>212 avis sur Google</span>
+    </div>
+<div class="carrousel" data-carrousel>
+      <div class="piste" tabindex="0" aria-label="Avis Google, faire défiler">
+        <a class="avis-carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Saint-Aur%C3%A8le"><span class="et" aria-hidden="true">★★★★★</span><p>« Voyant moteur allumé un vendredi. Pris le jour même, panne expliquée, facture conforme au devis. »</p><span class="qui">Sylvie R. · Clio<small>Avis Google</small></span></a>
+        <a class="avis-carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Saint-Aur%C3%A8le"><span class="et" aria-hidden="true">★★★★★</span><p>« Ils m'ont dit que mes disques pouvaient encore faire 10 000 km. Un garage qui ne pousse pas à la dépense. »</p><span class="qui">Karim B. · 308<small>Avis Google</small></span></a>
+        <a class="avis-carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Saint-Aur%C3%A8le"><span class="et" aria-hidden="true">★★★★★</span><p>« Toute la famille y va depuis vingt ans. Accueil simple et travail propre. »</p><span class="qui">Jean-Paul M. · Duster<small>Avis Google</small></span></a>
+        <a class="avis-carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Saint-Aur%C3%A8le"><span class="et" aria-hidden="true">★★★★★</span><p>« Voiture de prêt le temps de changer l'embrayage. Ils m'ont montré l'ancien disque, complètement usé. »</p><span class="qui">Nadia L. · Kangoo<small>Avis Google</small></span></a>
+        <a class="avis-carte" href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Saint-Aur%C3%A8le"><span class="et" aria-hidden="true">★★★★★</span><p>« Contrôle technique passé du premier coup après leur vérification. Rien à redire sur le prix. »</p><span class="qui">Thierry D. · C3<small>Avis Google</small></span></a>
+      </div>
+      <div class="commandes"><button type="button" data-dir="-1" aria-label="Avis précédent"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-dir="1" aria-label="Avis suivant"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><a href="https://www.google.com/maps/search/?api=1&query=Garage+Vauclin+Saint-Aur%C3%A8le">Voir les 212 avis sur Google</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="bandeau pro" data-page="accueil">
+  <img src="moteur.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="sur">Rendez-vous</span>
+    <h2>Donnez-nous votre plaque, on s'occupe du reste</h2>
+    <p>Réponse dans la journée. Du lundi au vendredi, 8 h à 18 h 30. Le samedi, 8 h à 12 h.</p>
+    <div class="actions">
+      <a class="btn" href="#rdv">Prendre rendez-vous</a>
+      <a class="btn creux" href="tel:+33353014782">03 53 01 47 82</a>
+    </div>
+  </div>
+</section>
+
+<section class="rdv appel ess" id="appel">
+  <div class="wrap">
+    <span class="sur">Rendez-vous</span>
+    <h2>Un coup de fil et c'est réglé</h2>
+    <a class="tel" href="tel:+33353014782">03 53 01 47 82</a>
+    <p>Du lundi au vendredi, 8 h à 18 h 30. Le samedi, 8 h à 12 h.</p>
+  </div>
+</section>
+
+<section class="rdv pro" id="rdv" data-page="rdv">
+  <div class="wrap duo">
+    <div>
+      <span class="sur">Rendez-vous</span>
+      <h2>Donnez-nous votre plaque, on s'occupe du reste</h2>
+      <p>Avec l'immatriculation, on retrouve le modèle exact et les bonnes pièces avant votre arrivée. Réponse dans la journée.</p>
+      <p style="margin-bottom:0">Plus simple par téléphone ?</p>
+      <a class="tel" href="tel:+33353014782">03 53 01 47 82</a>
+      <p>Du lundi au vendredi, 8 h à 18 h 30.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Votre plaque
+        <span class="plaque"><i>F</i><input id="plaque" name="plaque" inputmode="text" autocomplete="off" placeholder="AB-123-CD" maxlength="9" aria-label="Plaque d'immatriculation"><i>51</i></span>
+      </label>
+      <label>Votre besoin
+        <select name="besoin">
+          <option>Entretien, vidange</option><option>Freins</option><option>Pneus</option><option>Voyant allumé, panne</option><option>Climatisation</option><option>Contrôle technique</option><option>Autre, je ne sais pas</option>
+        </select>
+      </label>
+      <div class="deux">
+        <label>Votre nom<input name="nom" autocomplete="name" required></label>
+        <label>Téléphone<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      </div>
+      <button class="btn" type="submit">Être rappelé</button>
+      <p class="retour" id="retour" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="acces" data-page="rdv">
+  <div class="wrap acces">
+    <div>
+      <span class="sur">Horaires</span>
+      <h2>Ouvert six jours</h2>
+      <dl>
+        <div><dt>Lundi au vendredi</dt><dd>8 h – 12 h · 13 h 30 – 18 h 30</dd></div>
+        <div><dt>Samedi</dt><dd>8 h – 12 h</dd></div>
+        <div class="ferme"><dt>Dimanche</dt><dd>Fermé</dd></div>
+      </dl>
+    </div>
+    <div>
+      <span class="sur">Nous trouver</span>
+      <address>12 rue de Reims<br>51990 Saint-Aurèle</address>
+      <ul>
+        <li>À 15 minutes de Reims, sortie Tinqueux</li>
+        <li>Parking clients devant l'atelier</li>
+        <li>Dépôt des clés possible dès 7 h 30</li>
+      </ul>
+      <a class="btn creux" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap pied">
+    <div class="pied-nom">
+      <a class="logo" href="#haut"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#211c18"/><path d="M9 11l8.2 18h5.6L31 11h-5.4L20 24.4 14.4 11z" fill="#d8501c"/></svg><span><b>Garage Vauclin</b><small>Mécanique toutes marques</small></span></a>
+      <p>Garage indépendant depuis 1987. Entretien, freins, pneus, diagnostic : le prix est annoncé avant les travaux.</p>
+    </div>
+    <div>
+      <p class="pied-titre">Nous trouver</p>
+      <p>12 rue de Reims<br>51990 Saint-Aurèle</p>
+      <p>À 15 minutes de Reims, parking clients devant l'atelier.</p>
+      <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+    </div>
+    <div>
+      <p class="pied-titre">Horaires</p>
+      <p>Lundi au vendredi<br>8 h – 12 h · 13 h 30 – 18 h 30</p>
+      <p>Samedi, 8 h – 12 h<br>Dimanche, fermé</p>
+      <a class="pied-tel" href="tel:+33353014782">03 53 01 47 82</a>
+    </div>
+    <div>
+      <p class="pied-titre">Le site</p>
+      <ul>
+        <li><a href="#prestations">Prestations</a></li>
+        <li><a href="#atelier">L'atelier</a></li>
+        <li class="pro"><a href="#forfaits">Forfaits</a></li>
+        <li><a href="#avis">Avis clients</a></li>
+        <li class="pro"><a href="#rdv">Rendez-vous</a></li>
+        <li><a href="#acces">Horaires et accès</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap pied-bas">
+    <p>Site de démonstration : garage fictif, ce garage n'existe pas.</p>
+    <p>Photos : Pexels.</p>
+  </div>
+</footer>
+
+<div class="barre"><a class="pro fort" href="#rdv">Rendez-vous</a><a class="ess fort" href="tel:+33353014782">Appeler</a><a class="pro" href="tel:+33353014782">Appeler</a><a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51990+Saint-Aur%C3%A8le">Itinéraire</a></div>
+
+<script>
+
+/* Bascule Essentiel / Pro : en Pro, chaque rubrique du menu devient une page à part */
+const corps = document.body, resume = document.getElementById("resume");
+const TEXTES = { essentiel: "Formule Essentiel : la vitrine, contact par téléphone", pro: "Formule Pro : demandes en ligne, tarifs, galerie, 5 pages" };
+function page(nom, cible){
+  document.querySelectorAll("[data-page]").forEach(s => s.classList.toggle("actif", s.dataset.page === nom));
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    const t = document.querySelector(a.getAttribute("href")), p = t && t.closest("[data-page]");
+    if (p && p.dataset.page === nom) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const premier = document.querySelector('[data-page="' + nom + '"]');
+  if (cible && cible !== premier) cible.scrollIntoView({ behavior: "instant" }); else scrollTo({ top: 0, behavior: "instant" });
+}
+function formule(f){
+  corps.dataset.formule = f;
+  document.querySelectorAll(".bascule button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
+  resume.textContent = TEXTES[f];
+  document.querySelectorAll(".comparer-col").forEach(c => c.setAttribute("aria-current", c.dataset.col === f));
+  if (f === "pro") page("accueil");
+  else { document.querySelectorAll("nav a").forEach(a => a.removeAttribute("aria-current")); scrollTo({ top: 0, behavior: "instant" }); }
+}
+document.querySelectorAll(".bascule button").forEach(b => b.addEventListener("click", () => formule(b.dataset.f)));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || corps.dataset.formule !== "pro") return;
+  const t = document.querySelector(a.getAttribute("href")), s = t && t.closest("[data-page]");
+  if (!s) return;
+  e.preventDefault(); page(s.dataset.page, t);
+});
+/* Démo : panneau de comparaison et pastilles « + Pro » */
+const dlg = document.getElementById("comparer");
+document.getElementById("comparer-ouvrir").addEventListener("click", () => { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); });
+dlg.querySelector(".comparer-fermer").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.querySelectorAll(".comparer-choix").forEach(b => b.addEventListener("click", () => { dlg.close(); formule(b.dataset.f); }));
+document.querySelectorAll("main section.pro").forEach(s => {
+  const p = document.createElement("span"); p.className = "pastille-pro"; p.textContent = "+ Pro"; p.setAttribute("aria-hidden", "true"); s.prepend(p);
+});
+formule("essentiel");
+
+/* Carrousel des avis : flèches et glissement au doigt, sans défilement automatique */
+function majCarrousels(){ document.querySelectorAll("[data-carrousel]").forEach(c => c._maj && c._maj()); }
+document.querySelectorAll("[data-carrousel]").forEach(c => {
+  const piste = c.querySelector(".piste"), prec = c.querySelector('[data-dir="-1"]'), suiv = c.querySelector('[data-dir="1"]');
+  const pas = () => piste.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(piste).columnGap) || 0);
+  c._maj = () => { prec.disabled = piste.scrollLeft < 4; suiv.disabled = piste.scrollLeft + piste.clientWidth > piste.scrollWidth - 4; };
+  prec.addEventListener("click", () => piste.scrollBy({ left: -pas(), behavior: "smooth" }));
+  suiv.addEventListener("click", () => piste.scrollBy({ left: pas(), behavior: "smooth" }));
+  piste.addEventListener("scroll", c._maj, { passive: true });
+});
+addEventListener("resize", majCarrousels);
+document.addEventListener("click", () => setTimeout(majCarrousels, 60));
+majCarrousels();
+
+
+const plaque = document.getElementById("plaque"), retour = document.getElementById("retour");
+// Met la plaque au format AB-123-CD pendant la saisie
+plaque.addEventListener("input", () => {
+  const brut = plaque.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 7);
+  plaque.value = [brut.slice(0, 2), brut.slice(2, 5), brut.slice(5, 7)].filter(Boolean).join("-");
+});
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.nom.value.trim() || !f.tel.value.trim()) { retour.textContent = "Indiquez votre nom et votre téléphone pour être rappelé."; return; }
+  retour.textContent = "Merci " + f.nom.value.trim() + ". Démo : rien n'est envoyé, mais ici le garage reçoit votre demande.";
+});
+</script>
+<!-- apparition -->
+<style>
+.ap{opacity:0;transform:translateY(22px)}
+.ap.vu{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.ap{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var attente=[];
+  function montre(el){el.classList.add('vu');setTimeout(function(){el.classList.remove('ap','vu')},900)}
+  function verifie(){
+    attente=attente.filter(function(el){
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return true;
+      if(r.top<innerHeight*0.92){montre(el);return false}
+      return true;
+    });
+  }
+  function prepare(){
+    document.querySelectorAll('main .wrap>*').forEach(function(el){
+      if(el.dataset.ap)return;
+      var cs=getComputedStyle(el);
+      if(cs.position==='fixed'||cs.position==='sticky')return;
+      var r=el.getBoundingClientRect();
+      if(!r.width&&!r.height)return;
+      el.dataset.ap='1';
+      if(r.top<innerHeight*0.92)return;
+      el.classList.add('ap');attente.push(el);
+    });
+    verifie();
+  }
+  if(document.readyState==='complete')prepare();else addEventListener('load',prepare);
+  addEventListener('scroll',verifie,{passive:true});
+  addEventListener('resize',verifie);
+  setInterval(function(){if(attente.length)verifie()},400);
+  document.addEventListener('click',function(){setTimeout(prepare,60)});
+})();
+</script>
+<!-- liens externes dans la page de présentation -->
+<script>
+(function(){
+  if(window.name!=='site-presentation'||window.parent===window)return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="http"]');
+    if(!a)return;
+    e.preventDefault();
+    window.parent.postMessage({lienExterne:a.href},'*');
+  });
+})();
+</script>
+</body>
+</html>
