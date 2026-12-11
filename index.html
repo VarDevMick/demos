@@ -3,70 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Présentation des sites de démonstration</title>
-<meta name="claude:search" content="Page de présentation qui rassemble neuf sites vitrines de démonstration pour petits commerces : champagne, garage, chambres d'hôtes, couvreur et paysagiste. Un bouton ouvre chaque site en plein écran. Chaque métier a plusieurs styles, que l'on affiche directement dans la page, en vue ordinateur ou téléphone. Vitrine, portfolio, catalogue de maquettes de sites.">
-<meta name="color-scheme" content="light">
+<title>VarDev · Sites web pour artisans et commerces</title>
+<meta name="description" content="VarDev crée des sites web simples pour artisans et commerces, autour de Reims. Tarifs clairs : création puis abonnement mensuel, nom de domaine et hébergement inclus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--papier:#f2f4f7;--blanc:#fff;--encre:#1b1a17;--gris:#6b665e;--trait:#d5dae1;--accent:#b4531f;--titre:"Fraunces",Georgia,serif;--texte:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--papier);color:var(--encre);font:400 16px/1.6 var(--texte);overflow-x:hidden}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .cadre{max-width:1240px;margin-inline:auto;padding-inline:clamp(18px,4vw,40px)}
-header.tete{padding-block:clamp(44px,7vw,88px) clamp(28px,4vw,48px)}
 .sur{font:600 12px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
 h1{font:400 clamp(36px,6vw,68px)/1.05 var(--titre);margin:0 0 20px;letter-spacing:-.01em;text-wrap:balance}
-.chapo{font-size:clamp(17px,1.6vw,20px);max-width:38em;color:var(--gris);margin:0}
-.chiffres{display:flex;flex-wrap:wrap;gap:12px 40px;margin:36px 0 0;padding:0;list-style:none}
-.chiffres b{display:block;font:600 34px/1 var(--titre)}
-.chiffres span{font-size:14px;color:var(--gris)}
-.sommaire{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.sommaire a{font:500 15px/1 var(--texte);color:var(--encre);text-decoration:none;border:1px solid var(--trait);background:var(--blanc);padding:12px 18px;border-radius:999px}
-.sommaire a:hover{border-color:var(--encre)}
-section.metier{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--trait)}
-.metier-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:24px}
-h2{font:400 clamp(28px,3.6vw,42px)/1.1 var(--titre);margin:0}
-.metier-tete p{margin:0;color:var(--gris);font-size:15px}
-.barre{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.onglets{display:flex;flex-wrap:wrap;gap:8px}
-.onglets button{font:500 14px/1 var(--texte);padding:11px 16px;border-radius:8px;border:1px solid var(--trait);background:var(--blanc);color:var(--encre);cursor:pointer}
-.onglets button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
-.vue{display:flex;gap:4px;padding:4px;border:1px solid var(--trait);border-radius:999px;background:var(--blanc)}
-.vue button{display:flex;align-items:center;gap:7px;font:500 13px/1 var(--texte);padding:8px 13px;border-radius:999px;border:0;background:transparent;color:var(--gris);cursor:pointer}
-.vue button[aria-pressed=true]{background:var(--papier);color:var(--encre);box-shadow:inset 0 0 0 1px var(--trait)}
-.vue svg{width:16px;height:16px}
-.legende{font-size:14px;color:var(--gris);margin:0 0 14px;min-height:1.6em}
-.legende b{color:var(--encre);font-weight:600}
-.ecran{background:#e9e4da;border:1px solid var(--trait);border-radius:14px;padding:clamp(8px,1.4vw,16px);display:grid;justify-items:center}
-.fenetre{width:100%;background:var(--blanc);border-radius:9px;overflow:hidden;box-shadow:0 12px 40px rgba(27,26,23,.14)}
-.fenetre .points{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--trait);background:#f3f0ea}
-.fenetre .points i{width:9px;height:9px;border-radius:50%;background:#cfc8bb}
-.fenetre iframe{display:block;width:100%;height:min(760px,82vh);border:0;background:#fff}
-.ecran[data-vue=tel] .fenetre{width:390px;max-width:100%;border-radius:28px;border:8px solid var(--encre)}
-.ecran[data-vue=tel] .points{display:none}
-.ecran[data-vue=tel] iframe{height:min(760px,82vh)}
-.plein-btn{display:flex;align-items:center;gap:7px;font:500 13px/1 var(--texte);padding:11px 15px;border-radius:999px;border:1px solid var(--encre);background:var(--encre);color:#fff;cursor:pointer}
-.plein-btn:hover{background:#000}
-.plein-btn svg{width:16px;height:16px}
-.outils{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.sortie{display:none}
-.ecran.plein{position:fixed;inset:0;z-index:50;border:0;border-radius:0;padding:0;background:#1b1a17;grid-template-rows:auto minmax(0,1fr);align-items:stretch}
-.ecran.plein .sortie{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 12px;color:#fff;font:500 13px/1.2 var(--texte)}
-.ecran.plein .sortie span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sortie button{flex:none;display:flex;align-items:center;gap:7px;font:500 13px/1 var(--texte);padding:9px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
-.sortie button:hover{background:rgba(255,255,255,.14)}
-.sortie svg{width:14px;height:14px}
-.ecran.plein .fenetre{height:100%;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
-.ecran.plein .points{display:none}
-.ecran.plein .contenu{flex:1;min-height:0}
-.ecran.plein iframe{height:100%}
-.ecran.plein[data-vue=tel] .fenetre{border-radius:28px;margin-bottom:8px;height:calc(100% - 8px)}
-body.fige{overflow:hidden}
-.charger{width:100%;border:0;background:var(--blanc);color:var(--encre);font:500 16px/1 var(--texte);height:min(420px,60vh);cursor:pointer;display:grid;place-items:center;gap:0}
-.charger span{border:1px solid var(--encre);padding:14px 22px;border-radius:999px}
-.charger:hover span{background:var(--encre);color:#fff}
 footer{border-top:1px solid var(--trait);padding-block:32px 56px;color:var(--gris);font-size:14px}
 footer p{margin:0 0 6px;max-width:60em}
 footer a{color:inherit}
@@ -77,7 +25,6 @@ footer a{color:inherit}
 .courriel:hover{color:var(--accent)}
 .contact-ligne{margin:26px 0 0;font-size:17px;color:var(--encre)}
 .contact-ligne a{color:inherit;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
-@media (max-width:760px){.courriel{margin-left:0}}
 .tarifs{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--trait)}
 .tarifs h2{font:400 clamp(28px,4vw,44px)/1.1 var(--titre);margin:0 0 10px}
 .tarifs>p{max-width:46em;color:var(--gris);margin:0 0 30px}
@@ -94,10 +41,14 @@ footer a{color:inherit}
 .offre li::before{content:"";position:absolute;left:3px;top:17px;width:10px;height:5px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
 .tarifs .note{font-size:14px;margin:22px 0 0}
 @media (max-width:900px){.offres{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){
-  .metier-tete{grid-template-columns:1fr}
-  .barre{justify-content:flex-start}
-}
+header.tete{padding-block:clamp(28px,5vw,56px) clamp(36px,6vw,72px)}
+.chapo{font-size:19px;max-width:38em;color:var(--gris);margin:0 0 28px}
+.bouton{display:inline-block;font:600 16px/1 var(--texte);color:#fff;background:var(--encre);text-decoration:none;padding:16px 24px;border-radius:999px}
+.bouton:hover{background:#000}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:44px 0 0;padding:0}
+.points li{border-top:2px solid var(--encre);padding-top:14px;font-size:15.5px;color:var(--gris)}
+.points b{display:block;font:600 20px/1.2 var(--titre);color:var(--encre);margin-bottom:4px}
+@media (max-width:760px){.courriel{margin-left:0}.points{grid-template-columns:minmax(0,1fr)}}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <!-- mesure d'audience sans cookies -->
@@ -106,7 +57,7 @@ footer a{color:inherit}
   if(!/(^|\.)mikv\.io$/.test(location.hostname)&&location.search.indexOf('ph_test')<0)return;
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing opt_in_capturing reset set_config debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init('phc_BGk9wATHCg7ebWYEhffAf5fpjSEuUv3uKc8KnrVCZrAB',{api_host:'https://eu.i.posthog.com',persistence:'memory',person_profiles:'identified_only',autocapture:false,capture_pageview:true,capture_pageleave:false,disable_session_recording:true,disable_surveys:true,advanced_disable_feature_flags:true});
-  posthog.register({demo:'presentation'});
+  posthog.register({demo:'accueil'});
   function envoi(nom,p){try{posthog.capture(nom,p||{})}catch(e){}}
   document.addEventListener('click',function(e){
     var c=e.target.closest?e.target:null;if(!c)return;
@@ -125,31 +76,22 @@ footer a{color:inherit}
 </script>
 </head>
 <body>
-
 <header class="tete cadre">
   <p class="marque"><b>VarDev</b><span>Sites web pour artisans et commerces · Germigny, près de Reims</span><a class="courriel" href="mailto:mikv.app@gmail.com">mikv.app@gmail.com</a></p>
-  <p class="sur">Sites vitrines · démonstrations</p>
-  <h1>Neuf sites, quatre métiers, à voir tout de suite</h1>
-  <p class="chapo">Chaque métier existe en plusieurs styles. Choisissez un style, puis regardez le site comme sur un ordinateur ou comme sur un téléphone, ou en plein écran. Dans chaque site, le bouton en haut passe de la formule Essentiel (la vitrine, contact par téléphone) à la formule Pro (demandes en ligne, tarifs, galerie), et « Comparer » affiche les deux côte à côte.</p>
-  <ul class="chiffres">
-    <li><b>9</b><span>sites de démonstration</span></li>
-    <li><b>4</b><span>métiers</span></li>
-    <li><b>2</b><span>formules par site</span></li>
+  <p class="sur">Artisans · commerces · hébergements</p>
+  <h1>Un site clair pour votre commerce, en ligne en quelques jours</h1>
+  <p class="chapo">Vos clients vous cherchent sur leur téléphone. Nous créons un site simple, qui montre votre travail, vos avis Google et comment vous joindre. Vous voyez la maquette avant de décider.</p>
+  <a class="bouton" href="#tarifs">Voir les tarifs</a>
+  <ul class="points">
+    <li><b>Maquette avant achat</b>Vous voyez votre futur site avec votre nom et votre métier avant de vous engager.</li>
+    <li><b>Tout est inclus</b>Nom de domaine, hébergement, mises à jour et modifications dans l'abonnement.</li>
+    <li><b>Un voisin</b>Basé à Germigny, à quelques minutes de Reims.</li>
   </ul>
-  <nav class="sommaire" aria-label="Métiers">
-    <a href="#champagne">Champagne</a>
-    <a href="#garage">Garage</a>
-    <a href="#chambres">Chambres d'hôtes</a>
-    <a href="#batiment">Bâtiment et jardin</a>
-    <a href="#tarifs">Tarifs</a>
-  </nav>
 </header>
-
-<main id="metiers"></main>
-
+<main>
 <section class="tarifs cadre" id="tarifs">
   <h2>Les tarifs</h2>
-  <p>Un prix à la création, puis un abonnement mensuel qui couvre le nom de domaine, l'hébergement, les mises à jour et les modifications. Chaque démo ci-dessus montre les deux formules.</p>
+  <p>Un prix à la création, puis un abonnement mensuel qui couvre le nom de domaine, l'hébergement, les mises à jour et les modifications.</p>
   <div class="offres">
     <article class="offre">
       <p class="etq">La vitrine</p>
@@ -194,112 +136,10 @@ footer a{color:inherit}
   <p class="contact-ligne">Une question, ou envie de voir la maquette de votre commerce ? Écrivez à <a href="mailto:mikv.app@gmail.com">mikv.app@gmail.com</a>.</p>
 </section>
 
+</main>
 <footer class="cadre">
   <p><b>VarDev</b>, SASU · Germigny (Marne) · <a href="mailto:mikv.app@gmail.com">mikv.app@gmail.com</a></p>
-  <p>Les garages, la carrosserie, les chambres d'hôtes, le couvreur, le paysagiste et la maison Vauclerc &amp; Fille sont des commerces fictifs : noms, prix et avis sont des exemples.</p>
-  <p>L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Photos et vidéos : Pexels.</p>
   <p>Ce site mesure son audience sans cookies, avec PostHog (hébergé en Europe) : pages vues et clics sur les boutons, sans donnée personnelle.</p>
 </footer>
-
-<script>
-const METIERS = [
-  { id: "champagne", titre: "Champagne", texte: "Pour les vignerons : accueil à la cave, cuvées, demande de visite. Vérification de l'âge à l'entrée.",
-    sites: [
-      { nom: "Maison fictive", dossier: "champagne", note: "Vauclerc & Fille, maison inventée, avec une bouteille qui tourne pour présenter les cuvées." }
-    ] },
-  { id: "garage", titre: "Garage", texte: "Pour les garages indépendants : prestations et prix affichés, prise de rendez-vous avec la plaque du véhicule.",
-    sites: [
-      { nom: "Atelier chaleureux", dossier: "garage", note: "Tons carton et orange, esprit mécanique." },
-      { nom: "Carrosserie", dossier: "carrosserie", note: "Carrosserie-peinture : noir laqué, gris perle et rouge laque, nuancier de teintes." },
-      { nom: "Clair", dossier: "garage-clair", note: "Blanc et bleu de travail, rassurant, avec un exemple de devis." }
-    ] },
-  { id: "chambres", titre: "Chambres d'hôtes", texte: "Pour les hébergements : chambres, maison, alentours, demande de réservation avec estimation du prix.",
-    sites: [
-      { nom: "Maison de campagne", dossier: "chambres", note: "Lin, vert sauge, titres élégants." },
-      { nom: "Carnet de voyage", dossier: "chambres-carnet", note: "Façon magazine, grands titres, terre cuite." },
-      { nom: "Hôtel contemporain", dossier: "chambres-hotel", note: "Blanc, noir et vert forêt, lignes nettes." }
-    ] },
-  { id: "batiment", titre: "Bâtiment et jardin", texte: "Pour les artisans à gros chantiers : prestations, réalisations, zone d'intervention, demande de devis en ligne.",
-    sites: [
-      { nom: "Couvreur", dossier: "couvreur", note: "Couverture Aubrel, entreprise inventée. Ardoise sombre et couleur tuile." },
-      { nom: "Paysagiste", dossier: "paysagiste", note: "Delaunay Paysage, entreprise inventée. Vert profond, pierre et bois, grandes photos." }
-    ] }
-];
-const ICONE = {
-  ordi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',
-  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>',
-  plein: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
-  fermer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>'
-};
-const main = document.getElementById("metiers");
-METIERS.forEach((m, rang) => {
-  const s = document.createElement("section");
-  s.className = "metier"; s.id = m.id;
-  s.innerHTML = `<div class="cadre">
-    <div class="metier-tete"><h2>${m.titre}</h2><p>${m.texte}</p></div>
-    <div class="barre">
-      <div class="onglets" role="group" aria-label="Style">${m.sites.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${x.nom}</button>`).join("")}</div>
-      <div class="outils">
-        <div class="vue" role="group" aria-label="Affichage">
-          <button type="button" data-vue="ordi" aria-pressed="true">${ICONE.ordi}Ordinateur</button>
-          <button type="button" data-vue="tel" aria-pressed="false">${ICONE.tel}Téléphone</button>
-        </div>
-        <button type="button" class="plein-btn">${ICONE.plein}Plein écran</button>
-      </div>
-    </div>
-    <p class="legende"></p>
-    <div class="ecran" data-vue="ordi"><div class="sortie"><span class="sortie-nom"></span><button type="button">${ICONE.fermer}Quitter le plein écran</button></div><div class="fenetre"><div class="points"><i></i><i></i><i></i></div><div class="contenu"></div></div></div>
-  </div>`;
-  main.appendChild(s);
-  const contenu = s.querySelector(".contenu"), legende = s.querySelector(".legende"), ecran = s.querySelector(".ecran");
-  let choix = 0, charge = rang === 0;
-  function afficher() {
-    const x = m.sites[choix];
-    legende.innerHTML = `<b>${x.nom}.</b> ${x.note}`;
-    s.querySelector(".sortie-nom").textContent = m.titre + " · " + x.nom;
-    s.querySelectorAll(".onglets button").forEach((b, i) => b.setAttribute("aria-pressed", i === choix));
-    if (charge) {
-      contenu.innerHTML = `<iframe name="site-presentation" src="${x.dossier}/" title="${m.titre}, style ${x.nom}" loading="lazy"></iframe>`;
-    } else {
-      contenu.innerHTML = `<button type="button" class="charger"><span>Afficher le site</span></button>`;
-      contenu.querySelector("button").addEventListener("click", () => { charge = true; afficher(); });
-    }
-  }
-  s.querySelector(".onglets").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    choix = +b.dataset.i; charge = true; afficher();
-  });
-  s.querySelector(".vue").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    ecran.dataset.vue = b.dataset.vue;
-    s.querySelectorAll(".vue button").forEach(v => v.setAttribute("aria-pressed", v === b));
-  });
-  s.querySelector(".plein-btn").addEventListener("click", () => {
-    if (!charge) { charge = true; afficher(); }
-    ecran.classList.add("plein"); document.body.classList.add("fige");
-    try { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
-    s.querySelector(".sortie button").focus();
-  });
-  s.querySelector(".sortie button").addEventListener("click", quitterPlein);
-  afficher();
-});
-function quitterPlein() {
-  const e = document.querySelector(".ecran.plein"); if (!e) return;
-  e.classList.remove("plein"); document.body.classList.remove("fige");
-  try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (err) {}
-  const b = e.closest("section").querySelector(".plein-btn"); if (b) b.focus();
-}
-addEventListener("keydown", e => { if (e.key === "Escape") quitterPlein(); });
-document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) quitterPlein(); });
-</script>
-<script>
-/* Un site affiché ici ne peut pas ouvrir lui-même un lien externe : il le demande à cette page. */
-addEventListener('message',function(e){
-  var u=e.data&&e.data.lienExterne;
-  if(typeof u!=='string'||!/^https:\/\//.test(u))return;
-  var a=document.createElement('a');a.href=u;a.rel='noopener';
-  document.body.appendChild(a);a.click();a.remove();
-});
-</script>
 </body>
 </html>
