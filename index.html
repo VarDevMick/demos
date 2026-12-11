@@ -35,7 +35,7 @@ a{color:inherit}
 .geant{position:absolute;left:50%;top:clamp(70px,9vw,96px);transform:translateX(-50%);margin:0;font:800 clamp(150px,30vw,420px)/.78 var(--titre);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(244,239,226,.45);white-space:nowrap;pointer-events:none;user-select:none}
 .haut .barre,.haut .accroche{position:relative;z-index:1}
 .haut .sur{color:var(--ciel)}
-.haut h1 em{background:none;color:var(--corail)}
+.haut h1 em{background:none;color:var(--corail);display:block}
 .haut .chapo{color:#dce7e0}
 .haut .bouton.creux{border-color:rgba(255,255,255,.55);color:#fff}
 .haut .bouton.creux:hover{background:#fff;color:var(--nuit);border-color:#fff}
@@ -45,7 +45,7 @@ a{color:inherit}
 .menu{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font:500 14px/1 var(--texte)}
 .menu a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
 .menu a:hover{border-bottom-color:var(--corail)}
-.accroche{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end;padding-top:clamp(150px,23vw,310px);padding-bottom:clamp(56px,8vw,104px)}
+.accroche{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end;padding-top:clamp(110px,14vw,190px);padding-bottom:clamp(56px,8vw,104px)}
 .sur{font:600 12.5px/1 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--corail-fonce);margin-bottom:20px}
 h1{font-weight:800;font-size:clamp(38px,6vw,72px);line-height:1.02}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--corail) 62%,var(--corail) 92%,transparent 92%)}
@@ -260,8 +260,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   .ex.grand img{aspect-ratio:16/10}
   form{padding:24px 20px}
   .telephone{transform:none}
-  .geant{top:150px;font-size:42vw}
-  .accroche{padding-top:170px}
+  .accroche{padding-top:72px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bouton,.ex{transition:none}.ex:hover{transform:none}}
 
@@ -335,7 +334,6 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 </svg>
 
 <div class="haut" id="haut">
-  <p class="geant" aria-hidden="true">mikv</p>
   <div class="cadre">
     <header class="barre">
       <a class="logo" href="#haut">mikv</a>
@@ -350,8 +348,8 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     </header>
     <div class="accroche">
       <div>
-        <h1>On vous cherche. <em>Soyez visible.</em></h1>
-        <p class="chapo">Création de sites et accompagnement sur mesure, pour les artisans et les commerces.</p>
+        <h1>Création de sites web <em>&amp; référencement</em></h1>
+        <p class="chapo">Un site à votre image, trouvé sur Google, pour les artisans et les commerces.</p>
         <div class="actions">
           <a class="bouton" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Demander ma maquette gratuite</a>
           <a class="bouton creux" href="#tarifs">Voir les tarifs</a>
@@ -671,13 +669,11 @@ document.getElementById("demande").addEventListener("submit", function (e) {
   var haut = document.getElementById("haut");
   var texte = document.querySelector(".accroche > div:first-child");
   var tel = document.querySelector(".visuel");
-  var geant = document.querySelector(".geant");
   var eventail = document.querySelector(".eventail");
   var attente = false;
   var mobile = matchMedia("(max-width: 980px)");
   function maj() {
     attente = false;
-    geant.style.transform = "translateX(calc(-50% - " + (window.scrollY * 0.45) + "px))";
     if (mobile.matches) {
       texte.style.transform = ""; texte.style.opacity = ""; tel.style.transform = "";
       var r = eventail.getBoundingClientRect();
