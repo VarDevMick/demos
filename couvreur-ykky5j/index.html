@@ -825,5 +825,29 @@ formule("essentiel");
 .ml-fermer{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#1d1d1b;cursor:pointer}
 </style>
 <script>document.getElementById("mentions-legales").addEventListener("click",e=>{if(e.target.id==="mentions-legales")e.target.close()});</script>
+<!-- liens Google de la démo -->
+<dialog id="demo-info" class="ml" aria-labelledby="di-titre">
+  <form method="dialog"><button class="ml-fermer" aria-label="Fermer">×</button></form>
+  <h2 id="di-titre"></h2>
+  <p id="di-texte"></p>
+  <p class="ml-demo">Ici, le commerce est fictif : il n'a pas de fiche Google.</p>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById("demo-info");
+  d.addEventListener("click",function(e){if(e.target===d)d.close()});
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
+    var h=a.getAttribute("href"),t,x;
+    if(h.indexOf("google.com/maps/search")>-1){t="Vos avis Google";x="Sur votre site, ce lien ouvre votre fiche Google avec tous vos avis. Vos clients les lisent sans chercher.";}
+    else if(h.indexOf("google.com/maps/dir")>-1){t="L'itinéraire";x="Sur votre site, ce bouton ouvre l'itinéraire jusqu'à votre adresse dans Google Maps, depuis l'endroit où se trouve votre client.";}
+    else return;
+    e.preventDefault();
+    document.getElementById("di-titre").textContent=t;
+    document.getElementById("di-texte").textContent=x;
+    d.showModal();
+  });
+})();
+</script>
 </body>
 </html>
