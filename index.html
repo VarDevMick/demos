@@ -69,6 +69,25 @@ body.fige{overflow:hidden}
 .charger:hover span{background:var(--encre);color:#fff}
 footer{border-top:1px solid var(--trait);padding-block:32px 56px;color:var(--gris);font-size:14px}
 footer p{margin:0 0 6px;max-width:60em}
+.marque{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 clamp(28px,5vw,56px);padding-bottom:18px;border-bottom:1px solid var(--trait)}
+.marque b{font:600 26px/1 var(--titre);letter-spacing:-.01em}
+.marque span{font-size:15px;color:var(--gris)}
+.tarifs{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--trait)}
+.tarifs h2{font:400 clamp(28px,4vw,44px)/1.1 var(--titre);margin:0 0 10px}
+.tarifs>p{max-width:46em;color:var(--gris);margin:0 0 30px}
+.offres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.offre{background:var(--blanc);border:1px solid var(--trait);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column}
+.offre.phare{border:2px solid var(--encre)}
+.offre .etq{font:600 11.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.offre h3{font:600 24px/1.1 var(--titre);margin:0 0 4px}
+.offre .but{color:var(--gris);font-size:15px;margin:0 0 16px}
+.offre .prix{font:600 34px/1 var(--titre);margin:0}
+.offre .prix small{display:block;font:500 14.5px/1.3 var(--texte);color:var(--gris);margin-top:6px}
+.offre ul{list-style:none;margin:18px 0 0;padding:0;font-size:15px}
+.offre li{padding:9px 0 9px 24px;border-top:1px solid var(--trait);position:relative}
+.offre li::before{content:"";position:absolute;left:3px;top:17px;width:10px;height:5px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.tarifs .note{font-size:14px;margin:22px 0 0}
+@media (max-width:900px){.offres{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
   .metier-tete{grid-template-columns:1fr}
   .barre{justify-content:flex-start}
@@ -102,6 +121,7 @@ footer p{margin:0 0 6px;max-width:60em}
 <body>
 
 <header class="tete cadre">
+  <p class="marque"><b>Vadev</b><span>Sites web pour artisans et commerces · Germigny, près de Reims</span></p>
   <p class="sur">Sites vitrines · démonstrations</p>
   <h1>Neuf sites, quatre métiers, à voir tout de suite</h1>
   <p class="chapo">Chaque métier existe en plusieurs styles. Choisissez un style, puis regardez le site comme sur un ordinateur ou comme sur un téléphone, ou en plein écran. Dans chaque site, le bouton en haut passe de la formule Essentiel (la vitrine, contact par téléphone) à la formule Pro (demandes en ligne, tarifs, galerie), et « Comparer » affiche les deux côte à côte.</p>
@@ -115,12 +135,60 @@ footer p{margin:0 0 6px;max-width:60em}
     <a href="#garage">Garage</a>
     <a href="#chambres">Chambres d'hôtes</a>
     <a href="#batiment">Bâtiment et jardin</a>
+    <a href="#tarifs">Tarifs</a>
   </nav>
 </header>
 
 <main id="metiers"></main>
 
+<section class="tarifs cadre" id="tarifs">
+  <h2>Les tarifs</h2>
+  <p>Un prix à la création, puis un abonnement mensuel qui couvre le nom de domaine, l'hébergement, les mises à jour et les modifications. Chaque démo ci-dessus montre les deux formules.</p>
+  <div class="offres">
+    <article class="offre">
+      <p class="etq">La vitrine</p>
+      <h3>Essentiel</h3>
+      <p class="but">On vous trouve et on vous appelle.</p>
+      <p class="prix">390 €<small>puis 29 € par mois</small></p>
+      <ul>
+        <li>Une page, adaptée au téléphone</li>
+        <li>Présentation et 3 ou 4 photos</li>
+        <li>Liste courte des prestations, sans prix</li>
+        <li>Avis Google, horaires, adresse, itinéraire</li>
+        <li>Contact par téléphone</li>
+        <li>Nom de domaine et hébergement inclus</li>
+        <li>1 modification par mois</li>
+      </ul>
+    </article>
+    <article class="offre phare">
+      <p class="etq">Le site qui travaille pour vous</p>
+      <h3>Pro</h3>
+      <p class="but">Tout l'Essentiel, plus :</p>
+      <p class="prix">790 €<small>puis 49 € par mois</small></p>
+      <ul>
+        <li>Demandes en ligne 24 h/24 (devis, rendez-vous, réservation), reçues par email</li>
+        <li>Tarifs et fiches détaillées</li>
+        <li>Galerie de photos</li>
+        <li>Une page par rubrique, pour mieux ressortir sur Google</li>
+        <li>Modifications illimitées</li>
+      </ul>
+    </article>
+    <article class="offre">
+      <p class="etq">Sans apport</p>
+      <h3>Pro, sans rien payer au départ</h3>
+      <p class="but">Pour démarrer sans avance.</p>
+      <p class="prix">0 €<small>puis 89 € par mois</small></p>
+      <ul>
+        <li>Le contenu de la formule Pro</li>
+        <li>Rien à payer à la création</li>
+        <li>Engagement de 24 mois</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
 <footer class="cadre">
+  <p><b>Vadev</b>, SASU · Germigny (Marne).</p>
   <p>Les garages, la carrosserie, les chambres d'hôtes, le couvreur, le paysagiste et la maison Vauclerc &amp; Fille sont des commerces fictifs : noms, prix et avis sont des exemples.</p>
   <p>L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Photos et vidéos : Pexels.</p>
   <p>Ce site mesure son audience sans cookies, avec PostHog (hébergé en Europe) : pages vues et clics sur les boutons, sans donnée personnelle.</p>
