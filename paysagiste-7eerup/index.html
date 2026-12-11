@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Démo site paysagiste</title>
+<title>Delaunay Paysage · Paysagiste</title>
+<meta name="description" content="Création et entretien de jardins depuis 2009. Devis gratuit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b381b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23b9cc8c'%3ED%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Delaunay Paysage · Paysagiste">
+<meta property="og:description" content="Création et entretien de jardins depuis 2009. Devis gratuit.">
+<meta property="og:image" content="https://demo.mikv.io/captures/paysagiste.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Site vitrine de démonstration pour un paysagiste fictif, Delaunay Paysage. On passe de la formule Essentiel à la formule Pro avec le bouton du haut, et un panneau compare les deux formules. Grandes photos de jardins, vert très sombre, tons pierre et bois. Création de jardins, terrasses, entretien, demande de devis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -632,7 +639,7 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
     </div>
     <div class="pied-bas">
       <span>Site de démonstration : Delaunay Paysage est une entreprise fictive. Noms, prix et avis sont des exemples.</span>
-      <span>Photos : Pexels.</span>
+      <span>Photos : Pexels. · <button type="button" class="ml-lien" onclick="document.getElementById('mentions-legales').showModal()">Mentions légales</button> · Site réalisé par <a class="ml-mikv" href="https://demo.mikv.io/" target="_blank" rel="noopener">mikv</a></span>
     </div>
   </div>
 </footer>
@@ -812,5 +819,36 @@ formule("essentiel");
   });
 })();
 </script>
+<!-- mentions légales -->
+<dialog id="mentions-legales" class="ml" aria-labelledby="ml-titre">
+  <form method="dialog"><button class="ml-fermer" aria-label="Fermer">×</button></form>
+  <h2 id="ml-titre">Mentions légales</h2>
+  <p class="ml-demo">Site de démonstration : l'entreprise est fictive, les informations ci-dessous sont des exemples.</p>
+  <h3>Éditeur du site</h3>
+  <p>EURL Delaunay Paysage<br>27 rue de Fontenille, 51990 Saint-Aurèle<br>Téléphone : 03 53 01 92 37<br>SIRET : 000 000 000 00000 (exemple)</p>
+  <p>Responsable de la publication : Antoine Delaunay, gérant</p>
+  
+  <h3>Hébergement</h3>
+  <p>GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  <h3>Réalisation</h3>
+  <p>Site réalisé par mikv : <a href="https://demo.mikv.io/" target="_blank" rel="noopener">demo.mikv.io</a></p>
+  <h3>Vos données</h3>
+  <p>Les informations envoyées par le formulaire servent uniquement à vous répondre. Elles ne sont ni vendues ni transmises. Vous pouvez demander leur suppression par téléphone.</p>
+  <p>Ce site ne dépose pas de cookies.</p>
+</dialog>
+<style>
+.ml-lien{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.ml-mikv{color:inherit!important;text-decoration:underline!important;text-underline-offset:2px}
+.ml{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;border:0;border-radius:14px;padding:30px 28px 26px;background:#fff;color:#1d1d1b;font-size:15px;line-height:1.55;font-family:inherit;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ml>form{all:unset;display:block}
+.ml::backdrop{background:rgba(15,15,15,.55)}
+.ml h2{margin:0 0 6px;font-size:26px;line-height:1.2;color:inherit}
+.ml h3{margin:20px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6b6b66}
+.ml p{margin:0 0 8px;color:#1d1d1b;font-size:15px}
+.ml a{color:inherit;text-decoration:underline}
+.ml .ml-demo{font-size:13px;color:#6b6b66}
+.ml-fermer{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#1d1d1b;cursor:pointer}
+</style>
+<script>document.getElementById("mentions-legales").addEventListener("click",e=>{if(e.target.id==="mentions-legales")e.target.close()});</script>
 </body>
 </html>
