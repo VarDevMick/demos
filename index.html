@@ -35,6 +35,7 @@ a{color:inherit}
 .geant{position:absolute;left:50%;top:clamp(70px,9vw,96px);transform:translateX(-50%);margin:0;font:800 clamp(150px,30vw,420px)/.78 var(--titre);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(244,239,226,.45);white-space:nowrap;pointer-events:none;user-select:none}
 .haut .barre,.haut .accroche{position:relative;z-index:1}
 .haut .sur{color:var(--ciel)}
+.haut h1 .sur{display:block;font-size:max(13px,.21em);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:1.1em;line-height:1.3}
 .haut h1 em{background:none;color:var(--corail);display:block;font-size:.56em;line-height:1.15;margin-top:.35em;letter-spacing:-.01em}
 .haut .chapo{color:#dce7e0}
 .haut .bouton.creux{border-color:rgba(255,255,255,.55);color:#fff}
@@ -89,28 +90,41 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--corail)
 .pastille b{display:block;font:800 26px/1 var(--titre);letter-spacing:-.02em}
 .eventail{width:min(100%,440px);height:330px}
 /* Tracé en trois temps : on échange, le site, la fiche Google */
-.trace{--v:92px;width:100%;max-width:440px;justify-self:end;margin-bottom:0}
+.trace{--w:124px;--h:78px;--g:12px;width:100%;max-width:540px;justify-self:end;margin-bottom:0}
 .trace ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .trace li{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.trace i{position:relative;z-index:1;width:var(--v);height:var(--v);border-radius:50%;border:1.5px solid var(--corail);background:rgba(214,179,110,.07);display:grid;place-items:center;color:var(--corail)}
-.trace i svg{width:44%;height:44%}
-.trace li+li::before{content:"";position:absolute;top:calc(var(--v) / 2 - 1px);right:calc(50% + var(--v) / 2 + 8px);width:calc(100% - var(--v) - 16px);border-top:2px dotted var(--corail)}
-.trace li+li::after{content:"";position:absolute;top:calc(var(--v) / 2 - 4.5px);right:calc(50% + var(--v) / 2 + 8px);width:7px;height:7px;border-top:2px solid var(--corail);border-right:2px solid var(--corail);transform:rotate(45deg)}
+.trace i{position:relative;z-index:1;display:block;width:var(--w);height:var(--h);border-radius:7px;overflow:hidden;border:1.5px solid rgba(214,179,110,.6);background:rgba(255,255,255,.04);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.trace li:first-child i{border-style:dashed}
+.trace i svg{display:block;width:100%;height:100%}
+.trace li+li::before{content:"";position:absolute;top:calc(var(--h) / 2 - 1px);right:calc(50% + var(--w) / 2 + var(--g));width:calc(100% - var(--w) - var(--g) * 2);border-top:2px dotted var(--corail)}
+.trace li+li::after{content:"";position:absolute;top:calc(var(--h) / 2 - 4.5px);right:calc(50% + var(--w) / 2 + var(--g));width:7px;height:7px;border-top:2px solid var(--corail);border-right:2px solid var(--corail);transform:rotate(45deg)}
 .trace b{font:700 15.5px/1.25 var(--titre);color:#fff;max-width:9.5em}
 .trace p{margin-top:28px;text-align:center;font:500 15px/1.2 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--corail)}
 @media (prefers-reduced-motion:no-preference){
-  .trace i,.trace b{animation:arrive .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n) * .45s)}
-  .trace li+li::before{animation:tire .5s ease-out both;animation-delay:calc(var(--n) * .45s - .3s)}
-  .trace li+li::after{animation:pointe .3s ease-out both;animation-delay:calc(var(--n) * .45s)}
+  .trace li+li b{animation:fondu .5s ease both;animation-delay:calc((var(--n) - 1) * .9s + 1s)}
+  .trace li+li::before{animation:tire .7s ease-in-out both;animation-delay:calc((var(--n) - 1) * .9s + .3s)}
+  .trace li+li::after{animation:pointe .2s ease-out both;animation-delay:calc((var(--n) - 1) * .9s + .95s)}
   .trace p{animation:arrive .7s 1.4s both}
   .trace li:nth-child(1){--n:0}.trace li:nth-child(2){--n:1}.trace li:nth-child(3){--n:2}
 }
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
 @keyframes tire{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes pointe{from{opacity:0}}
-@media (min-width:981px){.accroche:has(.trace){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}}
-@media (max-width:980px){.visuel.trace{display:block;justify-self:start;max-width:460px;margin:40px 0 6px}}
-@media (max-width:640px){.trace{--v:72px}.trace li{gap:12px}.trace b{font-size:13px}.trace p{margin-top:22px;font-size:13px}}
+@keyframes fondu{from{opacity:0}}
+@media (min-width:981px){.accroche:has(.trace){grid-template-columns:minmax(0,1fr);align-items:center}}
+@media (max-width:980px){.visuel.trace{display:block;justify-self:start;max-width:540px;margin:40px 0 6px}}
+.accroche .trace{justify-self:start;margin:48px 0 0}
+@media (max-width:640px){.trace{--w:82px;--h:52px;--g:7px}.trace li{gap:12px}.trace b{font-size:13px}.trace p{margin-top:22px;font-size:13px}}
+@media (min-width:981px){
+.trace{--pas:52px;--g:14px;max-width:360px}
+.trace ol{grid-template-columns:minmax(0,1fr);gap:var(--pas)}
+.trace li{flex-direction:row;align-items:center;text-align:left;gap:22px}
+.trace b{max-width:none}
+.trace li+li::before{top:calc(var(--pas) * -1 + var(--g));right:auto;left:calc(var(--w) / 2 - 1px);width:0;height:calc(var(--pas) - var(--g) * 2 - 4px);border-top:0;border-left:2px dotted var(--corail);animation-name:tire-v}
+.trace li+li::after{top:calc(var(--g) * -1 - 8px);right:auto;left:calc(var(--w) / 2 - 4.5px);transform:rotate(135deg)}
+.accroche:has(.trace){grid-template-columns:minmax(0,1fr) auto;gap:56px}.accroche .trace{justify-self:end;margin:0}
+}
+@keyframes tire-v{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .mini{position:absolute;left:50%;top:34px;width:290px;margin:0 0 0 -145px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 26px 56px rgba(0,0,0,.5);transform-origin:50% 100%}
 .mini i{display:block;height:14px;background:#f2f1ef;border-bottom:1px solid #e0ddd8}
 .mini img{display:block;width:100%;height:auto}
@@ -157,6 +171,48 @@ h2{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.08}
 .signature ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
 .signature li{display:flex;align-items:center;gap:9px;font:600 15px/1.2 var(--titre)}
 .signature li svg{width:18px;height:18px;flex:none;color:var(--corail)}
+#exemples .tete{margin-bottom:26px}
+#exemples .signature{margin:0 0 40px}
+.clic{color:var(--gris);margin:0 0 18px}
+@media (max-width:640px){#exemples .signature{margin-bottom:30px}}
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px 56px;align-items:center;margin-bottom:44px}
+#exemples .intro .tete,#exemples .intro .signature{margin:0}
+.intro .signature{background:linear-gradient(135deg,#fdf2df,#f5ddb8);color:var(--encre);border:1px solid rgba(176,126,58,.22);border-radius:22px;box-shadow:0 18px 40px rgba(120,80,30,.12)}
+.intro .signature .moi span{color:#7d6649}
+.intro .signature .moi-portrait{border-color:#fff;box-shadow:0 6px 16px rgba(120,80,30,.22)}
+.intro .signature li svg{color:var(--corail-fonce)}
+@media (min-width:1181px){.intro .signature{flex-wrap:nowrap}.intro .signature ul{flex-direction:column;gap:11px}}
+@media (max-width:1180px){.intro{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.intro{margin-bottom:32px;gap:20px}}
+.intro .signature li{--r:-2deg;background:#ffe27a;color:#3b2b12;padding:10px 16px 10px 13px;border-radius:3px 3px 12px 3px;box-shadow:0 8px 16px rgba(90,60,20,.16);transform:rotate(var(--r))}
+.intro .signature li:nth-child(2){--r:1.6deg;background:#ffcdb8}
+.intro .signature li:nth-child(3){--r:-1deg;background:#cfeebd}
+.intro .signature li svg{color:#7a5520}
+.anim .intro .signature li.revele{opacity:0;transform:translate(60px,-30px) rotate(14deg) scale(.85)}
+.anim .intro .signature li.revele.vu{opacity:1;transform:rotate(var(--r));transition:opacity .5s ease,transform .8s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0) * 220ms + 350ms)}
+.bulle{position:fixed;right:20px;bottom:20px;z-index:70;width:66px;height:66px;border-radius:50%;background:var(--ciel);border:3px solid #fff;box-shadow:0 0 0 2px var(--corail),0 12px 28px rgba(0,0,0,.28);transition:transform .25s,opacity .25s}
+.bulle span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.bulle svg{display:block;width:100%;height:100%}
+.bulle::after{content:"";position:absolute;right:0;bottom:0;width:15px;height:15px;border-radius:50%;background:#4fbf7f;border:2px solid #fff}
+.bulle i{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font:600 14px/1 var(--titre);font-style:normal;background:#fff;color:var(--encre);padding:10px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+.bulle:hover{transform:scale(1.06)}
+.bulle:hover i,.bulle:focus-visible i{opacity:1}
+.bulle.cache{visibility:hidden;opacity:0;pointer-events:none;transition:none}
+.fantome{position:fixed;z-index:69;pointer-events:none;overflow:hidden;background:linear-gradient(135deg,#fdf2df,#f5ddb8);border:1px solid rgba(176,126,58,.22);box-shadow:0 18px 40px rgba(120,80,30,.2)}
+.fantome-av{position:absolute;border-radius:50%;overflow:hidden;background:var(--ciel);border:3px solid #fff;box-sizing:border-box}
+.fantome-av svg{display:block;width:100%;height:100%}
+.popin{border:0;padding:0;background:transparent;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.popin::backdrop{background:rgba(20,18,15,.62);backdrop-filter:blur(3px)}
+.popin[open]{animation:popin-in .35s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes popin-in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.popin form{box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.popin .f-titre{padding-right:44px}
+.popin-ferme{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#f2eee7;color:var(--encre);font:400 24px/1 var(--texte);cursor:pointer}
+.popin-ferme:hover{background:#e8e1d5}
+.defile{position:fixed;top:0;right:0;bottom:0;width:4px;z-index:65;pointer-events:none;opacity:0;transition:opacity .6s ease;background:rgba(214,179,110,.14)}
+.defile.actif{opacity:1;transition-duration:.15s}
+.defile i{display:block;height:100%;background:linear-gradient(#e2c27f,#b8893d);border-radius:0 0 4px 4px;transform-origin:top;transform:scaleY(0)}
+@media (max-width:640px){.bulle{right:14px;bottom:14px;width:58px;height:58px}}
 @media (max-width:640px){.signature{flex-direction:column;align-items:flex-start;padding:20px;margin-top:34px}.signature ul{flex-direction:column;gap:11px}}
 .ex{display:block;margin:0;transition:transform .25s}
 .ex.grand{grid-column:span 2}
@@ -165,8 +221,8 @@ h2{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.08}
 .ex img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 14px 34px rgba(20,18,16,.14)}
 .ex.grand img{aspect-ratio:16/7.6}
 .ex .leg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px 0}
-.ex .leg b{display:block;font:800 18px/1.2 var(--titre)}
-.ex .leg span{font-size:14.5px;color:var(--gris)}
+.ex .leg b{display:block;font:800 23px/1.15 var(--titre);letter-spacing:-.01em}
+.ex .leg span{display:none}
 .ex>a{display:block}
 .ex .voir{text-decoration:none;flex:none;font:700 14.5px/1 var(--titre);color:var(--corail-fonce);white-space:nowrap}
 .fictif{font-size:14.5px;color:var(--gris);margin-top:20px}
@@ -381,57 +437,28 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     </header>
     <div class="accroche">
       <div>
-        <h1>Création de sites web <em>On vous cherche. Soyez visible.</em></h1>
+        <h1><span class="sur">Création de sites web</span> Un site qui vous amène des clients. <em>On vous cherche. Soyez visible.</em></h1>
       </div>
       <div class="visuel trace">
         <ol>
-          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" stroke-dasharray="2 2.4"/><path d="M6 9.5h5M6 12.5h3.5" stroke-dasharray="2 2.4"/><path d="M17.8 8.6l2 2-6.3 6.3-2.6.6.6-2.6z"/></svg></i><b>Votre maquette gratuite</b></li>
-          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h10a2 2 0 0 1 2 2V12a2 2 0 0 1-2 2H8l-3.5 3v-3H3a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M17.5 9.5H21a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1.5v3L16 18h-4"/></svg></i><b>15 minutes d'échange</b></li>
-          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8.5h20M6 12.5h5.5M6 15.5h3.5"/><rect x="14" y="11.5" width="5" height="5" rx="1"/></svg></i><b>Votre site en ligne</b></li>
+          <li><i><svg viewBox="0 0 120 76" preserveAspectRatio="none" aria-hidden="true"><rect width="120" height="11" fill="rgba(255,255,255,.07)"/><circle cx="7" cy="5.5" r="1.6" fill="#d6b36e"/><circle cx="12.5" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><circle cx="18" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><g fill="none" stroke="#d6b36e" stroke-width="1" stroke-dasharray="3 2.5"><rect x="8" y="18" width="104" height="24" rx="2"/><path d="M8 51h48M8 58h34"/><rect x="76" y="48" width="36" height="20" rx="2"/></g><path d="M100 26l6 6M92 34l14-14 4 4-14 14-5 1z" fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg></i><b>Votre maquette gratuite</b></li>
+          <li><i><svg viewBox="0 0 120 76" preserveAspectRatio="none" aria-hidden="true"><rect width="120" height="11" fill="rgba(255,255,255,.07)"/><circle cx="7" cy="5.5" r="1.6" fill="#d6b36e"/><circle cx="12.5" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><circle cx="18" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><rect x="8" y="18" width="104" height="24" rx="2" fill="#d6b36e"/><rect x="14" y="25" width="40" height="4" rx="1" fill="#fff"/><rect x="14" y="32" width="26" height="3" rx="1" fill="rgba(255,255,255,.75)"/><rect x="8" y="49" width="48" height="4" rx="1" fill="rgba(255,255,255,.6)"/><rect x="8" y="57" width="34" height="3" rx="1" fill="rgba(255,255,255,.35)"/><rect x="76" y="48" width="36" height="20" rx="2" fill="#7fa3c4"/><path d="M92 55v13l3.4-3.2 2.4 5 2-1-2.3-4.8 4.6-.2z" fill="#fff" stroke="#111" stroke-width=".8" stroke-linejoin="round"/></svg></i><b>15 minutes d'échange</b></li>
+          <li><i><svg viewBox="0 0 120 76" preserveAspectRatio="none" aria-hidden="true"><rect width="120" height="11" fill="rgba(255,255,255,.07)"/><circle cx="7" cy="5.5" r="1.6" fill="#d6b36e"/><circle cx="12.5" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><circle cx="18" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><image href="captures/champagne.jpg" x="0" y="11" width="120" height="65" preserveAspectRatio="xMidYMin slice"/><circle cx="108" cy="64" r="7" fill="#4fbf7f"/><path d="M104.6 64.2l2.4 2.4 4.4-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Votre site en ligne</b></li>
         </ol>
       </div>
     </div>
   </div>
 </div>
 
+<a class="bulle cache" href="#contact" aria-label="Me contacter"><span></span><i>Me contacter</i></a>
+<dialog class="popin" id="popin" aria-label="Recevoir ma maquette gratuite"><button class="popin-ferme" type="button" aria-label="Fermer">×</button><div class="popin-corps"></div></dialog>
+<div class="defile" aria-hidden="true"><i></i></div>
 <main>
 <section id="exemples">
   <div class="cadre">
+    <div class="intro">
     <div class="tete">
-      <h2>Des sites sur mesure, <em>faits par une seule personne.</em></h2>
-      <p>Cliquez sur un site pour le visiter.</p>
-    </div>
-    <div class="exemples">
-      <figure class="ex grand">
-        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/champagne-qhmpbx/" target="_blank" rel="noopener"><img src="captures/champagne.jpg" alt="Aperçu du site de démonstration : maison de champagne" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Maison de champagne</b><span>Cuvées, visites de cave, histoire de la maison</span></div><a class="voir" href="https://demo.mikv.io/champagne-qhmpbx/" target="_blank" rel="noopener">Visiter</a></figcaption>
-      </figure>
-      <figure class="ex">
-        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/couvreur-ykky5j/" target="_blank" rel="noopener"><img src="captures/couvreur.jpg" alt="Aperçu du site de démonstration : couvreur" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Couvreur</b><span>Prestations, chantiers, demande de devis</span></div><a class="voir" href="https://demo.mikv.io/couvreur-ykky5j/" target="_blank" rel="noopener">Visiter</a></figcaption>
-      </figure>
-      <figure class="ex">
-        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/chambres-qf7hsc/" target="_blank" rel="noopener"><img src="captures/chambres.jpg" alt="Aperçu du site de démonstration : chambres d'hôtes" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Chambres d'hôtes</b><span>Chambres, tarifs, demande de réservation</span></div><a class="voir" href="https://demo.mikv.io/chambres-qf7hsc/" target="_blank" rel="noopener">Visiter</a></figcaption>
-      </figure>
-      <figure class="ex">
-        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/garage-6fukxj/" target="_blank" rel="noopener"><img src="captures/garage.jpg" alt="Aperçu du site de démonstration : garage" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Garage</b><span>Prestations, horaires, prise de rendez-vous</span></div><a class="voir" href="https://demo.mikv.io/garage-6fukxj/" target="_blank" rel="noopener">Visiter</a></figcaption>
-      </figure>
-      <figure class="ex">
-        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener"><img src="captures/paysagiste.jpg" alt="Aperçu du site de démonstration : paysagiste" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Paysagiste</b><span>Réalisations, zone d'intervention, devis</span></div><a class="voir" href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener">Visiter</a></figcaption>
-      </figure>
-      <figure class="ex grand">
-        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/chambres-carnet-kww8zv/" target="_blank" rel="noopener"><img src="captures/volets-bleus.jpg" alt="Aperçu du site de démonstration : chambres d'hôtes dans une maison ancienne" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Chambres d'hôtes, maison de caractère</b><span>Chambres, table d'hôtes, idées de sorties</span></div><a class="voir" href="https://demo.mikv.io/chambres-carnet-kww8zv/" target="_blank" rel="noopener">Visiter</a></figcaption>
-      </figure>
+      <h2>Des sites <em>sur mesure.</em></h2>
     </div>
     <div class="signature">
       <div class="moi">
@@ -468,13 +495,46 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
         <li><svg aria-hidden="true"><use href="#prix"/></svg>Des prix d'indépendant</li>
       </ul>
     </div>
+    </div>
+    <div class="exemples">
+      <figure class="ex grand">
+        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a href="https://demo.mikv.io/champagne-qhmpbx/" target="_blank" rel="noopener"><img src="captures/champagne.jpg" alt="Aperçu du site de démonstration : maison de champagne" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Maison de champagne</b><span>Cuvées, visites de cave, histoire de la maison</span></div><a class="voir" href="https://demo.mikv.io/champagne-qhmpbx/" target="_blank" rel="noopener">Visiter</a></figcaption>
+      </figure>
+      <figure class="ex">
+        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a href="https://demo.mikv.io/couvreur-ykky5j/" target="_blank" rel="noopener"><img src="captures/couvreur.jpg" alt="Aperçu du site de démonstration : couvreur" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Couvreur</b><span>Prestations, chantiers, demande de devis</span></div><a class="voir" href="https://demo.mikv.io/couvreur-ykky5j/" target="_blank" rel="noopener">Visiter</a></figcaption>
+      </figure>
+      <figure class="ex">
+        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a href="https://demo.mikv.io/chambres-qf7hsc/" target="_blank" rel="noopener"><img src="captures/chambres.jpg" alt="Aperçu du site de démonstration : chambres d'hôtes" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Chambres d'hôtes</b><span>Chambres, tarifs, demande de réservation</span></div><a class="voir" href="https://demo.mikv.io/chambres-qf7hsc/" target="_blank" rel="noopener">Visiter</a></figcaption>
+      </figure>
+      <figure class="ex">
+        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a href="https://demo.mikv.io/garage-6fukxj/" target="_blank" rel="noopener"><img src="captures/garage.jpg" alt="Aperçu du site de démonstration : garage" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Garage</b><span>Prestations, horaires, prise de rendez-vous</span></div><a class="voir" href="https://demo.mikv.io/garage-6fukxj/" target="_blank" rel="noopener">Visiter</a></figcaption>
+      </figure>
+      <figure class="ex">
+        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener"><img src="captures/paysagiste.jpg" alt="Aperçu du site de démonstration : paysagiste" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Paysagiste</b><span>Réalisations, zone d'intervention, devis</span></div><a class="voir" href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener">Visiter</a></figcaption>
+      </figure>
+      <figure class="ex grand">
+        <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
+        <a href="https://demo.mikv.io/chambres-carnet-kww8zv/" target="_blank" rel="noopener"><img src="captures/volets-bleus.jpg" alt="Aperçu du site de démonstration : chambres d'hôtes dans une maison ancienne" loading="lazy" width="1000" height="625"></a>
+        <figcaption class="leg"><div><b>Chambres d'hôtes, maison de caractère</b><span>Chambres, table d'hôtes, idées de sorties</span></div><a class="voir" href="https://demo.mikv.io/chambres-carnet-kww8zv/" target="_blank" rel="noopener">Visiter</a></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
 <section id="tarifs">
   <div class="cadre">
     <div class="tete">
-      <h2>Deux formules, des options</h2>
+      <h2>Deux formules</h2>
     </div>
     <div class="offres">
       <article class="offre">
@@ -615,7 +675,7 @@ document.getElementById("demande").addEventListener("submit", function (e) {
 /* Apparition des blocs au défilement, et haut de page qui glisse en parallaxe ; rien ne bouge si l'utilisateur limite les animations. */
 (function () {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var sel = "main .tete, .qui .cadre > div:first-child, .atouts li, .ex, .signature, .etapes li, .inclus-grille li, .offre, .note, .contact .cadre > div, #demande";
+  var sel = "main .tete, .qui .cadre > div:first-child, .atouts li, .ex, .signature, .intro .signature li, .etapes li, .inclus-grille li, .offre, .note, .contact .cadre > div, #demande";
   var els = Array.prototype.slice.call(document.querySelectorAll(sel));
   els.forEach(function (el) {
     var freres = Array.prototype.filter.call(el.parentNode.children, function (c) { return els.indexOf(c) > -1; });
@@ -637,14 +697,14 @@ document.getElementById("demande").addEventListener("submit", function (e) {
   /* Parallaxe du haut de page, sur grand écran seulement : le texte descend et s'efface, le téléphone remonte. */
   var haut = document.getElementById("haut");
   var texte = document.querySelector(".accroche > div:first-child");
-  var tel = document.querySelector(".visuel");
+  var tel = document.querySelector(".accroche > .visuel");
   var eventail = document.querySelector(".eventail");
   var attente = false;
   var mobile = matchMedia("(max-width: 980px)");
   function maj() {
     attente = false;
     if (mobile.matches) {
-      texte.style.transform = ""; texte.style.opacity = ""; tel.style.transform = "";
+      texte.style.transform = ""; texte.style.opacity = ""; if (tel) tel.style.transform = "";
       if (eventail) {
         var r = eventail.getBoundingClientRect();
         var o = (window.innerHeight * 0.95 - r.top) / (window.innerHeight * 0.45);
@@ -657,10 +717,113 @@ document.getElementById("demande").addEventListener("submit", function (e) {
     var t = y / h;
     texte.style.transform = "translateY(" + (y * 0.35) + "px)";
     texte.style.opacity = String(1 - t * 1.1);
-    tel.style.transform = "translateY(" + (-y * 0.18) + "px)";
+    if (tel) tel.style.transform = "translateY(" + (-y * 0.18) + "px)";
   }
   window.addEventListener("scroll", function () { if (!attente) { attente = true; requestAnimationFrame(maj); } }, { passive: true });
   maj();
+})();
+</script>
+<script>
+/* Bulle de contact : cachée à l'arrivée. Quand la carte « qui je suis » quitte l'écran par le haut, elle se rétrécit
+   et glisse jusqu'au coin, où elle devient la bulle avec le seul portrait ; en remontant, la bulle redevient la carte.
+   Cachée aussi quand le formulaire est à l'écran. */
+(function () {
+  var bulle = document.querySelector(".bulle"), carte = document.querySelector(".intro .signature");
+  var portrait = carte && carte.querySelector(".moi-portrait"), contact = document.getElementById("contact");
+  if (portrait) bulle.querySelector("span").appendChild(portrait.querySelector("svg").cloneNode(true));
+  if (!carte || !("IntersectionObserver" in window)) { bulle.classList.remove("cache"); return; }
+  var calme = matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate;
+  var passe = false, contactVu = false, visible = false, enCours = null;
+  var DUREE = 750;
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function mix(a, b, k) { return a + (b - a) * k; }
+  function net(el, fn) { var t = el.style.transition; el.style.transition = "none"; fn(); void el.offsetWidth; el.style.transition = t; }
+  /* La forme suit la carte et la bulle à chaque image : si on continue à défiler pendant l'effet, rien ne saute. */
+  function morph(versBulle, fin) {
+    var f = document.createElement("div"); f.className = "fantome";
+    var av = document.createElement("div"); av.className = "fantome-av";
+    av.appendChild(portrait.querySelector("svg").cloneNode(true)); f.appendChild(av); document.body.appendChild(f);
+    var debut = null, raf = 0;
+    function image(now) {
+      if (debut === null) debut = now;
+      var t = Math.min(1, (now - debut) / DUREE), e = ease(t), k = versBulle ? e : 1 - e;
+      var c = carte.getBoundingClientRect(), p = portrait.getBoundingClientRect(), b = bulle.getBoundingClientRect();
+      var w = mix(c.width, b.width, k), h = mix(c.height, b.height, k);
+      f.style.left = mix(c.left, b.left, k) + "px"; f.style.top = mix(c.top, b.top, k) + "px";
+      f.style.width = w + "px"; f.style.height = h + "px"; f.style.borderRadius = mix(22, b.width / 2, k) + "px";
+      var s = mix(p.width, b.width, k);
+      av.style.width = av.style.height = s + "px";
+      av.style.left = mix(p.left - c.left, -1, k) + "px"; av.style.top = mix(p.top - c.top, -1, k) + "px";
+      if (t < 1) { raf = requestAnimationFrame(image); return; }
+      fin();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { f.remove(); }); });
+    }
+    raf = requestAnimationFrame(image);
+    return function () { cancelAnimationFrame(raf); f.remove(); };
+  }
+  function montreBulle(oui) { net(bulle, function () { bulle.classList.toggle("cache", !oui); }); }
+  function montreCarte(oui) { net(carte, function () { carte.style.opacity = oui ? "" : "0"; }); }
+  function etat(versCarte) {
+    var doit = passe && !contactVu;
+    if (doit === visible) return;
+    visible = doit;
+    if (enCours) { enCours(); enCours = null; }
+    if (calme || !versCarte) {
+      montreBulle(doit); montreCarte(!doit);
+      if (!calme && doit) bulle.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" });
+      return;
+    }
+    if (doit) {
+      montreCarte(false);
+      enCours = morph(true, function () { montreBulle(true); enCours = null; });
+    } else {
+      montreBulle(false);
+      enCours = morph(false, function () { montreCarte(true); enCours = null; });
+    }
+  }
+  /* Un écart entre le seuil d'aller et celui de retour évite que l'effet se déclenche en boucle à la limite. */
+  new IntersectionObserver(function (e) {
+    var r = e[0].boundingClientRect, q = e[0].intersectionRatio;
+    if (!passe && r.top < 0 && q < 0.45) passe = true;
+    else if (passe && (r.top >= 0 || q > 0.65)) passe = false;
+    etat(true);
+  }, { threshold: [0, 0.2, 0.45, 0.65, 0.85, 1] }).observe(carte);
+  if (contact) new IntersectionObserver(function (e) { contactVu = e[0].isIntersecting; etat(false); }, { threshold: 0.15 }).observe(contact);
+})();
+</script>
+<script>
+/* Les boutons « Maquette gratuite » et la bulle ouvrent le formulaire dans une fenêtre, sans faire descendre la page.
+   Le même formulaire y est déplacé, puis remis à sa place en bas de page à la fermeture. */
+(function () {
+  var popin = document.getElementById("popin"), form = document.getElementById("demande");
+  if (!popin || !popin.showModal || !form) return;
+  var place = document.createComment("formulaire");
+  form.parentNode.insertBefore(place, form);
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#contact"]'), function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      form.classList.remove("revele", "vu"); form.style.removeProperty("--i");
+      popin.querySelector(".popin-corps").appendChild(form);
+      popin.showModal();
+    });
+  });
+  popin.querySelector(".popin-ferme").addEventListener("click", function () { popin.close(); });
+  popin.addEventListener("click", function (e) { if (e.target === popin) popin.close(); });
+  popin.addEventListener("close", function () { place.parentNode.insertBefore(form, place.nextSibling); });
+})();
+</script>
+<script>
+/* Fine barre dorée sur le bord droit : elle montre où on en est dans la page pendant le défilement, puis s'efface. */
+(function () {
+  var barre = document.querySelector(".defile"), trait = barre && barre.querySelector("i"), repos = 0;
+  if (!barre) return;
+  window.addEventListener("scroll", function () {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    trait.style.transform = "scaleY(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")";
+    barre.classList.add("actif");
+    clearTimeout(repos);
+    repos = setTimeout(function () { barre.classList.remove("actif"); }, 900);
+  }, { passive: true });
 })();
 </script>
 </body>
