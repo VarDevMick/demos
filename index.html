@@ -96,7 +96,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--corail)
 .trace i{position:relative;z-index:1;display:block;width:var(--w);height:var(--h);border-radius:7px;overflow:hidden;border:1.5px solid rgba(214,179,110,.6);background:rgba(255,255,255,.04);box-shadow:0 14px 30px rgba(0,0,0,.35)}
 .trace li:first-child i{border-style:dashed}
 .trace i svg{display:block;width:100%;height:100%}
-.trace li+li::before{content:"";position:absolute;top:calc(var(--h) / 2 - 1px);right:calc(50% + var(--w) / 2 + var(--g));width:calc(100% - var(--w) - var(--g) * 2);border-top:2px dotted var(--corail)}
+.trace li+li::before{content:"";position:absolute;top:calc(var(--h) / 2 - 1px);right:calc(50% + var(--w) / 2 + var(--g));width:calc(100% - var(--w) - var(--g) * 2);border-top:2px solid var(--corail)}
 .trace li+li::after{content:"";position:absolute;top:calc(var(--h) / 2 - 4.5px);right:calc(50% + var(--w) / 2 + var(--g));width:7px;height:7px;border-top:2px solid var(--corail);border-right:2px solid var(--corail);transform:rotate(45deg)}
 .trace b{font:700 15.5px/1.25 var(--titre);color:#fff;max-width:9.5em}
 .trace p{margin-top:28px;text-align:center;font:500 15px/1.2 var(--texte);letter-spacing:.14em;text-transform:uppercase;color:var(--corail)}
@@ -120,7 +120,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--corail)
 .trace ol{grid-template-columns:minmax(0,1fr);gap:var(--pas)}
 .trace li{flex-direction:row;align-items:center;text-align:left;gap:22px}
 .trace b{max-width:none}
-.trace li+li::before{top:calc(var(--pas) * -1 + var(--g));right:auto;left:calc(var(--w) / 2 - 1px);width:0;height:calc(var(--pas) - var(--g) * 2 - 4px);border-top:0;border-left:2px dotted var(--corail);animation-name:tire-v}
+.trace li+li::before{top:calc(var(--pas) * -1 + var(--g));right:auto;left:calc(var(--w) / 2 - 1px);width:0;height:calc(var(--pas) - var(--g) * 2 - 4px);border-top:0;border-left:2px solid var(--corail);animation-name:tire-v}
 .trace li+li::after{top:calc(var(--g) * -1 - 8px);right:auto;left:calc(var(--w) / 2 - 4.5px);transform:rotate(135deg)}
 .accroche:has(.trace){grid-template-columns:minmax(0,1fr) auto;gap:56px}.accroche .trace{justify-self:end;margin:0}
 }
@@ -210,6 +210,11 @@ h2{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.08}
 .fantome{position:fixed;z-index:69;pointer-events:none;overflow:hidden;background:linear-gradient(135deg,#fdf2df,#f5ddb8);border:1px solid rgba(176,126,58,.22);box-shadow:0 18px 40px rgba(120,80,30,.2)}
 .fantome-av{position:absolute;border-radius:50%;overflow:hidden;background:var(--ciel);border:3px solid #fff;box-sizing:border-box}
 .fantome-av svg{display:block;width:100%;height:100%}
+.fantome-contenu{display:block;margin:0;position:absolute;left:0;top:0}
+.fantome-contenu .signature{margin:0;background:none;border:0;box-shadow:none;opacity:1}
+.fantome-contenu .moi-portrait{visibility:hidden}
+.fantome-rond{position:fixed;z-index:69;pointer-events:none;border-radius:50%;overflow:hidden;background:var(--ciel);border:3px solid #fff;box-sizing:border-box;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.fantome-rond svg{display:block;width:100%;height:100%}
 .popin{border:0;padding:0;background:transparent;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
 .popin::backdrop{background:rgba(20,18,15,.62);backdrop-filter:blur(3px)}
 .popin[open]{animation:popin-in .35s cubic-bezier(.2,.9,.3,1.1)}
@@ -282,6 +287,9 @@ main section+section{border-top:1px solid var(--trait)}
 .deuxprix dd span{font:600 16px/1 var(--texte);letter-spacing:0}
 .deuxprix dd small{display:block;white-space:normal;font:500 14px/1.3 var(--texte);letter-spacing:0;color:var(--gris);margin-top:5px}
 .phare .deuxprix dt,.phare .deuxprix dd small{color:#c6d6cc}
+.offre-tete{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.montant{margin:0;font:800 24px/1.1 var(--titre);letter-spacing:-.02em;white-space:nowrap}
+.montant span,.abo-prix span{font-size:.62em;font-weight:700;letter-spacing:0}
 .offre ul{list-style:none;margin:22px 0 26px;padding:0;font-size:15.5px}
 .offre li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--trait)}
 .phare li{border-top-color:rgba(255,255,255,.16)}
@@ -555,8 +563,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="offres">
       <article class="offre">
-        <h3>Essentiel</h3>
-        <dl class="deuxprix"><div><dd>590 € HT</dd></div></dl>
+        <div class="offre-tete"><h3>Essentiel</h3><p class="montant">590€ <span>HT</span></p></div>
         <ul>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Une page, adaptée mobile</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Présentation et photos</li>
@@ -568,8 +575,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       </article>
       <article class="offre phare">
         <span class="conseil">Le plus complet</span>
-        <h3>Pro</h3>
-        <dl class="deuxprix"><div><dd>990 € HT</dd></div></dl>
+        <div class="offre-tete"><h3>Pro</h3><p class="montant">990€ <span>HT</span></p></div>
         <ul>
           <li class="inclut"><svg aria-hidden="true"><use href="#ok"/></svg>Formule Essentiel incluse</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Formulaire de demandes en ligne</li>
@@ -579,8 +585,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
         </ul>
       </article>
       <article class="offre mesure">
-        <h3>Options</h3>
-        <dl class="deuxprix"><div><dd>Sur devis</dd></div></dl>
+        <div class="offre-tete"><h3>Options</h3><p class="montant">Sur devis</p></div>
         <ul>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Vente en ligne de vos produits</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Réservation avec paiement</li>
@@ -592,7 +597,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       <div class="abo-tete">
         <span class="abo-badge">Optionnel</span>
         <h3>Abonnement</h3>
-        <p class="abo-prix">49 € HT<small>par mois · engagement 12 mois</small></p>
+        <p class="abo-prix">49€ <span>HT</span><small>par mois · engagement 12 mois</small></p>
       </div>
       <ul>
         <li><svg aria-hidden="true"><use href="#ok"/></svg>Hébergement du site</li>
@@ -783,62 +788,105 @@ document.getElementById("demande").addEventListener("submit", function (e) {
   if (portrait) bulle.querySelector("span").appendChild(portrait.querySelector("svg").cloneNode(true));
   if (!carte || !("IntersectionObserver" in window)) { bulle.classList.remove("cache"); return; }
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches || !document.body.animate;
-  var passe = false, contactVu = false, visible = false, enCours = null;
+  var passe = false, contactVu = false, lieu = "carte", enCours = null;
+  var rond = contact && contact.querySelector(".contact-moi .moi-portrait");
   var DUREE = 750;
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function mix(a, b, k) { return a + (b - a) * k; }
   function net(el, fn) { var t = el.style.transition; el.style.transition = "none"; fn(); void el.offsetWidth; el.style.transition = t; }
-  /* La forme suit la carte et la bulle à chaque image : si on continue à défiler pendant l'effet, rien ne saute. */
+  /* En descendant : la carte se détache là où elle est (encore entière à l'écran), son contenu s'efface,
+     et elle glisse jusqu'au coin en gardant le portrait. En remontant : la bulle rejoint la carte là où elle revient. */
   function morph(versBulle, fin) {
+    var c0 = carte.getBoundingClientRect(), p0 = portrait.getBoundingClientRect();
+    var px = p0.left - c0.left, py = p0.top - c0.top, pw = p0.width;
     var f = document.createElement("div"); f.className = "fantome";
+    var fond = document.createElement("div"); fond.className = "intro fantome-contenu";
+    var copie = carte.cloneNode(true); copie.style.opacity = ""; copie.style.width = c0.width + "px"; copie.style.height = c0.height + "px";
+    fond.appendChild(copie); f.appendChild(fond);
     var av = document.createElement("div"); av.className = "fantome-av";
     av.appendChild(portrait.querySelector("svg").cloneNode(true)); f.appendChild(av); document.body.appendChild(f);
     var debut = null, raf = 0;
     function image(now) {
       if (debut === null) debut = now;
       var t = Math.min(1, (now - debut) / DUREE), e = ease(t), k = versBulle ? e : 1 - e;
-      var c = carte.getBoundingClientRect(), p = portrait.getBoundingClientRect(), b = bulle.getBoundingClientRect();
-      var w = mix(c.width, b.width, k), h = mix(c.height, b.height, k);
+      var c = versBulle ? c0 : carte.getBoundingClientRect(), b = bulle.getBoundingClientRect();
       f.style.left = mix(c.left, b.left, k) + "px"; f.style.top = mix(c.top, b.top, k) + "px";
-      f.style.width = w + "px"; f.style.height = h + "px"; f.style.borderRadius = mix(22, b.width / 2, k) + "px";
-      var s = mix(p.width, b.width, k);
+      f.style.width = mix(c.width, b.width, k) + "px"; f.style.height = mix(c.height, b.height, k) + "px";
+      f.style.borderRadius = mix(22, b.width / 2, k) + "px";
+      fond.style.opacity = versBulle ? Math.max(0, 1 - t / .3) : Math.max(0, (t - .7) / .3);
+      var s = mix(pw, b.width, k);
       av.style.width = av.style.height = s + "px";
-      av.style.left = mix(p.left - c.left, -1, k) + "px"; av.style.top = mix(p.top - c.top, -1, k) + "px";
+      av.style.left = mix(px, -1, k) + "px"; av.style.top = mix(py, -1, k) + "px";
       if (t < 1) { raf = requestAnimationFrame(image); return; }
       fin();
       requestAnimationFrame(function () { requestAnimationFrame(function () { f.remove(); }); });
     }
-    raf = requestAnimationFrame(image);
+    image(performance.now()); /* première image tout de suite : la forme ne s'affiche jamais hors place */
     return function () { cancelAnimationFrame(raf); f.remove(); };
   }
   function montreBulle(oui) { net(bulle, function () { bulle.classList.toggle("cache", !oui); }); }
   function montreCarte(oui) { net(carte, function () { carte.style.opacity = oui ? "" : "0"; }); }
-  function etat(versCarte) {
-    var doit = passe && !contactVu;
-    if (doit === visible) return;
-    visible = doit;
-    if (enCours) { enCours(); enCours = null; }
-    if (calme || !versCarte) {
-      montreBulle(doit); montreCarte(!doit);
-      if (!calme && doit) bulle.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" });
-      return;
+  function pop() { bulle.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" }); }
+  /* Le portrait est à un seul endroit à la fois : la carte, la bulle du coin ou l'avatar du contact. */
+  function poser(l) {
+    montreBulle(l === "bulle"); montreCarte(l !== "bulle");
+    if (rond) rond.style.visibility = l === "bulle" ? "hidden" : "";
+  }
+  /* De la bulle à l'avatar du contact (ou l'inverse) : un rond qui suit les deux à chaque image. */
+  function vol(versContact, fin) {
+    var f = document.createElement("div"); f.className = "fantome-rond";
+    f.appendChild(portrait.querySelector("svg").cloneNode(true)); document.body.appendChild(f);
+    var debut = null, raf = 0;
+    function image(now) {
+      if (debut === null) debut = now;
+      var t = Math.min(1, (now - debut) / DUREE), e = ease(t), k = versContact ? e : 1 - e;
+      var a = bulle.getBoundingClientRect(), b = rond.getBoundingClientRect();
+      f.style.left = mix(a.left, b.left, k) + "px"; f.style.top = mix(a.top, b.top, k) + "px";
+      f.style.width = f.style.height = mix(a.width, b.width, k) + "px";
+      if (t < 1) { raf = requestAnimationFrame(image); return; }
+      fin();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { f.remove(); }); });
     }
-    if (doit) {
-      montreCarte(false);
-      enCours = morph(true, function () { montreBulle(true); enCours = null; });
+    image(performance.now());
+    return function () { cancelAnimationFrame(raf); f.remove(); };
+  }
+  function etat(anime) {
+    var cible = contactVu && rond ? "contact" : passe ? "bulle" : "carte";
+    if (cible === lieu) return;
+    var de = lieu; lieu = cible;
+    if (enCours) { enCours(); enCours = null; }
+    var r = carte.getBoundingClientRect(), loin = r.bottom < r.height * .5 || r.top > innerHeight;
+    var fini = function () { poser(cible); enCours = null; };
+    if (!calme && anime && de === "carte" && cible === "bulle" && !loin) {
+      if (rond) rond.style.visibility = "hidden";
+      enCours = morph(true, fini); montreCarte(false);
+    } else if (!calme && anime && de === "bulle" && cible === "carte" && !loin) {
+      montreBulle(false); enCours = morph(false, fini);
+    } else if (!calme && anime && (de === "bulle" && cible === "contact" || de === "contact" && cible === "bulle")) {
+      montreBulle(false); rond.style.visibility = "hidden";
+      enCours = vol(cible === "contact", fini);
     } else {
-      montreBulle(false);
-      enCours = morph(false, function () { montreCarte(true); enCours = null; });
+      poser(cible);
+      if (!calme && cible === "bulle") pop();
     }
   }
-  /* Un écart entre le seuil d'aller et celui de retour évite que l'effet se déclenche en boucle à la limite. */
-  new IntersectionObserver(function (e) {
-    var r = e[0].boundingClientRect, q = e[0].intersectionRatio;
-    if (!passe && r.top < 0 && q < 0.45) passe = true;
-    else if (passe && (r.top >= 0 || q > 0.65)) passe = false;
-    etat(true);
-  }, { threshold: [0, 0.2, 0.45, 0.65, 0.85, 1] }).observe(carte);
-  if (contact) new IntersectionObserver(function (e) { contactVu = e[0].isIntersecting; etat(false); }, { threshold: 0.15 }).observe(contact);
+  /* L'effet part quand la carte arrive en haut de l'écran, encore entière ; il revient quand elle redescend nettement. */
+  var attente = false;
+  function verifie(anime) {
+    attente = false;
+    var r = carte.getBoundingClientRect(), haut = Math.min(90, innerHeight * .12);
+    if (!passe && r.top < haut) passe = true;
+    else if (passe && r.top > haut + 130) passe = false;
+    if (rond) {
+      var q = rond.getBoundingClientRect();
+      if (!contactVu && q.bottom < innerHeight - 40) contactVu = true;
+      else if (contactVu && q.top > innerHeight - 60) contactVu = false;
+    }
+    etat(anime);
+  }
+  verifie(false);
+  addEventListener("scroll", function () { if (!attente) { attente = true; requestAnimationFrame(function () { verifie(true); }); } }, { passive: true });
+  addEventListener("resize", function () { verifie(false); });
 })();
 </script>
 <script>
