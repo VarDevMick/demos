@@ -162,6 +162,10 @@ h2{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.08}
 .exemples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 26px}
 #exemples{overflow:hidden}
 .tete h2 em{font-style:normal;color:var(--corail-fonce)}
+#exemples .intro h2 em{position:relative;white-space:nowrap}
+#exemples .intro h2 em::after{content:"";position:absolute;left:-1%;right:-3%;bottom:-.2em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14C55 5 125 4 197 9' fill='none' stroke='%23d6b36e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;pointer-events:none}
+.anim #exemples .intro .tete.revele h2 em::after{clip-path:inset(0 100% 0 0)}
+.anim #exemples .intro .tete.revele.vu h2 em::after{clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.65,0,.25,1) .5s}
 /* Signature sous les exemples : qui fait les sites */
 .signature{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 36px;margin-top:46px;padding:22px 30px;border-radius:18px;background:var(--nuit);color:#fff}
 .signature .moi{margin-top:0;gap:16px}
@@ -188,7 +192,7 @@ h2{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.08}
 @media (max-width:1180px){.intro .signature{justify-self:start;flex-wrap:nowrap;width:fit-content;max-width:100%}.intro .signature ul{flex-direction:column;gap:11px}}
 @media (min-width:1181px){.intro .signature{flex-wrap:nowrap}.intro .signature ul{flex-direction:column;gap:11px}}
 @media (max-width:1180px){.intro{grid-template-columns:minmax(0,1fr)}.intro .signature{justify-self:start}}
-@media (max-width:640px){.intro{margin-bottom:32px;gap:20px}.intro .signature{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:16px;padding:18px 16px;max-width:100%}.intro .signature li{font-size:13.5px;padding:8px 12px 8px 10px}.intro .signature .moi-portrait{width:64px;height:64px}.intro .signature .moi span{max-width:96px;font-size:12px}}
+@media (max-width:640px){.intro{margin-bottom:28px;gap:26px}.intro .signature{order:-1}.intro .signature{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:16px;padding:18px 16px;max-width:100%}.intro .signature li{font-size:13.5px;padding:8px 12px 8px 10px}.intro .signature .moi-portrait{width:64px;height:64px}.intro .signature .moi span{max-width:96px;font-size:12px}}
 .intro .signature li{--r:-2deg;background:#ffe27a;color:#3b2b12;padding:10px 16px 10px 13px;border-radius:3px 3px 12px 3px;box-shadow:0 8px 16px rgba(90,60,20,.16);transform:rotate(var(--r))}
 .intro .signature li:nth-child(2){--r:1.6deg;background:#ffcdb8}
 .intro .signature li:nth-child(3){--r:-1deg;background:#cfeebd}
@@ -292,6 +296,18 @@ main section+section{border-top:1px solid var(--trait)}
 .choix b{display:block;font:800 18px/1.25 var(--titre);margin-bottom:6px}
 .choix p{color:var(--gris);font-size:15.5px}
 .note{font-size:14.5px;color:var(--gris);margin-top:22px}
+.abo{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 44px;align-items:center;padding:28px 34px;border-radius:18px;background:#fff;border:1px solid var(--trait)}
+.abo-tete{grid-row:span 2;align-self:stretch;justify-content:center;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-right:44px;border-right:1px solid var(--trait)}
+.abo-badge{font:700 12px/1 var(--titre);letter-spacing:.08em;text-transform:uppercase;color:var(--corail-fonce);background:#fbf1de;padding:6px 10px;border-radius:99px}
+.abo h3{font-weight:800;font-size:22px;margin-top:6px}
+.abo-prix{margin:0;font:800 28px/1.1 var(--titre)}
+.abo-prix small{display:block;font:500 14px/1.4 var(--texte);color:var(--gris);margin-top:4px}
+.abo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15.5px}
+.abo li{display:flex;gap:9px;align-items:center}
+.abo li svg{width:16px;height:16px;flex:none;color:var(--corail)}
+.abo-pied{grid-column:2;margin:0;font-size:14.5px;color:var(--gris)}
+.abo-pied b{color:var(--encre)}
+@media (max-width:760px){.abo{grid-template-columns:minmax(0,1fr);padding:22px}.abo-tete{grid-row:auto;padding-right:0;border-right:0;padding-bottom:16px;border-bottom:1px solid var(--trait)}.abo ul{flex-direction:column}.abo-pied{grid-column:auto}}
 .note p{margin:0 0 6px}
 .note b{color:var(--encre)}
 .option{font-size:14.5px;line-height:1.45;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.08);color:#c6d6cc}
@@ -544,27 +560,25 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     <div class="offres">
       <article class="offre">
         <h3>Essentiel</h3>
-        <dl class="deuxprix"><div><dt>Création</dt><dd>590 € HT</dd></div><div><dt>Abonnement</dt><dd>39 € HT<small>par mois, réglé à l'année</small></dd></div></dl>
+        <dl class="deuxprix"><div><dt>Création</dt><dd>590 € HT</dd></div></dl>
         <ul>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Une page, adaptée mobile</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Présentation et photos</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Liste de vos services</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Avis, horaires, itinéraire</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Bouton d'appel direct</li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg>Petites modifications incluses</li>
         </ul>
       </article>
       <article class="offre phare">
         <span class="conseil">Le plus complet</span>
         <h3>Pro</h3>
-        <dl class="deuxprix"><div><dt>Création</dt><dd>990 € HT</dd></div><div><dt>Abonnement</dt><dd>59 € HT<small>par mois, réglé à l'année</small></dd></div></dl>
+        <dl class="deuxprix"><div><dt>Création</dt><dd>990 € HT</dd></div></dl>
         <ul>
           <li class="inclut"><svg aria-hidden="true"><use href="#ok"/></svg>Formule Essentiel incluse</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Formulaire de demandes en ligne</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Plusieurs pages</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Suivi Google</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Bilan mensuel des visites</li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg>Modifications prioritaires</li>
         </ul>
       </article>
       <article class="offre mesure">
@@ -577,9 +591,18 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
         </ul>
       </article>
     </div>
-    <div class="note">
-      <p><b>Le site vous appartient.</b> L'abonnement couvre l'hébergement, la maintenance et votre adresse en .fr ou .com.</p>
-      <p><b>L'abonnement se règle à l'année.</b> Vous arrêtez quand vous voulez : le site reste en ligne jusqu'à la fin de l'année payée.</p>
+    <div class="abo">
+      <div class="abo-tete">
+        <span class="abo-badge">Optionnel</span>
+        <h3>Abonnement</h3>
+        <p class="abo-prix">49 € HT<small>par mois · engagement 12 mois</small></p>
+      </div>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>Hébergement du site</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>Maintenance et mises à jour</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>Votre adresse en .fr ou .com</li>
+      </ul>
+      <p class="abo-pied"><b>Le site vous appartient.</b> Réglé à l'année. Vous arrêtez quand vous voulez : le site reste en ligne jusqu'à la fin de l'année payée.</p>
     </div>
   </div>
 </section>
@@ -680,7 +703,7 @@ document.getElementById("demande").addEventListener("submit", function (e) {
 /* Apparition des blocs au défilement, et haut de page qui glisse en parallaxe ; rien ne bouge si l'utilisateur limite les animations. */
 (function () {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var sel = "main .tete, .qui .cadre > div:first-child, .atouts li, .ex, .signature, .intro .signature li, .etapes li, .inclus-grille li, .offre, .note, .contact .cadre > div, #demande";
+  var sel = "main .tete, .qui .cadre > div:first-child, .atouts li, .ex, .signature, .intro .signature li, .etapes li, .inclus-grille li, .offre, .abo, .contact .cadre > div, #demande";
   var els = Array.prototype.slice.call(document.querySelectorAll(sel));
   els.forEach(function (el) {
     var freres = Array.prototype.filter.call(el.parentNode.children, function (c) { return els.indexOf(c) > -1; });
