@@ -310,6 +310,8 @@ main section.pro{position:relative}
 .pastille-pro{position:absolute;top:12px;right:12px;z-index:5;font:600 10.5px/1 var(--texte);letter-spacing:.14em;text-transform:uppercase;background:#141412;color:#fff;padding:6px 10px;border-radius:999px;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 @media (max-width:640px){.comparer-cols{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media (max-width:520px){.demo-barre{gap:8px;padding:0 8px}.bascule button{padding:8px 10px}.comparer-ouvrir{padding:9px 10px}}
+/* Une seule formule par démo : pas de choix Essentiel/Pro ni de comparaison */
+.bascule,.demo-barre button,#resume,.demo-barre .sep,.pastille-pro{display:none!important}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <!-- mesure d'audience sans cookies -->
@@ -336,8 +338,8 @@ main section.pro{position:relative}
 })();
 </script>
 </head>
-<body data-formule="essentiel">
-<div class="demo-barre"><span class="quoi">Démo, garage fictif · <span id="resume"></span></span><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div><button type="button" class="comparer-ouvrir" id="comparer-ouvrir" aria-haspopup="dialog">Comparer</button></div>
+<body data-formule="pro">
+<div class="demo-barre"><span class="quoi">Démo, garage fictif<span id="resume"></span></span><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div><button type="button" class="comparer-ouvrir" id="comparer-ouvrir" aria-haspopup="dialog">Comparer</button></div>
 <dialog class="comparer" id="comparer" aria-labelledby="comparer-titre"><div class="comparer-in">
   <div class="comparer-tete">
     <div><p class="comparer-sur">Démonstration · les deux formules</p><h2 id="comparer-titre">Ce que le Pro ajoute à l'Essentiel</h2></div>
@@ -731,7 +733,7 @@ dlg.querySelectorAll(".comparer-choix").forEach(b => b.addEventListener("click",
 document.querySelectorAll("main section.pro").forEach(s => {
   const p = document.createElement("span"); p.className = "pastille-pro"; p.textContent = "+ Pro"; p.setAttribute("aria-hidden", "true"); s.prepend(p);
 });
-formule("essentiel");
+formule("pro");
 
 /* Carrousel des avis : flèches et glissement au doigt, sans défilement automatique */
 function majCarrousels(){ document.querySelectorAll("[data-carrousel]").forEach(c => c._maj && c._maj()); }

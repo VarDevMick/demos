@@ -453,6 +453,8 @@ body[data-formule=pro] .pastille-pro{display:inline-block}
 @media (prefers-reduced-motion:reduce){.comparer,.cmp-fermer,.cmp-voir{transition:none}}
 :root{--cmp-fond:var(--papier);--cmp-carte:var(--blanc);--cmp-encre:var(--encre);--cmp-doux:var(--encre-2);--cmp-trait:var(--trait);--cmp-accent:var(--terre);--cmp-rayon:0px;--cmp-rayon-btn:0px;--cmp-texte:var(--texte);--cmp-titre:800 30px/1.05 var(--titre)}
 .cmp-etq,.cmp-voir,.cmp-ici{font-family:var(--titre)}
+/* Une seule formule par démo : pas de choix Essentiel/Pro ni de comparaison */
+.bascule,.demo-barre button,#resume,.demo-barre .sep,.pastille-pro{display:none!important}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <!-- mesure d'audience sans cookies -->
@@ -479,7 +481,7 @@ body[data-formule=pro] .pastille-pro{display:inline-block}
 })();
 </script>
 </head>
-<body data-formule="essentiel">
+<body data-formule="pro">
 <div class="demo-barre"><span class="quoi">Démo, hébergement fictif<span class="sep"> · </span><span id="resume"></span></span><button type="button" class="comparer" id="ouvrir-comparer" aria-haspopup="dialog">Comparer</button><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div></div>
 
 <header>
@@ -1019,7 +1021,7 @@ document.addEventListener("click", e => {
   if (!s) return;
   e.preventDefault(); page(s.dataset.page, t);
 });
-formule("essentiel");
+formule("pro");
 
 /* Avis : défilement horizontal, flèches désactivées aux extrémités, pas de lecture automatique */
 const piste = document.getElementById("piste"), prec = document.getElementById("avis-prec"), suiv = document.getElementById("avis-suiv");

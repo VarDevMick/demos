@@ -310,6 +310,8 @@ dialog.comparer::backdrop{background:rgba(16,20,23,.7)}
   .carte:hover{transform:none}
   .porte:hover img,.galerie figure:hover img{transform:none}
 }
+/* Une seule formule par démo : pas de choix Essentiel/Pro ni de comparaison */
+.bascule,.demo-barre button,#resume,.demo-barre .sep,.pastille-pro{display:none!important}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <!-- mesure d'audience sans cookies -->
@@ -348,7 +350,7 @@ dialog.comparer::backdrop{background:rgba(16,20,23,.7)}
 </svg>
 
 <div class="demo-barre">
-  <span class="quoi">Démo, entreprise fictive · <span id="resume"></span></span>
+  <span class="quoi">Démo, entreprise fictive<span id="resume"></span></span>
   <button type="button" class="btn-comparer" id="ouvrir-comparer" aria-haspopup="dialog">Comparer</button>
   <div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div>
 </div>
