@@ -406,6 +406,8 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   form{padding:24px 20px}
   .telephone{transform:none}
   .accroche{padding-top:28px;gap:0}
+  .accroche>div:first-child{display:contents}
+  .accroche .actions{order:2;margin-top:30px}
   .actions{margin-top:22px;gap:10px}
   .visuel.eventail{margin-top:26px}
 }
@@ -427,6 +429,20 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   .eventail .pastille{left:0;bottom:0;padding:10px 14px;font-size:12px}
   .eventail .pastille b{font-size:21px}
 }
+@media(max-width:760px){.offre{padding:22px 20px}.offre ul{margin:14px 0 0}.offre li{padding:8px 0}.offres{gap:14px}}
+/* Espacements : une seule échelle pour toute la page */
+:root{--es:clamp(56px,6.5vw,88px);--et:32px;--eg:44px;--eb:20px}
+@media(max-width:640px){:root{--es:56px;--et:24px;--eg:32px;--eb:14px}}
+section{padding-block:var(--es)}
+.accroche{padding-bottom:var(--es)}
+.tete,#tarifs .tete{margin-bottom:var(--et)}
+#exemples .intro{margin-bottom:var(--eg);row-gap:var(--et)}
+#exemples .intro .tete{margin:0}
+.fictif{margin-top:var(--eb)}
+.offres{gap:var(--eb)}
+.abo,.bandeau{margin-top:var(--eb)}
+.contact .cadre{gap:var(--eg)}
+.contact-moi{margin-top:var(--et);padding-top:var(--et)}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <!-- mesure d'audience sans cookies -->
