@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sites web pour artisans</title>
-<meta name="description" content="mikv crée des sites web simples pour artisans et commerces. Tarifs clairs : création puis abonnement annuel, nom de domaine et hébergement inclus.">
+<meta name="description" content="Sites web simples pour artisans et commerces. Maquette gratuite, prix clairs, le site vous appartient.">
 <meta name="claude:search" content="Brouillon de la page d'accueil VarDev : sites web pour artisans et commerces. Présentation de l'offre, déroulé en trois étapes, ce qui est inclus, les trois formules Essentiel, Pro et Sur devis avec leurs prix, et contact par email.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1d1b'/%3E%3Ctext x='27' y='44' font-family='Arial Black,Arial,sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23fff'%3Em%3C/text%3E%3Ccircle cx='52' cy='39' r='5' fill='%23d6b36e'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="64x64" href="icone-64.png">
@@ -52,7 +52,7 @@ a{color:inherit}
 .haut .barre{position:fixed;top:0;left:0;right:0;z-index:60;padding-inline:max(clamp(20px,4vw,40px),calc(50% - 540px));transition:background .25s,padding .25s,box-shadow .25s}
 .haut .barre.colle{padding-block:11px;background:rgba(31,29,27,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.22)}
 .haut > .cadre{padding-top:82px}
-.accroche{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,8vw,104px)}
+.accroche{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end;padding-top:clamp(20px,3vw,44px);padding-bottom:clamp(56px,8vw,104px)}
 .sur{font:600 12.5px/1 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--corail-fonce);margin-bottom:20px}
 h1{font-weight:800;font-size:clamp(38px,6vw,72px);line-height:1.02}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--corail) 62%,var(--corail) 92%,transparent 92%)}
@@ -90,6 +90,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--corail)
 .pastille b{display:block;font:800 26px/1 var(--titre);letter-spacing:-.02em}
 .eventail{width:min(100%,440px);height:330px}
 /* Tracé en trois temps : on échange, le site, la fiche Google */
+.haut .actions{margin-top:30px}
 .trace{--w:124px;--h:78px;--g:12px;width:100%;max-width:540px;justify-self:end;margin-bottom:0}
 .trace ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .trace li{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
@@ -321,6 +322,8 @@ main section+section{border-top:1px solid var(--trait)}
 @media (max-width:760px){.abo{grid-template-columns:minmax(0,1fr);padding:22px}.abo-tete{grid-row:auto;padding-right:0;border-right:0;padding-bottom:16px;border-bottom:1px solid var(--trait)}.abo ul{flex-direction:column}.abo-pied{grid-column:auto}}
 .note p{margin:0 0 6px}
 .note b{color:var(--encre)}
+.bandeau{margin:20px 0 0;padding:18px 24px;border-radius:14px;background:var(--brume);border:1px solid var(--trait);font-size:16px}
+.bandeau b{color:var(--encre)}
 .option{font-size:14.5px;line-height:1.45;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.08);color:#c6d6cc}
 .option b{color:#fff}
 .option a{color:var(--ciel);font-weight:600}
@@ -366,6 +369,11 @@ form .bouton{justify-content:center;cursor:pointer;font-size:16.5px}
 .gages li{display:flex;align-items:center;gap:7px}
 .gages svg{width:14px;height:14px;color:var(--corail-fonce)}
 #retour{min-height:1.5em;font-size:15px;font-weight:500;color:var(--corail-fonce)}
+.merci{display:none;padding:36px 8px;text-align:center;font-size:16px}
+.merci svg{width:44px;height:44px;color:var(--corail);margin-bottom:12px}
+.merci b{display:block;font-size:22px;color:var(--encre);margin-bottom:8px}
+#demande.envoye>*{display:none}
+#demande.envoye>.merci{display:block}
 
 footer{background:#151412;color:#b3aea7;padding-block:26px 34px;font-size:14px}
 footer .cadre{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
@@ -444,6 +452,26 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
   document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
 })();
 </script>
+<!-- formule Pro : le bouton retour du navigateur revient à la page d'avant -->
+<script>
+(function(){
+  var retour=false;
+  function pro(){return document.body&&document.body.dataset.formule==='pro'}
+  document.addEventListener('click',function(e){
+    if(retour||!pro()||!e.target.closest)return;
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href'),t=h.length>1&&document.querySelector(h);
+    if(t&&t.closest('[data-page]')&&location.hash!==h)history.pushState(null,'',h);
+  },true);
+  addEventListener('popstate',function(){
+    if(!pro())return;
+    var h=location.hash;
+    if(!h){var acc=document.querySelector('[data-page="accueil"][id]');h=acc?'#'+acc.id:'';}
+    var a=h&&document.querySelector('a[href="'+h+'"]');if(!a)return;
+    retour=true;a.click();retour=false;
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -465,12 +493,12 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       <a class="logo" href="#haut"><span>mikv<span style="color:#d6b36e">.</span></span></a>
       <nav class="menu" aria-label="Menu">
         <a href="#tarifs">Tarifs</a>
-        <a class="cta" href="#contact">Maquette gratuite</a>
       </nav>
     </header>
     <div class="accroche">
       <div>
-        <h1><span class="sur">Création de sites web</span> Un site qui vous amène des clients. <em>On vous cherche. Soyez visible.</em></h1>
+        <h1><span class="sur">Sites web pour artisans et commerces</span> Un site qui vous amène des clients. <em>On vous cherche. Soyez visible.</em></h1>
+        <div class="actions"><a class="bouton" href="#contact">Demander ma maquette</a></div>
       </div>
       <div class="visuel trace">
         <ol>
@@ -556,6 +584,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
         <figcaption class="leg"><div><b>Paysagiste</b><span>Réalisations, zone d'intervention, devis</span></div><a class="voir" href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener">Visiter</a></figcaption>
       </figure>
     </div>
+    <p class="fictif">Ces commerces sont imaginaires : voici ce que pourrait être le vôtre.</p>
   </div>
 </section>
 
@@ -568,23 +597,24 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       <article class="offre">
         <div class="offre-tete"><h3>Essentiel</h3><p class="montant">590€ <span>HT</span></p></div>
         <ul>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg>Une page, adaptée mobile</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Une page vitrine, adaptée mobile</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Présentation et photos</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Liste de vos services</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Avis, horaires, itinéraire</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Bouton d'appel direct</li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg>Hébergement 1 an inclus</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Référencé sur Google</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>1 mois de gestion offert</li>
         </ul>
       </article>
       <article class="offre phare">
         <span class="conseil">Le plus complet</span>
-        <div class="offre-tete"><h3>Pro</h3><p class="montant">990€ <span>HT</span></p></div>
+        <div class="offre-tete"><h3>Pro</h3><p class="montant">790€ <span>HT</span></p></div>
         <ul>
           <li class="inclut"><svg aria-hidden="true"><use href="#ok"/></svg>Formule Essentiel incluse</li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg>Formulaire de demandes en ligne</li>
           <li><svg aria-hidden="true"><use href="#ok"/></svg>Plusieurs pages</li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg>Suivi Google</li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg>Bilan mensuel des visites</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Formulaire de demandes en ligne</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Référencement renforcé</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>2 mois de gestion offerts</li>
         </ul>
       </article>
       <article class="offre mesure">
@@ -598,17 +628,18 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="abo">
       <div class="abo-tete">
-        <span class="abo-badge">Optionnel</span>
-        <div class="offre-tete"><h3>Abonnement</h3><p class="montant">49€ <span>HT</span></p></div>
-        <p class="abo-detail">par mois · engagement 12 mois</p>
+        <span class="abo-badge">En option</span>
+        <div class="offre-tete"><h3>Gestion du site</h3><p class="montant">39€ <span>HT/mois</span></p></div>
+        <p class="abo-detail">Sans engagement</p>
       </div>
       <ul>
-        <li><svg aria-hidden="true"><use href="#ok"/></svg>Hébergement du site</li>
-        <li><svg aria-hidden="true"><use href="#ok"/></svg>Maintenance et mises à jour</li>
-        <li><svg aria-hidden="true"><use href="#ok"/></svg>Nom de domaine en .fr ou .com</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>Jusqu'à 2 h de modifications par mois : textes, photos, horaires, prix</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>Mises à jour techniques et de sécurité</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>Vérification régulière de votre site : mise en ligne, affichage, liens</li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg>Bilan mensuel des visites</li>
       </ul>
-      <p class="abo-pied"><b>Le site vous appartient.</b> Réglé à l'année. Vous arrêtez quand vous voulez : le site reste en ligne jusqu'à la fin de l'année payée.</p>
     </div>
+    <p class="bandeau"><b>Hébergement et nom de domaine :</b> 1re année offerte, puis <b>89€ HT par an</b>.</p>
   </div>
 </section>
 
@@ -669,6 +700,7 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
       <button class="bouton" type="submit"><svg aria-hidden="true"><use href="#mail"/></svg>Envoyer ma demande</button>
       <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p id="retour" role="status"></p>
+      <div class="merci" role="status"><svg aria-hidden="true"><use href="#ok"/></svg><b>Merci, votre demande est bien partie.</b>Je regarde votre commerce et je vous réponds par email.</div>
     </form>
   </div>
 </section>
@@ -716,7 +748,8 @@ document.getElementById("demande").addEventListener("submit", function (e) {
   }).then(function (r) { return r.json(); }).then(function (d) {
     if (!d.success) throw new Error(d.message);
     form.reset();
-    retour.textContent = "Merci, votre demande est bien partie. Je vous réponds par email.";
+    retour.textContent = "";
+    form.classList.add("envoye");
   }).catch(function () {
     messagerie();
   }).then(function () { bouton.disabled = false; });

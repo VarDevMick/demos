@@ -55,6 +55,26 @@ footer{background:#151412;color:#b3aea7;padding-block:26px 34px;font-size:14px}
   document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
 })();
 </script>
+<!-- formule Pro : le bouton retour du navigateur revient à la page d'avant -->
+<script>
+(function(){
+  var retour=false;
+  function pro(){return document.body&&document.body.dataset.formule==='pro'}
+  document.addEventListener('click',function(e){
+    if(retour||!pro()||!e.target.closest)return;
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href'),t=h.length>1&&document.querySelector(h);
+    if(t&&t.closest('[data-page]')&&location.hash!==h)history.pushState(null,'',h);
+  },true);
+  addEventListener('popstate',function(){
+    if(!pro())return;
+    var h=location.hash;
+    if(!h){var acc=document.querySelector('[data-page="accueil"][id]');h=acc?'#'+acc.id:'';}
+    var a=h&&document.querySelector('a[href="'+h+'"]');if(!a)return;
+    retour=true;a.click();retour=false;
+  });
+})();
+</script>
 </head>
 <body>
 <header>
