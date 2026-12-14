@@ -348,6 +348,26 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
   document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
 })();
 </script>
+<!-- formule Pro : le bouton retour du navigateur revient à la page d'avant -->
+<script>
+(function(){
+  var retour=false;
+  function pro(){return document.body&&document.body.dataset.formule==='pro'}
+  document.addEventListener('click',function(e){
+    if(retour||!pro()||!e.target.closest)return;
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href'),t=h.length>1&&document.querySelector(h);
+    if(t&&t.closest('[data-page]')&&location.hash!==h)history.pushState(null,'',h);
+  },true);
+  addEventListener('popstate',function(){
+    if(!pro())return;
+    var h=location.hash;
+    if(!h){var acc=document.querySelector('[data-page="accueil"][id]');h=acc?'#'+acc.id:'';}
+    var a=h&&document.querySelector('a[href="'+h+'"]');if(!a)return;
+    retour=true;a.click();retour=false;
+  });
+})();
+</script>
 </head>
 <body data-formule="essentiel">
 
@@ -366,7 +386,7 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
 <header class="tete">
   <div class="wrap">
     <a class="logo" href="#accueil"><svg aria-hidden="true"><use href="#i-feuille"/></svg><span><b>Delaunay Paysage</b><small>Jardins · Terrasses · Entretien</small></span></a>
-    <nav class="menu" aria-label="Menu">
+    <nav class="menu" aria-label="Menu"><a class="pro" href="#accueil">Accueil</a>
       <a href="#prestations">Prestations</a>
       <a href="#realisations">Réalisations</a>
       <a class="pro" href="#tarifs">Entretien et tarifs</a>
@@ -578,7 +598,7 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
         <li><span>Horaires</span><span>Du lundi au vendredi, 8 h à 18 h<br>Le samedi sur rendez-vous</span></li>
         <li><span>Visite</span><span>Gratuite, sur place, sous 10 jours</span></li>
       </ul>
-      <a class="btn fonce petit" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Fontenille+51990+Saint-Aur%C3%A8le">Itinéraire<svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      <a class="btn fonce petit" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire<svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
     </div>
 
     <div class="appel ess">
@@ -623,7 +643,7 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
       <div>
         <h3>Nous trouver</h3>
         <address>27 rue de Fontenille<br>51990 Saint-Aurèle</address>
-        <a class="lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Fontenille+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+        <a class="lien" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a>
       </div>
       <div>
         <h3>Nous appeler</h3>
@@ -648,7 +668,7 @@ dialog#comparer::backdrop{background:rgba(11,15,12,.7)}
 
 <div class="barre">
   <a class="ess fort" href="tel:+33639988560">Appeler</a>
-  <a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Fontenille+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+  <a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a>
   <a class="pro fort" href="#contact">Demander un devis</a>
   <a class="pro" href="tel:+33639988560">Appeler</a>
 </div>

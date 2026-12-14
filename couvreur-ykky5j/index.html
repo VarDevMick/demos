@@ -337,6 +337,26 @@ dialog.comparer::backdrop{background:rgba(16,20,23,.7)}
   document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
 })();
 </script>
+<!-- formule Pro : le bouton retour du navigateur revient à la page d'avant -->
+<script>
+(function(){
+  var retour=false;
+  function pro(){return document.body&&document.body.dataset.formule==='pro'}
+  document.addEventListener('click',function(e){
+    if(retour||!pro()||!e.target.closest)return;
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href'),t=h.length>1&&document.querySelector(h);
+    if(t&&t.closest('[data-page]')&&location.hash!==h)history.pushState(null,'',h);
+  },true);
+  addEventListener('popstate',function(){
+    if(!pro())return;
+    var h=location.hash;
+    if(!h){var acc=document.querySelector('[data-page="accueil"][id]');h=acc?'#'+acc.id:'';}
+    var a=h&&document.querySelector('a[href="'+h+'"]');if(!a)return;
+    retour=true;a.click();retour=false;
+  });
+})();
+</script>
 </head>
 <body data-formule="essentiel">
 
@@ -358,7 +378,7 @@ dialog.comparer::backdrop{background:rgba(16,20,23,.7)}
 <header class="entete">
   <div class="wrap">
     <a class="logo" href="#haut"><svg aria-hidden="true"><use href="#i-toit"/></svg><span><b>Couverture Aubrel</b><small>Couvreur-zingueur · Saint-Aurèle</small></span></a>
-    <nav class="menu" aria-label="Menu">
+    <nav class="menu" aria-label="Menu"><a class="pro" href="#haut">Accueil</a>
       <a href="#prestations">Prestations</a>
       <a class="pro" href="#realisations">Réalisations</a>
       <a class="pro" href="#tarifs">Tarifs et aides</a>
@@ -554,7 +574,7 @@ dialog.comparer::backdrop{background:rgba(16,20,23,.7)}
         <li>Saint-Aurèle</li><li>Reims</li><li>Tinqueux</li><li>Gueux</li><li>Rosnay</li><li>Thillois</li><li>Muizon</li><li>Jonchery-sur-Vesle</li><li>Fismes</li><li>Ville-en-Tardenois</li>
       </ul>
       <ul class="infos">
-        <li><span>Atelier</span><span>27 rue du Moulin, 51990 Saint-Aurèle · <a href="https://www.google.com/maps/dir/?api=1&destination=Rue+du+Moulin+51990+Saint-Aur%C3%A8le">Itinéraire</a></span></li>
+        <li><span>Atelier</span><span>27 rue du Moulin, 51990 Saint-Aurèle · <a href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a></span></li>
         <li><span>Téléphone</span><span><a href="tel:+33639982713">06 39 98 27 13</a></span></li>
         <li><span>Bureau</span><span>du lundi au vendredi, 8 h à 18 h</span></li>
         <li><span>Urgences</span><span>le samedi matin, par téléphone</span></li>
@@ -599,7 +619,7 @@ dialog.comparer::backdrop{background:rgba(16,20,23,.7)}
       <div>
         <h3>Nous trouver</h3>
         <address>27 rue du Moulin<br>51990 Saint-Aurèle</address>
-        <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+du+Moulin+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+        <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a>
       </div>
       <div>
         <h3>Nous appeler</h3>
@@ -625,7 +645,7 @@ dialog.comparer::backdrop{background:rgba(16,20,23,.7)}
 
 <div class="barre">
   <a class="fort ess" href="tel:+33639982713">Appeler</a>
-  <a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+du+Moulin+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+  <a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a>
   <a class="fort pro" href="#devis">Devis gratuit</a>
   <a class="pro" href="tel:+33639982713">Appeler</a>
 </div>

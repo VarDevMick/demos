@@ -337,6 +337,26 @@ main section.pro{position:relative}
   document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
 })();
 </script>
+<!-- formule Pro : le bouton retour du navigateur revient à la page d'avant -->
+<script>
+(function(){
+  var retour=false;
+  function pro(){return document.body&&document.body.dataset.formule==='pro'}
+  document.addEventListener('click',function(e){
+    if(retour||!pro()||!e.target.closest)return;
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href'),t=h.length>1&&document.querySelector(h);
+    if(t&&t.closest('[data-page]')&&location.hash!==h)history.pushState(null,'',h);
+  },true);
+  addEventListener('popstate',function(){
+    if(!pro())return;
+    var h=location.hash;
+    if(!h){var acc=document.querySelector('[data-page="accueil"][id]');h=acc?'#'+acc.id:'';}
+    var a=h&&document.querySelector('a[href="'+h+'"]');if(!a)return;
+    retour=true;a.click();retour=false;
+  });
+})();
+</script>
 </head>
 <body data-formule="pro">
 <div class="demo-barre"><span class="quoi">Démo, garage fictif<span id="resume"></span></span><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div><button type="button" class="comparer-ouvrir" id="comparer-ouvrir" aria-haspopup="dialog">Comparer</button></div>
@@ -386,7 +406,7 @@ main section.pro{position:relative}
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#211c18"/><path d="M9 11l8.2 18h5.6L31 11h-5.4L20 24.4 14.4 11z" fill="#d8501c"/></svg>
       <span><b>Garage Vauclin</b><small>Mécanique toutes marques</small></span>
     </a>
-    <nav aria-label="Menu"><a href="#prestations">Prestations</a><a href="#atelier">L'atelier</a><a class="pro" href="#forfaits">Forfaits</a><a class="ess" href="#avis">Avis</a><a class="ess" href="#acces">Horaires</a><a class="pro" href="#rdv">Rendez-vous</a></nav>
+    <nav aria-label="Menu"><a class="pro" href="#haut">Accueil</a><a href="#prestations">Prestations</a><a href="#atelier">L'atelier</a><a class="pro" href="#forfaits">Forfaits</a><a class="ess" href="#avis">Avis</a><a class="ess" href="#acces">Horaires</a><a class="pro" href="#rdv">Rendez-vous</a></nav>
     <a class="btn pro" href="#rdv">Prendre rendez-vous</a><a class="btn ess" href="tel:+33353014782">Appeler</a>
   </div>
 </header>
@@ -650,7 +670,7 @@ main section.pro{position:relative}
         <li>Parking clients devant l'atelier</li>
         <li>Dépôt des clés possible dès 7 h 30</li>
       </ul>
-      <a class="btn creux" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+      <a class="btn creux" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a>
     </div>
   </div>
 </section>
@@ -666,7 +686,7 @@ main section.pro{position:relative}
       <p class="pied-titre">Nous trouver</p>
       <p>12 rue de Reims<br>51990 Saint-Aurèle</p>
       <p>À 15 minutes de Reims, parking clients devant l'atelier.</p>
-      <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+      <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a>
     </div>
     <div>
       <p class="pied-titre">Horaires</p>
@@ -692,7 +712,7 @@ main section.pro{position:relative}
   </div>
 </footer>
 
-<div class="barre"><a class="pro fort" href="#rdv">Rendez-vous</a><a class="ess fort" href="tel:+33353014782">Appeler</a><a class="pro" href="tel:+33353014782">Appeler</a><a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Rue+de+Reims+51990+Saint-Aur%C3%A8le">Itinéraire</a></div>
+<div class="barre"><a class="pro fort" href="#rdv">Rendez-vous</a><a class="ess fort" href="tel:+33353014782">Appeler</a><a class="pro" href="tel:+33353014782">Appeler</a><a class="ess" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a></div>
 
 <script>
 

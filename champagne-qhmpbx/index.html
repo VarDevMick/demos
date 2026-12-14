@@ -65,6 +65,7 @@ nav a:hover{border-bottom-color:var(--or)}
 .descendre:hover{background:rgba(10,22,16,.7)}
 .descendre span{display:inline-block;animation:bouge 1.8s ease-in-out infinite}
 @keyframes bouge{50%{transform:translateY(4px)}}
+.descendre .pro{animation-name:glisse}@keyframes glisse{50%{transform:translateX(4px)}}
 
 @media (prefers-reduced-motion:reduce){.film h1,.film .surtitre,.accroche,.descendre span{animation:none}}
 .sombre{--encre:#eef0ea;--craie:#0d1a13;--vigne:#a8bca6;--trait:#2b3b31;--blanc:#14241b;background:radial-gradient(ellipse 60% 70% at 72% 45%,#1d3628 0%,#0d1a13 70%);color:var(--encre)}
@@ -274,6 +275,26 @@ dialog.cmp *{box-sizing:border-box}
   document.addEventListener('submit',function(e){envoi('demande_envoyee',{formulaire:e.target.id||''})},true);
 })();
 </script>
+<!-- formule Pro : le bouton retour du navigateur revient à la page d'avant -->
+<script>
+(function(){
+  var retour=false;
+  function pro(){return document.body&&document.body.dataset.formule==='pro'}
+  document.addEventListener('click',function(e){
+    if(retour||!pro()||!e.target.closest)return;
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href'),t=h.length>1&&document.querySelector(h);
+    if(t&&t.closest('[data-page]')&&location.hash!==h)history.pushState(null,'',h);
+  },true);
+  addEventListener('popstate',function(){
+    if(!pro())return;
+    var h=location.hash;
+    if(!h){var acc=document.querySelector('[data-page="accueil"][id]');h=acc?'#'+acc.id:'';}
+    var a=h&&document.querySelector('a[href="'+h+'"]');if(!a)return;
+    retour=true;a.click();retour=false;
+  });
+})();
+</script>
 </head>
 <body data-formule="pro">
 <div class="demo-barre"><span class="quoi">Démo, maison fictive<span id="resume"></span></span><div class="bascule" role="group" aria-label="Formule affichée"><button type="button" data-f="essentiel">Essentiel</button><button type="button" data-f="pro">Pro</button></div><button type="button" class="comparer" id="comparer" aria-haspopup="dialog">Comparer</button></div>
@@ -281,7 +302,7 @@ dialog.cmp *{box-sizing:border-box}
 <header>
   <div class="wrap">
     <a class="marque" href="#accueil">Vauclerc &amp; Fille<small>Récoltant-manipulant · Saint-Aurèle</small></a>
-    <nav aria-label="Menu">
+    <nav aria-label="Menu"><a class="pro" href="#accueil">Accueil</a>
       <a href="#cuvees">Les cuvées</a>
       <a href="#maison">La maison</a>
       <a href="#visites">Visites</a>
@@ -297,7 +318,7 @@ dialog.cmp *{box-sizing:border-box}
     <p class="surtitre">Champagne de vigneron · Vallée de l'Ardre · Depuis 1962</p>
     <h1 class="geant">Vauclerc <em>&amp;&nbsp;Fille</em></h1>
     <p class="accroche">Trois hectares de meunier, une seule famille.</p>
-    <a class="descendre" href="#cuvees">Découvrir nos cuvées <span aria-hidden="true">↓</span></a>
+    <a class="descendre" href="#cuvees">Découvrir nos cuvées <span class="ess" aria-hidden="true">↓</span><span class="pro" aria-hidden="true">→</span></a>
   </div>
   <button type="button" id="film-btn" class="film-btn" aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
   <p class="film-credit">Vidéo : Benjamin Drotos, Pexels</p>
@@ -405,7 +426,7 @@ dialog.cmp *{box-sizing:border-box}
       <div>
         <h3>Nous trouver</h3>
         <address>14 rue Saint Remy<br>51990 Saint-Aurèle</address>
-        <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Rue+Saint+Remy+51990+Saint-Aur%C3%A8le">Itinéraire</a>
+        <a class="pied-lien" href="https://www.google.com/maps/dir/?api=1&destination=Place+de+l%27%C3%89glise+89450+V%C3%A9zelay">Itinéraire</a>
       </div>
       <div>
         <h3>Nous appeler</h3>
