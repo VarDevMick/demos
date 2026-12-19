@@ -47,7 +47,8 @@ nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
 nav a:hover{border-bottom-color:var(--or)}
 
 .film{position:relative;background:var(--encre);color:var(--blanc);min-height:clamp(320px,52vw,520px);display:flex;align-items:flex-end;overflow:hidden}
-.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.film-texte{will-change:transform,opacity}
 .film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,16,.15) 0%,rgba(10,22,16,.35) 45%,rgba(10,22,16,.86) 100%)}
 .film-texte{position:relative;z-index:1;width:100%;padding-top:48px;padding-bottom:52px}
 .film .surtitre{color:#e6cf93}
@@ -313,7 +314,10 @@ dialog.cmp *{box-sizing:border-box}
 
 <main>
 <div class="film" id="accueil" data-page="accueil">
-  <video id="film" src="vignes.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="film" muted loop playsinline preload="auto" poster="film.jpg" aria-hidden="true">
+    <source src="film-m.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)">
+    <source src="film.mp4" type="video/mp4">
+  </video>
   <div class="wrap film-texte">
     <p class="surtitre">Champagne de vigneron · Vallée de l'Ardre · Depuis 1962</p>
     <h1 class="geant">Vauclerc <em>&amp;&nbsp;Fille</em></h1>
@@ -321,7 +325,7 @@ dialog.cmp *{box-sizing:border-box}
     <a class="descendre" href="#cuvees">Découvrir nos cuvées <span class="ess" aria-hidden="true">↓</span><span class="pro" aria-hidden="true">→</span></a>
   </div>
   <button type="button" id="film-btn" class="film-btn" aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-  <p class="film-credit">Vidéo : Benjamin Drotos, Pexels</p>
+  <p class="film-credit">Vidéos : Pexels</p>
 </div>
 
 <section class="portes pro" data-page="accueil" aria-label="Les rubriques du site">
@@ -650,6 +654,22 @@ fbtn.addEventListener("click", () => { if (film.paused) film.play().catch(() => 
 film.addEventListener("play", filmState); film.addEventListener("pause", filmState);
 if (!calm) film.play().catch(() => {});
 filmState();
+// Haut de page en plans : en faisant défiler, la vidéo recule plus lentement que le texte, qui s'efface.
+const filmBox = film.parentElement, filmTexte = filmBox.querySelector(".film-texte");
+if (!calm) {
+  let attente = false;
+  const plans = () => {
+    attente = false;
+    const h = filmBox.offsetHeight;
+    if (!h) return;
+    const y = Math.min(Math.max(-filmBox.getBoundingClientRect().top, 0), h), p = y / h;
+    film.style.transform = `translate3d(0,${(y * 0.35).toFixed(1)}px,0) scale(${(1 + p * 0.06).toFixed(4)})`;
+    filmTexte.style.transform = `translate3d(0,${(y * -0.12).toFixed(1)}px,0)`;
+    filmTexte.style.opacity = (1 - p * 0.9).toFixed(3);
+  };
+  addEventListener("scroll", () => { if (!attente) { attente = true; requestAnimationFrame(plans); } }, { passive: true });
+  plans();
+}
 
 fit();
 if (!calm) bulles = Array.from({length: 34}, newBulle);

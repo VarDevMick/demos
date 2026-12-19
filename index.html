@@ -6,21 +6,21 @@
 <title>Sites web pour artisans</title>
 <meta name="description" content="Sites web simples pour artisans et commerces. Maquette gratuite, prix clairs, le site vous appartient.">
 <meta name="claude:search" content="Brouillon de la page d'accueil VarDev : sites web pour artisans et commerces. Présentation de l'offre, déroulé en trois étapes, ce qui est inclus, les trois formules Essentiel, Pro et Sur devis avec leurs prix, et contact par email.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1d1b'/%3E%3Ctext x='27' y='44' font-family='Arial Black,Arial,sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23fff'%3Em%3C/text%3E%3Ccircle cx='52' cy='39' r='5' fill='%23d6b36e'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Ctext x='27' y='44' font-family='Arial Black,Arial,sans-serif' font-size='38' font-weight='900' text-anchor='middle' fill='%23fff'%3Em%3C/text%3E%3Ccircle cx='52' cy='39' r='5' fill='%23d6b36e'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="64x64" href="icone-64.png">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,0..100,0..1&family=Work+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --nuit:#1f1d1b;--nuit-2:#2b2926;--blanc:#fff;--brume:#f2f1ef;--trait:#e0ddd8;
-  --encre:#151a17;--gris:#5e5b57;--corail:#d6b36e;--corail-fonce:#7a5a24;--ciel:#eadcbb;
-  --titre:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--texte:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --nuit:#141414;--nuit-2:#222222;--blanc:#fff;--brume:#f4f4f4;--trait:#e6e6e6;
+  --encre:#141414;--gris:#5c5c5c;--corail:#d6b36e;--corail-fonce:#7a5a24;--ciel:#eadcbb;
+  --titre:"Fraunces",Georgia,serif;--texte:"Work Sans","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#faf8f5;color:var(--encre);font:400 17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--encre);font:400 17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--titre);margin:0;text-wrap:balance;letter-spacing:-.02em}
 p{margin:0}
 a{color:inherit}
@@ -30,7 +30,7 @@ a{color:inherit}
 
 /* Haut de page */
 .haut{background:var(--nuit);color:#fff;position:relative;overflow:hidden}
-.haut::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(214,179,110,.34),rgba(214,179,110,0) 68%)}
+.haut::before{content:none}
 .haut .cadre{position:relative}
 .geant{position:absolute;left:50%;top:clamp(70px,9vw,96px);transform:translateX(-50%);margin:0;font:800 clamp(150px,30vw,420px)/.78 var(--titre);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(244,239,226,.45);white-space:nowrap;pointer-events:none;user-select:none}
 .haut .barre,.haut .accroche{position:relative;z-index:1}
@@ -50,7 +50,7 @@ a{color:inherit}
 .menu a.cta:hover{background:#c49d55}
 /* Menu toujours visible : transparent en haut de page, fond sombre dès qu'on défile */
 .haut .barre{position:fixed;top:0;left:0;right:0;z-index:60;padding-inline:max(clamp(20px,4vw,40px),calc(50% - 540px));transition:background .25s,padding .25s,box-shadow .25s}
-.haut .barre.colle{padding-block:11px;background:rgba(31,29,27,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.haut .barre.colle{padding-block:11px;background:rgba(20,20,20,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.22)}
 .haut > .cadre{padding-top:82px}
 .accroche{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end;padding-top:clamp(20px,3vw,44px);padding-bottom:clamp(56px,8vw,104px)}
 .sur{font:600 12.5px/1 var(--texte);letter-spacing:.16em;text-transform:uppercase;color:var(--corail-fonce);margin-bottom:20px}
@@ -233,7 +233,7 @@ h2{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.08}
 .ex.grand{grid-column:span 2}
 .ex .fen{display:none}
 .ex .fen i{width:9px;height:9px;border-radius:50%;background:#cbd8c4}
-.ex img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 14px 34px rgba(20,18,16,.14)}
+.ex img{display:block;width:100%;height:auto;aspect-ratio:1008/594;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 14px 34px rgba(20,18,16,.14)}
 .ex.grand img{aspect-ratio:16/7.6}
 .ex .leg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px 0}
 .ex .leg b{display:block;font:800 23px/1.15 var(--titre);letter-spacing:-.01em}
@@ -418,6 +418,9 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .anim .revele.vu{opacity:1;transform:none;transition:opacity .9s ease,transform 1.15s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 120ms)}
 .anim .accroche,.anim .visuel{will-change:transform}
 .anim .ex.revele{opacity:0;transform:translateY(18px)}
+/* Les textes (titres, paragraphes) arrivent en plus du flou au net */
+.anim .tete.revele,.anim .qui .cadre > div.revele,.anim .contact .cadre > div.revele{filter:blur(12px)}
+.anim .tete.revele.vu,.anim .qui .cadre > div.revele.vu,.anim .contact .cadre > div.revele.vu{filter:blur(0);transition:opacity .9s ease,transform 1.15s cubic-bezier(.16,1,.3,1),filter 1s ease;transition-delay:calc(var(--i,0) * 120ms)}
 .anim .ex.revele.vu{opacity:1;transform:none;transition:opacity .5s ease,transform .6s ease-out}
 /* Téléphone : l'éventail revient et s'ouvre au défilement */
 @media (max-width:980px){
@@ -443,6 +446,68 @@ section{padding-block:var(--es)}
 .abo,.bandeau{margin-top:var(--eb)}
 .contact .cadre{gap:var(--eg)}
 .contact-moi{margin-top:var(--et);padding-top:var(--et)}
+/* Aperçus vivants des démos : la vidéo se pose sur la capture et s'affiche quand elle joue */
+.ex>a{position:relative}
+.ex .apercu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:10px;opacity:0;transition:opacity .6s;pointer-events:none}
+.ex .apercu.joue{opacity:1}
+/* Haut de page : vidéo des 3 étapes (Hyperframes), version large et version téléphone */
+.trace.etapes-film{width:100%;max-width:600px}
+.etapes-film video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:1px solid rgba(214,179,110,.28);box-shadow:0 24px 50px rgba(0,0,0,.4);background:#141414}
+@media (max-width:560px){.trace.etapes-film{max-width:none}.etapes-film video{aspect-ratio:4/5;width:min(100%,calc((100svh - 110px) * .8));margin-inline:auto}}
+/* Téléphone : le premier écran montre le titre et le bouton ; la vidéo arrive juste en dessous et démarre une fois entière à l'écran */
+@media (max-width:560px){.accroche>div:first-child{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 82px - 64px)}.haut .actions{order:0}.visuel.trace.etapes-film{margin-top:0}}
+/* Identité « L'atelier » : Fraunces pour les titres, Work Sans pour le texte et les boutons */
+:root{font-variation-settings:"SOFT" 50}
+h1,h2{font-variation-settings:"SOFT" 50,"WONK" 1}
+h1,h2,h3{letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:500}
+.menu a.cta,.seul,.bouton,.e-btn,.trace b,.signature li,.bulle i,.ex .voir,.conseil,.abo-badge,.offre li.inclut,.direct{font-family:var(--texte)}
+/* Cartes « Net » : coins presque droits, simple filet, sans ombre */
+.offre,.abo,.atouts li,.bandeau,.carte-prix,.choix>div,.etapes li,.inclus-grille li,.signature,.intro .signature,.option,form{border-radius:3px;box-shadow:none}
+.offre li.inclut,.pastille,input,select,textarea,.intro .signature li{border-radius:2px}
+.bouton,.menu a.cta,.e-btn,.conseil,.abo-badge,.bulle i{border-radius:3px}
+.ex img,.ex .apercu,.etapes-film video{border-radius:3px}
+.ex img{box-shadow:none;outline:1px solid rgba(20,18,16,.12);outline-offset:-1px}
+@media (max-width:560px){.ex .apercu{border-radius:3px}}
+.ex>.cadre{display:block;position:relative;padding:0;margin:0;max-width:none;width:auto}
+/* Tarifs, à l'arrivée : la carte apparaît vide, puis son contenu se pose */
+.anim #tarifs .revele > *{opacity:0;filter:blur(6px)}
+.anim #tarifs .revele.vu > *{opacity:1;filter:blur(0);transition:opacity .6s ease,filter .7s ease;transition-delay:calc(var(--i,0) * 120ms + .5s)}
+/* Formulaire en 3 étapes (seulement si le script tourne ; sinon tout reste affiché) */
+.pas{display:grid;gap:16px}
+.progres,.pas-retour,.pas-suite{display:none}
+.pas-nav{display:flex;gap:12px;align-items:center}
+.pas-nav .bouton{flex:1}
+.en-pas .progres{display:grid;gap:8px}
+.progres-barre{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.progres-barre i{height:4px;border-radius:2px;background:var(--trait);transition:background .4s ease}
+.progres-barre i.plein{background:var(--corail)}
+.progres-texte{font:600 13px/1.2 var(--texte);letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.en-pas .pas{display:none}
+.en-pas .pas.actif{display:grid}
+.en-pas .pas-suite{display:inline-flex}
+.en-pas [type=submit]{display:none}
+.en-pas[data-pas="3"] .pas-suite{display:none}
+.en-pas[data-pas="3"] [type=submit]{display:inline-flex}
+.en-pas:not([data-pas="1"]) .pas-retour{display:block}
+.pas-retour{flex:none;background:none;border:0;padding:12px 6px;font:600 15px/1 var(--texte);color:var(--gris);cursor:pointer}
+.pas-retour::before{content:"← "}
+.pas-retour:hover{color:var(--encre)}
+@media (prefers-reduced-motion:no-preference){.en-pas .pas.actif{animation:pas-entre .45s cubic-bezier(.16,1,.3,1)}}
+@keyframes pas-entre{from{opacity:0;filter:blur(6px);transform:translateX(18px)}}
+/* Téléphone : titre compact, puis la vidéo en entier dès l'arrivée (sans encadré), puis le bouton */
+@media (max-width:560px){
+.accroche{padding-top:10px;padding-bottom:28px}
+.accroche>div:first-child{display:contents;min-height:0}
+.haut h1{font-size:30px;line-height:1.08;margin-bottom:16px}
+.haut h1 .sur{margin-bottom:.7em}
+.haut h1 em{display:none}
+.visuel.trace.etapes-film{order:1;margin:0}
+.etapes-film video{width:100%;border:0;box-shadow:none;border-radius:0}
+.haut .actions{order:2;margin-top:18px}
+}
+/* Téléphone : une démo par ligne, en pleine largeur */
+@media (max-width:560px){.exemples{grid-template-columns:minmax(0,1fr);gap:28px}.ex.grand{grid-column:auto}.ex.grand img,.ex img{aspect-ratio:1008/594}.ex .leg b{font-size:18px}}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <!-- mesure d'audience sans cookies -->
@@ -516,12 +581,12 @@ section{padding-block:var(--es)}
         <h1><span class="sur">Sites web pour artisans et commerces</span> Un site qui vous amène des clients. <em>On vous cherche. Soyez visible.</em></h1>
         <div class="actions"><a class="bouton" href="#contact">Demander ma maquette</a></div>
       </div>
-      <div class="visuel trace">
-        <ol>
-          <li><i><svg viewBox="0 0 120 76" preserveAspectRatio="none" aria-hidden="true"><rect width="120" height="11" fill="rgba(255,255,255,.07)"/><circle cx="7" cy="5.5" r="1.6" fill="#d6b36e"/><circle cx="12.5" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><circle cx="18" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><g fill="none" stroke="#d6b36e" stroke-width="1" stroke-dasharray="3 2.5"><rect x="8" y="18" width="104" height="24" rx="2"/><path d="M8 51h48M8 58h34"/><rect x="76" y="48" width="36" height="20" rx="2"/></g></svg></i><b>Votre maquette gratuite</b></li>
-          <li><i><svg viewBox="0 0 120 76" preserveAspectRatio="none" aria-hidden="true"><rect width="120" height="11" fill="rgba(255,255,255,.07)"/><circle cx="7" cy="5.5" r="1.6" fill="#d6b36e"/><circle cx="12.5" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><circle cx="18" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><rect x="8" y="17" width="60" height="15" rx="5" fill="rgba(255,255,255,.14)"/><path d="M12 31l-3 4 8-3z" fill="rgba(255,255,255,.14)"/><rect x="14" y="21.5" width="44" height="2.6" rx="1.3" fill="rgba(255,255,255,.75)"/><rect x="14" y="26" width="30" height="2.6" rx="1.3" fill="rgba(255,255,255,.45)"/><rect x="48" y="36" width="64" height="15" rx="5" fill="#d6b36e"/><path d="M108 50l3 4-8-3z" fill="#d6b36e"/><rect x="54" y="40.5" width="48" height="2.6" rx="1.3" fill="#fff"/><rect x="54" y="45" width="32" height="2.6" rx="1.3" fill="rgba(255,255,255,.8)"/><rect x="8" y="56" width="32" height="13" rx="5" fill="rgba(255,255,255,.14)"/><circle cx="17" cy="62.5" r="1.7" fill="rgba(255,255,255,.75)"/><circle cx="24" cy="62.5" r="1.7" fill="rgba(255,255,255,.55)"/><circle cx="31" cy="62.5" r="1.7" fill="rgba(255,255,255,.35)"/></svg></i><b>15 minutes d'échange</b></li>
-          <li><i><svg viewBox="0 0 120 76" preserveAspectRatio="none" aria-hidden="true"><rect width="120" height="11" fill="rgba(255,255,255,.07)"/><circle cx="7" cy="5.5" r="1.6" fill="#d6b36e"/><circle cx="12.5" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><circle cx="18" cy="5.5" r="1.6" fill="rgba(255,255,255,.35)"/><image href="captures/champagne-600.webp" x="0" y="11" width="120" height="65" preserveAspectRatio="xMidYMin slice"/><circle cx="108" cy="64" r="7" fill="#4fbf7f"/><path d="M104.6 64.2l2.4 2.4 4.4-4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Finalisation et mise en ligne</b></li>
-        </ol>
+      <div class="visuel trace etapes-film">
+        <video id="etapes-video" muted loop playsinline preload="auto" poster="captures/etapes.jpg?v=7" aria-hidden="true">
+          <source src="captures/etapes-m.mp4?v=8" type="video/mp4" media="(max-width: 560px)">
+          <source src="captures/etapes.mp4?v=7" type="video/mp4">
+        </video>
+        <ol class="sr"><li>Votre maquette gratuite</li><li>On fait le point</li><li>Finalisation et mise en ligne</li></ol>
       </div>
     </div>
   </div>
@@ -576,31 +641,31 @@ section{padding-block:var(--es)}
     <div class="exemples">
       <figure class="ex grand">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/champagne-qhmpbx/" target="_blank" rel="noopener"><img src="captures/champagne-1000.webp" srcset="captures/champagne-600.webp 600w, captures/champagne-1000.webp 1000w" sizes="(max-width:1300px) 100vw, 1080px" alt="Aperçu du site de démonstration : maison de champagne" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Maison de champagne</b><span>Cuvées, visites de cave, histoire de la maison</span></div><a class="voir" href="https://demo.mikv.io/champagne-qhmpbx/" target="_blank" rel="noopener">Visiter</a></figcaption>
+        <div class="cadre"><img src="captures/champagne-1000.webp?v=3" srcset="captures/champagne-600.webp?v=3 600w, captures/champagne-1000.webp?v=3 1000w" sizes="(max-width:1300px) 100vw, 1080px" alt="Aperçu du site de démonstration : maison de champagne" loading="lazy" width="1000" height="589"><video class="apercu" data-src="captures/champagne-apercu.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <figcaption class="leg"><div><b>Maison de champagne</b><span>Cuvées, visites de cave, histoire de la maison</span></div></figcaption>
       </figure>
       <figure class="ex">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/couvreur-ykky5j/" target="_blank" rel="noopener"><img src="captures/couvreur-1000.webp" srcset="captures/couvreur-600.webp 600w, captures/couvreur-1000.webp 1000w" sizes="(max-width:640px) 100vw, (max-width:1300px) 50vw, 540px" alt="Aperçu du site de démonstration : couvreur" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Couvreur</b><span>Prestations, chantiers, demande de devis</span></div><a class="voir" href="https://demo.mikv.io/couvreur-ykky5j/" target="_blank" rel="noopener">Visiter</a></figcaption>
+        <div class="cadre"><img src="captures/couvreur-1000.webp?v=3" srcset="captures/couvreur-600.webp?v=3 600w, captures/couvreur-1000.webp?v=3 1000w" sizes="(max-width:640px) 100vw, (max-width:1300px) 50vw, 540px" alt="Aperçu du site de démonstration : couvreur" loading="lazy" width="1000" height="589"><video class="apercu" data-src="captures/couvreur-apercu.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <figcaption class="leg"><div><b>Couvreur</b><span>Prestations, chantiers, demande de devis</span></div></figcaption>
       </figure>
       <figure class="ex">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/chambres-qf7hsc/" target="_blank" rel="noopener"><img src="captures/chambres-1000.webp" srcset="captures/chambres-600.webp 600w, captures/chambres-1000.webp 1000w" sizes="(max-width:640px) 100vw, (max-width:1300px) 50vw, 540px" alt="Aperçu du site de démonstration : chambres d'hôtes" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Chambres d'hôtes</b><span>Chambres, tarifs, demande de réservation</span></div><a class="voir" href="https://demo.mikv.io/chambres-qf7hsc/" target="_blank" rel="noopener">Visiter</a></figcaption>
+        <div class="cadre"><img src="captures/chambres-1000.webp?v=3" srcset="captures/chambres-600.webp?v=3 600w, captures/chambres-1000.webp?v=3 1000w" sizes="(max-width:640px) 100vw, (max-width:1300px) 50vw, 540px" alt="Aperçu du site de démonstration : chambres d'hôtes" loading="lazy" width="1000" height="589"><video class="apercu" data-src="captures/chambres-apercu.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <figcaption class="leg"><div><b>Chambres d'hôtes</b><span>Chambres, tarifs, demande de réservation</span></div></figcaption>
       </figure>
       <figure class="ex">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/garage-6fukxj/" target="_blank" rel="noopener"><img src="captures/garage-1000.webp" srcset="captures/garage-600.webp 600w, captures/garage-1000.webp 1000w" sizes="(max-width:640px) 100vw, (max-width:1300px) 50vw, 540px" alt="Aperçu du site de démonstration : garage" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Garage</b><span>Prestations, horaires, prise de rendez-vous</span></div><a class="voir" href="https://demo.mikv.io/garage-6fukxj/" target="_blank" rel="noopener">Visiter</a></figcaption>
+        <div class="cadre"><img src="captures/garage-1000.webp?v=3" srcset="captures/garage-600.webp?v=3 600w, captures/garage-1000.webp?v=3 1000w" sizes="(max-width:640px) 100vw, (max-width:1300px) 50vw, 540px" alt="Aperçu du site de démonstration : garage" loading="lazy" width="1000" height="589"><video class="apercu" data-src="captures/garage-apercu.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <figcaption class="leg"><div><b>Garage</b><span>Prestations, horaires, prise de rendez-vous</span></div></figcaption>
       </figure>
       <figure class="ex">
         <div class="fen" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener"><img src="captures/paysagiste-1000.webp" srcset="captures/paysagiste-600.webp 600w, captures/paysagiste-1000.webp 1000w" sizes="(max-width:640px) 100vw, (max-width:1300px) 50vw, 540px" alt="Aperçu du site de démonstration : paysagiste" loading="lazy" width="1000" height="625"></a>
-        <figcaption class="leg"><div><b>Paysagiste</b><span>Réalisations, zone d'intervention, devis</span></div><a class="voir" href="https://demo.mikv.io/paysagiste-7eerup/" target="_blank" rel="noopener">Visiter</a></figcaption>
+        <div class="cadre"><img src="captures/paysagiste-1000.webp?v=3" srcset="captures/paysagiste-600.webp?v=3 600w, captures/paysagiste-1000.webp?v=3 1000w" sizes="(max-width:640px) 100vw, (max-width:1300px) 50vw, 540px" alt="Aperçu du site de démonstration : paysagiste" loading="lazy" width="1000" height="589"><video class="apercu" data-src="captures/paysagiste-apercu.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <figcaption class="leg"><div><b>Paysagiste</b><span>Réalisations, zone d'intervention, devis</span></div></figcaption>
       </figure>
     </div>
-    <p class="fictif">Ces commerces sont imaginaires : voici ce que pourrait être le vôtre.</p>
+    <p class="fictif">Des exemples réalisés pour vous montrer le rendu. Le vôtre sera construit avec vos photos, vos avis et vos informations.</p>
   </div>
 </section>
 
@@ -655,9 +720,10 @@ section{padding-block:var(--es)}
         <li><svg aria-hidden="true"><use href="#ok"/></svg>Bilan mensuel des visites</li>
       </ul>
     </div>
-    <p class="bandeau"><b>Hébergement et nom de domaine :</b> 1re année offerte, puis <b>89€ HT par an</b>.</p>
+    <p class="bandeau"><b>Hébergement et nom de domaine :</b> 1re année offerte, puis <b>89€&nbsp;HT par an</b>.</p>
   </div>
 </section>
+
 
 <section class="contact" id="contact">
   <div class="cadre">
@@ -693,27 +759,34 @@ section{padding-block:var(--es)}
     </div>
     <form id="demande" novalidate>
       <h3 class="f-titre">Recevoir ma maquette gratuite</h3>
-      <label for="f-commerce">Nom de votre commerce<input id="f-commerce" name="commerce" autocomplete="organization" required></label>
-      <div class="duo">
-        <label for="f-metier">Votre métier<input id="f-metier" name="metier" placeholder="Vigneron, couvreur, gîte…" required></label>
-        <label for="f-ville">Ville<input id="f-ville" name="ville" autocomplete="address-level2" required></label>
+      <div class="progres" aria-hidden="true"><span class="progres-barre"><i></i><i></i><i></i></span><span class="progres-texte"></span></div>
+      <div class="pas" data-nom="Votre commerce">
+        <label for="f-commerce">Nom de votre commerce<input id="f-commerce" name="commerce" autocomplete="organization" required></label>
+        <div class="duo">
+          <label for="f-metier">Votre métier<input id="f-metier" name="metier" placeholder="Vigneron, couvreur, gîte…" required></label>
+          <label for="f-ville">Ville<input id="f-ville" name="ville" autocomplete="address-level2" required></label>
+        </div>
       </div>
-      <fieldset class="choix-f">
-        <legend>Où en êtes-vous ?</legend>
-        <label class="coche"><input type="checkbox" name="besoin" value="Je n'ai pas de site"><span>Je n'ai pas de site</span></label>
-        <label class="coche"><input type="checkbox" name="besoin" value="Mon site est ancien"><span>Mon site est ancien</span></label>
-        <label class="coche"><input type="checkbox" name="besoin" value="Je veux recevoir des demandes en ligne"><span>Je veux recevoir des demandes en ligne</span></label>
-      </fieldset>
-      <label for="f-nom">Nom<input id="f-nom" name="nom" autocomplete="name" required></label>
-      <div class="duo">
-        <label for="f-mail">Email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
-        <label for="f-tel">Téléphone (facultatif)<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+      <div class="pas" data-nom="Votre situation">
+        <fieldset class="choix-f">
+          <legend>Où en êtes-vous ?</legend>
+          <label class="coche"><input type="checkbox" name="besoin" value="Je n'ai pas de site"><span>Je n'ai pas de site</span></label>
+          <label class="coche"><input type="checkbox" name="besoin" value="Mon site est ancien"><span>Mon site est ancien</span></label>
+          <label class="coche"><input type="checkbox" name="besoin" value="Je veux recevoir des demandes en ligne"><span>Je veux recevoir des demandes en ligne</span></label>
+        </fieldset>
+        <details class="plus-f"><summary>Ajouter une précision (facultatif)</summary>
+          <label for="f-msg" class="sr">Votre message</label><textarea id="f-msg" name="message" rows="3"></textarea>
+        </details>
       </div>
-      <details class="plus-f"><summary>Ajouter une précision (facultatif)</summary>
-        <label for="f-msg" class="sr">Votre message</label><textarea id="f-msg" name="message" rows="3"></textarea>
-      </details>
+      <div class="pas" data-nom="Vos coordonnées">
+        <label for="f-nom">Nom<input id="f-nom" name="nom" autocomplete="name" required></label>
+        <div class="duo">
+          <label for="f-mail">Email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+          <label for="f-tel">Téléphone (facultatif)<input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+        </div>
+      </div>
       <ul class="gages"><li><svg aria-hidden="true"><use href="#ok"/></svg>Maquette gratuite</li><li><svg aria-hidden="true"><use href="#ok"/></svg>Sans engagement</li></ul>
-      <button class="bouton" type="submit"><svg aria-hidden="true"><use href="#mail"/></svg>Envoyer ma demande</button>
+      <div class="pas-nav"><button type="button" class="pas-retour">Retour</button><button type="button" class="bouton pas-suite">Continuer</button><button class="bouton" type="submit"><svg aria-hidden="true"><use href="#mail"/></svg>Envoyer ma demande</button></div>
       <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p id="retour" role="status"></p>
       <div class="merci" role="status"><svg aria-hidden="true"><use href="#ok"/></svg><b>Merci, votre demande est bien partie.</b>Je regarde votre commerce et je vous réponds par email.</div>
@@ -770,6 +843,35 @@ document.getElementById("demande").addEventListener("submit", function (e) {
     messagerie();
   }).then(function () { bouton.disabled = false; });
 });
+
+/* Formulaire en 3 étapes : votre commerce, votre situation, vos coordonnées. */
+(function () {
+  var form = document.getElementById("demande");
+  var pas = form.querySelectorAll(".pas"), barres = form.querySelectorAll(".progres-barre i");
+  var texte = form.querySelector(".progres-texte"), retour = document.getElementById("retour"), n = 1;
+  function montre(k, focus) {
+    n = k; form.setAttribute("data-pas", k);
+    Array.prototype.forEach.call(pas, function (p, i) { p.classList.toggle("actif", i === k - 1); });
+    Array.prototype.forEach.call(barres, function (b, i) { b.classList.toggle("plein", i < k); });
+    texte.textContent = k + " · " + pas[k - 1].getAttribute("data-nom");
+    retour.textContent = "";
+    if (focus) { var c = pas[k - 1].querySelector("input"); if (c) c.focus({ preventScroll: true }); }
+  }
+  function suite() {
+    if (n === 1) {
+      var vide = ["f-commerce", "f-metier", "f-ville"].filter(function (id) { return !document.getElementById(id).value.trim(); });
+      if (vide.length) { retour.textContent = "Indiquez le nom du commerce, votre métier et la ville."; document.getElementById(vide[0]).focus(); return; }
+    }
+    if (n < 3) montre(n + 1, true);
+  }
+  form.classList.add("en-pas");
+  montre(1, false);
+  form.querySelector(".pas-suite").addEventListener("click", suite);
+  form.querySelector(".pas-retour").addEventListener("click", function () { if (n > 1) montre(n - 1, true); });
+  /* Entrée dans un champ avant la dernière étape : on passe à l'étape suivante au lieu d'envoyer. */
+  form.addEventListener("submit", function (e) { if (n < 3) { e.preventDefault(); e.stopImmediatePropagation(); suite(); } }, true);
+  form.addEventListener("reset", function () { setTimeout(function () { montre(1, false); }, 0); });
+})();
 
 /* Menu toujours visible : il prend un fond sombre dès qu'on quitte le haut de page. */
 (function () {
@@ -975,6 +1077,95 @@ document.getElementById("demande").addEventListener("submit", function (e) {
     clearTimeout(repos);
     repos = setTimeout(function () { barre.classList.remove("actif"); }, 900);
   }, { passive: true });
+})();
+</script>
+<script>
+/* Aperçus des démos : une seule vidéo à la fois (la démo qui défile un peu dans son cadre).
+   Ordinateur : elle se lance au survol de la souris. Téléphone : seule la carte au milieu de l'écran joue. */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll(".ex .apercu")), c = navigator.connection, active = null;
+  if (!vids.length || matchMedia("(prefers-reduced-motion: reduce)").matches || (c && c.saveData)) return;
+  function lance(v) {
+    if (active && active !== v) arrete(active);
+    active = v;
+    if (!v.getAttribute("src")) v.src = v.dataset.src;
+    v.addEventListener("playing", function () { if (active === v) v.classList.add("joue"); }, { once: true });
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function arrete(v) {
+    v.classList.remove("joue");
+    v.pause();
+    setTimeout(function () { if (active !== v && v.readyState) v.currentTime = 0; }, 600);
+    if (active === v) active = null;
+  }
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    vids.forEach(function (v) {
+      var carte = v.closest(".ex");
+      carte.addEventListener("mouseenter", function () { lance(v); });
+      carte.addEventListener("mouseleave", function () { arrete(v); });
+    });
+    return;
+  }
+  if (!("IntersectionObserver" in window)) return;
+  var visibles = [];
+  function rangee() {
+    // Les cartes de la ligne la plus proche du milieu de l'écran, de gauche à droite.
+    var milieu = innerHeight / 2, haut = null, ecart = Infinity;
+    visibles.forEach(function (v) {
+      var r = v.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - milieu);
+      if (d < ecart) { ecart = d; haut = r.top; }
+    });
+    return visibles.filter(function (v) { return Math.abs(v.getBoundingClientRect().top - haut) < 20; })
+      .sort(function (x, y) { return x.getBoundingClientRect().left - y.getBoundingClientRect().left; });
+  }
+  function choisit() {
+    var cartes = rangee();
+    if (!cartes.length) { if (active) arrete(active); return; }
+    if (cartes.indexOf(active) < 0) lance(cartes[0]);
+  }
+  // Deux cartes côte à côte : chacune son tour, la gauche puis la droite.
+  vids.forEach(function (v) {
+    v.loop = false;
+    v.addEventListener("ended", function () {
+      if (active !== v) return;
+      var cartes = rangee(), suivante = cartes[(cartes.indexOf(v) + 1) % cartes.length];
+      if (!suivante || suivante === v) { v.currentTime = 0; v.play(); } else lance(suivante);
+    });
+  });
+  var io = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      var i = visibles.indexOf(e.target);
+      if (e.isIntersecting && i < 0) visibles.push(e.target);
+      if (!e.isIntersecting && i >= 0) visibles.splice(i, 1);
+    });
+    planifie();
+  }, { rootMargin: "-30% 0px -30% 0px" });
+  vids.forEach(function (v) { io.observe(v); });
+  // On attend que le défilement se pose avant de lancer une vidéo : rien ne clignote quand on fait défiler vite.
+  var minuterie = 0;
+  function planifie() {
+    clearTimeout(minuterie);
+    if (active && visibles.indexOf(active) < 0) arrete(active);
+    minuterie = setTimeout(choisit, 350);
+  }
+  addEventListener("scroll", planifie, { passive: true });
+})();
+</script>
+<script>
+/* Vidéo des 3 étapes : image fixe pour qui coupe les animations ; image d'attente adaptée au téléphone ; lecture quand elle est bien visible. */
+(function () {
+  var v = document.getElementById("etapes-video");
+  if (!v) return;
+  if (matchMedia("(max-width: 560px)").matches) v.poster = "captures/etapes-m.jpg?v=8";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function joue() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (!("IntersectionObserver" in window)) { joue(); return; }
+  // Elle démarre (au début) quand elle est presque entière à l'écran, et s'arrête quand on la quitte.
+  new IntersectionObserver(function (e) {
+    var r = e[e.length - 1].intersectionRatio;
+    if (r >= 0.85) joue(); else if (r < 0.2) v.pause();
+  }, { threshold: [0, 0.2, 0.85, 1] }).observe(v);
 })();
 </script>
 </body>
